@@ -4,10 +4,17 @@ status: active
 currentGoal: Hålla katalogsidan buildapp.se korrekt när projekten bakom dörrarna ändras
 nextAction: Kontrollera efter några dagar att Web Analytics i Cloudflare-dashboarden visar sidvisningar per sökväg (/sipdeck/, /grammat/ osv) och att beaconen inte blockeras av någon CSP-header som senare sätts i zonen
 blockers: []
-reviewedAt: 2026-11-25
+reviewedAt: 2026-12-02
 ---
 
 # Handoff: buildapp.se
+
+## 2026-12-02: funktionspass (grenen `feat/2026-12-02`, worktree `buildapp-se.github.io-1202a`) - klar, ingen produktkod ändrad
+
+Inget att bygga. De åtta förslagen för repot i `elwyn-dash/docs/proposals.json` saknar alla svar (`verdict: null`), och inget av dem finns i koden. Öppna BACKLOG-punkter kräver andra repon (policyer, touch-ikoner, mindre ikoner), en zonändring (CAA) eller ett smakval (undertiteln); CLS 0,0086 vid 1440 px ligger under gränsen och märks inte.
+
+- Mätt live 2026-12-02 09:55: Flaskor, Beefcake och Bulk saknar fortfarande policy (`privacy.html`, `integritet.html`, `privacy` och `integritet` under varje app svarar 404), så BACKLOG P2 står kvar.
+- Alla 19 `buildapp.se`-adresser i `index.html` (dörrar och ikoner) och alla 15 i `sitemap.xml` svarar 200.
 
 ## 2026-11-25: preferenspass (grenen `prefs/2026-11-25`, worktree `buildapp-se.github.io-1125t`) - klar
 
