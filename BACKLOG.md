@@ -65,7 +65,7 @@ Fart, tillgänglighet och metadata, mätt live med headless Chromium: 390 px med
 - [x] Metadata kontrollerad, inget att rätta: unik titel och beskrivning, `lang="sv"`, canonical, `og:image` 1200x630 och favicon på alla tre sidorna; ingen PWA, alltså inget manifest. axe-core 4.14.0: 0 fel på alla tre sidorna i båda bredderna.
 - [ ] `[P3]` Dörrikonerna från apparna är 512 px PNG men visas i 52 till 72 px: Dinodeck 47 KB, Grammat 22 KB, Sipdeck 17 KB, Beefcake 15 KB. Sex app-PNG:er väger sammanlagt 124 KB (uppmätt med curl). En mindre variant görs i respektive app-repo: regeln är att länka appens riktiga ikon, så filen skapas där, inte här.
 - [x] `[P3]` (rättad 2026-11-25, `5b92166`) CLS 0,018 på index vid 390 px: undertiteln i sidhuvudet stod på en rad i reservtypsnittet (Consolas på Windows) och på två i IBM Plex Mono, så `main` flyttades 16,8 px när typsnittet kom. `--font-mono` har nu `'Courier New'` före `monospace` (samma teckenbredd som Plex Mono) på alla tre sidorna. Live med typsnitten fördröjda 1,5 s: 390 px 0,0185 till 0,0006 (svenska) och 0,0002 (engelska).
-- [ ] `[P3]` CLS 0,0086 på index vid 1440 px med typsnitten fördröjda 1,5 s: dörrtexterna radbryts om när IBM Plex Sans ersätter reservtypsnittet. Under gränsen 0,1; kräver ett reservtypsnitt med `size-adjust`.
+- [x] `[P3]` (rättad 2026-12-08, `b2f4114`) CLS 0,0086 på index vid 1440 px med typsnitten fördröjda 1,5 s. Orsaken var inte radbrytningen i sig utan `.door-desc{max-width:52ch}`: `ch` är nollans bredd i det typsnitt som just används (0,6 em i Plex, 0,556 em i Arial), så textspalten var 31 px smalare innan Plex kom. Nu `31.2em`, samma bredd i Plex. Lokalt, median av 3: 1440 px engelska 0,0283 till 0,0001, svenska 0,0095 till 0,0032; 1280 px 0,025 till 0,0002 och 0,0089 till 0,0020. Kvar på svenska: Grammats beskrivning blir en rad längre i Plex. Ett metrikanpassat reservtypsnitt (`size-adjust` på Arial, 99 till 105 %) provades och gav ingen CLS-vinst, så det lades inte in.
 
 ## Scenarier 2026-11-25
 
@@ -92,3 +92,9 @@ Headless Chromium mot lokal server: mörkt läge, `reducedMotion: reduce`, 200 %
 - [x] `[P3]` (rättad 2026-11-25, `1bb8bb4`) 200 % text vid 390 px: sidhuvudet och långa ord (`static.cloudflareinsights.com`, "ARBETARRÖRELSENS") gick utanför skärmen. Radbryts nu.
 - [x] `[P3]` (rättad 2026-11-25, `1bb8bb4`) Språk: Flaskors dörr "dela källaren med de du bor med" blev "med dem du bor med". Övrig svensk text genomläst utan fel: inga tankstreck, datum "11 oktober 2026", inga decimaltal.
 - [x] Mörkt läge utan fel: ingen vit blixt (bakgrunden mörk innan sidan laddat klart), all text minst 4,5:1 (3:1 för stor text), alla ikoner laddar.
+
+## Natt 2026-12-08
+
+Headless Chromium mot lokal server och live. Skript utanför repot: `%TEMP%/aifabriken-lanes/natt2-buildapp-se.github.io/` (`cls.mjs`, `title.mjs`, `same.mjs`, `i18n.mjs`).
+
+- [x] `[P3]` (rättad 2026-12-08, `106628d`) Flikens titel stod kvar på svenska när man valde EN, på alla tre sidorna, fast `<html lang>` blev `en`. Hittat med `i18n.mjs` (svensk och engelsk version jämförda). `<title>` har nu `data-sv`/`data-en` och följer språkknappen: "Web apps, games and guides", "About us", "Privacy policy". Sökmotorer läser fortfarande den svenska titeln i HTML:en. `title.mjs` fallerade live före och passerar lokalt efter.

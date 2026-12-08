@@ -4,10 +4,19 @@ status: active
 currentGoal: Hålla katalogsidan buildapp.se korrekt när projekten bakom dörrarna ändras
 nextAction: Kontrollera efter några dagar att Web Analytics i Cloudflare-dashboarden visar sidvisningar per sökväg (/sipdeck/, /grammat/ osv) och att beaconen inte blockeras av någon CSP-header som senare sätts i zonen
 blockers: []
-reviewedAt: 2026-12-02
+reviewedAt: 2026-12-08
 ---
 
 # Handoff: buildapp.se
+
+## 2026-12-08: nattpass (grenen `natt2/2026-12-08`, worktree `buildapp-se.github.io-1208m`) - klar
+
+Två rättningar på katalogsidan, detaljer i BACKLOG (CLS-punkten under `## Granskning 2026-11-25` och `## Natt 2026-12-08`):
+
+- `b2f4114`: `.door-desc` har `max-width:31.2em` i stället för `52ch`. `ch` följer typsnittet, så spalten var smalare i reservtypsnittet och dörrarna bytte höjd när Plex kom. CLS vid 1440 px engelska 0,0283 till 0,0001 lokalt med typsnitten fördröjda 1,5 s. `same.mjs`: beskrivningarnas lådor lika med live i 10 lägen (320 till 1440 px, sv och en) när typsnitten laddat, alltså ingen synlig ändring.
+- `106628d`: `<title>` följer språkknappen på alla tre sidorna.
+- Inga nya repon i org:en sedan 2026-12-02, så inga dörrar att lägga till. Övriga öppna punkter kräver andra repon, en zonändring eller ett smakval, som förut.
+- Fälla: `sed -i` i Git Bash gör om CRLF till LF i hela filen (repot har ingen `.gitattributes`); redigera med Python och `newline=''`.
 
 ## 2026-12-02: funktionspass (grenen `feat/2026-12-02`, worktree `buildapp-se.github.io-1202a`) - klar, ingen produktkod ändrad
 
