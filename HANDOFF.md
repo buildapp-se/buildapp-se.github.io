@@ -13,6 +13,8 @@ reviewedAt: 2026-12-08
 
 Inga agentklara BACKLOG-punkter kvar (policyer, ikoner och CAA hör till andra repon eller zonen, undertiteln är smak). I stället dörrtexterna kontrollerade mot apparna live: Sipdeck och Dinodeck angav inaktuella antal, rättat i `74f15b8` (detaljer i BACKLOG `## Natt 2026-12-08`). Övriga påståenden stickprovade utan fel: Tidslinjen tre epoker och 1846, Flaskors gästläge och Vivino.
 
+- **Live 2026-12-09 00:15:** Pages-körning 48184086324 lyckades; `facts.mjs` 4 av 4 pass mot buildapp.se.
+
 ## 2026-12-08: nattpass (grenen `natt2/2026-12-08`, worktree `buildapp-se.github.io-1208m`) - klar
 
 Två rättningar på katalogsidan, detaljer i BACKLOG (CLS-punkten under `## Granskning 2026-11-25` och `## Natt 2026-12-08`):
