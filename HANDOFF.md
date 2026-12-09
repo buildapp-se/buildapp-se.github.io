@@ -9,6 +9,12 @@ reviewedAt: 2026-12-09
 
 # Handoff: buildapp.se
 
+## 2026-12-09: nattpass 14 (grenen `natt14/2026-12-09`, worktree `buildapp-se.github.io-1209h`) - klar
+
+Inga agentklara BACKLOG-punkter. Tomma lägen och fellägen: första besöket, JavaScript av, tillgångar nere och okända adresser. Ett fel: en okänd adress gav GitHubs engelska standardsida, som scrollade i sidled på mobil och saknade väg tillbaka. Nu `404.html`, detaljer i BACKLOG `## Tomma lägen och fellägen 2026-12-09`.
+
+- Fälla: Windows filsystem skiljer inte på versaler, så `/OM.html` svarar 200 lokalt men 404 live. Testa 404 med en adress som inte finns i någon skrivning.
+
 ## 2026-12-09: nattpass 11 (grenen `natt11/2026-12-09`, worktree `buildapp-se.github.io-1209e`) - klar
 
 Inga agentklara BACKLOG-punkter kvar (samma läge som nattpass 6), inga nya repon i org:en. I stället ett tangentbordspass, som aldrig gjorts, och 200 % text vid 360 px i tre motorer. Två rättningar, detaljer i BACKLOG `## Tangentbord och 200 % text 2026-12-09`:

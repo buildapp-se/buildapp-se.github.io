@@ -20,6 +20,7 @@ produkt, den är huset, och varje undersida är en dörr.
   måste den renderas om här i 216 px, och `?v=` i `index.html` höjas: Cloudflare och webbläsare
   cachar filen i 4 timmar. Hämta inte den nya `?v=`-adressen före deployen, då cachas
   den gamla bilden under den. Övriga appars ikoner refereras direkt via `buildapp.se`.
+- `404.html` visas av GitHub Pages för varje okänd adress på org-roten, på vilket djup som helst, med status 404. Den är `om.html`:s skal med `noindex` och bara absoluta sökvägar (`/assets/...`); en relativ sökväg går sönder på `/a/b/c`. Ändras skylten, typsnitten eller språkskriptet i `om.html` gäller samma ändring här.
 
 ```mermaid
 graph LR
