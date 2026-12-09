@@ -4,10 +4,18 @@ status: active
 currentGoal: Hålla katalogsidan buildapp.se korrekt när projekten bakom dörrarna ändras
 nextAction: Kontrollera efter några dagar att Web Analytics i Cloudflare-dashboarden visar sidvisningar per sökväg (/sipdeck/, /grammat/ osv) och att beaconen inte blockeras av någon CSP-header som senare sätts i zonen
 blockers: []
-reviewedAt: 2026-12-08
+reviewedAt: 2026-12-09
 ---
 
 # Handoff: buildapp.se
+
+## 2026-12-09: nattpass 11 (grenen `natt11/2026-12-09`, worktree `buildapp-se.github.io-1209e`) - klar
+
+Inga agentklara BACKLOG-punkter kvar (samma läge som nattpass 6), inga nya repon i org:en. I stället ett tangentbordspass, som aldrig gjorts, och 200 % text vid 360 px i tre motorer. Två rättningar, detaljer i BACKLOG `## Tangentbord och 200 % text 2026-12-09`:
+
+- `8ad0032`: fokusringen på SV/EN syns (var osynlig på EN på alla tre sidorna).
+- `44b1216`: ingen sidledsscroll vid 360 px och 200 % text på någon av sidorna.
+- Fälla: `scroll-behavior:smooth` gör att ett tabbstopp mäts mitt i rullningen; mät med `reducedMotion: reduce`.
 
 ## 2026-12-08: nattpass 6 (grenen `natt6/2026-12-08`, worktree `buildapp-se.github.io-1208r`) - klar
 

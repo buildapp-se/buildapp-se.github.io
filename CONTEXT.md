@@ -103,7 +103,7 @@ Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; con
 - npm audit: 2026-09-24, n/a, no package.json
 - Secrets: 2026-09-24, pass, gitleaks 0 findings in 40 commits
 - Actions: 2026-09-24, n/a, no GitHub Actions workflows
-- WCAG 2.2 AA: 2026-11-25, warn, axe 4.14.0 0 violations on index, om and integritet live at 390 and 1440 px (color-contrast incomplete on 5 to 6 nodes on index, checked by hand 2026-10-06); manual keyboard pass not done
+- WCAG 2.2 AA: 2026-11-25, warn, axe 4.14.0 0 violations on index, om and integritet live at 390 and 1440 px (color-contrast incomplete on 5 to 6 nodes on index, checked by hand 2026-10-06); keyboard pass 2026-12-09 in Chromium, Firefox and WebKit at 360, 390 and 1440 px, pass after the SV/EN focus ring fix
 - UX: 2026-11-24, warn, 6 of 6 script checks pass (index, om, integritet, --interact; was 6 of 6 on 2026-09-24), screenshot review 390 and 1440 px light and dark done; footer orphan separator at 390 px fixed; open: subtitle differs between index and om/integritet (Similarity, taste)
 - Headers (automated): 2026-10-27, pass, 6 of 6 on buildapp.se, Observatory B+ on buildapp.se
 - npm audit (automated): 2026-10-06, n/a, No package.json in repository; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a/buildapp-se.github.io.json
