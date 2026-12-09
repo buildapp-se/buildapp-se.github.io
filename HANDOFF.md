@@ -14,6 +14,7 @@ reviewedAt: 2026-12-09
 Inga agentklara BACKLOG-punkter. Tomma lägen och fellägen: första besöket, JavaScript av, tillgångar nere och okända adresser. Ett fel: en okänd adress gav GitHubs engelska standardsida, som scrollade i sidled på mobil och saknade väg tillbaka. Nu `404.html`, detaljer i BACKLOG `## Tomma lägen och fellägen 2026-12-09`.
 
 - Fälla: Windows filsystem skiljer inte på versaler, så `/OM.html` svarar 200 lokalt men 404 live. Testa 404 med en adress som inte finns i någon skrivning.
+- **Live 2026-12-09 13:42:** Pages-körning 48314852408 lyckades (`9949885`); `buildapp.se/finns-inte` svarar 404 med den nya sidan, `states.mjs` 28 av 28, `axe.mjs` 8 av 8 och `zoom404.mjs` 72 av 72 pass mot buildapp.se.
 
 ## 2026-12-09: nattpass 11 (grenen `natt11/2026-12-09`, worktree `buildapp-se.github.io-1209e`) - klar
 
