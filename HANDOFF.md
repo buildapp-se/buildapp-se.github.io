@@ -16,6 +16,7 @@ Inga agentklara BACKLOG-punkter kvar (samma läge som nattpass 6), inga nya repo
 - `8ad0032`: fokusringen på SV/EN syns (var osynlig på EN på alla tre sidorna).
 - `44b1216`: ingen sidledsscroll vid 360 px och 200 % text på någon av sidorna.
 - Fälla: `scroll-behavior:smooth` gör att ett tabbstopp mäts mitt i rullningen; mät med `reducedMotion: reduce`.
+- **Live 2026-12-09 11:05:** Pages-körning 48277130760 lyckades; `keys.mjs` 756 av 756 och `zoom.mjs` 108 av 108 pass mot buildapp.se.
 
 ## 2026-12-08: nattpass 6 (grenen `natt6/2026-12-08`, worktree `buildapp-se.github.io-1208r`) - klar
 
