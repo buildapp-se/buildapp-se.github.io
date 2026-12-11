@@ -4,7 +4,7 @@ status: active
 currentGoal: Hålla katalogsidan buildapp.se korrekt när projekten bakom dörrarna ändras
 nextAction: Kontrollera efter några dagar att Web Analytics i Cloudflare-dashboarden visar sidvisningar per sökväg (/sipdeck/, /grammat/ osv) och att beaconen inte blockeras av någon CSP-header som senare sätts i zonen
 blockers: []
-reviewedAt: 2026-12-09
+reviewedAt: 2026-12-11
 ---
 
 # Handoff: buildapp.se
@@ -311,3 +311,7 @@ Cross-project audit run from elwyn-dash (session 5 in the daily note). Results w
 ## Automated audit batch, 2026-10-06
 
 Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (headers, npm audit, secrets, Actions, markup, axe at one mobile viewport; TLS and Lighthouse not run). Results are the `(automated)` lines under `## Audits` in CONTEXT.md, findings under `## Granskning 2026-10-06` in BACKLOG.md. Markup pass; axe 0 violations with 5 contrast nodes left for manual review. Headers fail is the shared buildapp.se CSP without `script-src` (zone Transform Rule, owned by elwyn-dash `docs/security.md` §Open 11), not something this repository can fix. No application code or deployment changed. `reviewedAt` was left alone: the goal and next action above were not reviewed.
+
+## 2026-12-11, utläggsregeln
+
+- "Resume here" ovan är inaktuellt: delningsbilden `assets/og-image.png` kom till `main` 2026-08-27 (`a8eb730`) och svarar 200 på buildapp.se. GitHub Pages lägger ut vid push till `main`, så inget väntar på utlägg.
