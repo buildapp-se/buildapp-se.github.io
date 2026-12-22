@@ -9,6 +9,10 @@ reviewedAt: 2026-12-23
 
 # Handoff: buildapp.se
 
+## 2026-12-23: robots.txt (från tidslinjens kvotbatch)
+
+`robots.txt` har en andra `Sitemap:`-rad, `https://buildapp.se/tidslinje/sitemap.xml` (77 händelsesidor som inte står i den här sajtens `sitemap.xml`). Raden måste ligga här eftersom robots.txt bara läses i domänens rot.
+
 ## 2026-12-23: kvotbatch (grenen `kvot/2026-12-23`, worktree `buildapp-se.github.io-1223a`) - klar
 
 - `a383b3f`: dörrikonerna från apparna länkas i 192 px, 124 till 41 KB sammanlagt, samma utseende.
