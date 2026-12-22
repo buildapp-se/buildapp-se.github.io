@@ -10,7 +10,7 @@
   serverar alla en egen 1200x630 PNG med `summary_large_image`. Undersidorna bor i
   egna repon som deployas under samma domän, så deras fixar syntes aldrig här.
   Kontrollera undersidor mot live, aldrig mot det här repots dokument.
-- [ ] Eventuellt egna touch-ikoner per app, i stället för att låna `buildapp.se`:s.
+- [ ] Eventuellt egna touch-ikoner per app, i stället för att låna `buildapp.se`:s. Mätt live 2026-12-23: bara Tidslinjen och ./terminal saknar `apple-touch-icon`. Ikonen (180 px PNG ur `favicon.svg`) och länken görs i de två app-repona.
 
 ## Säkerhet
 
@@ -20,7 +20,7 @@
 
 ## Underhåll
 
-- [ ] Håll dörrarna i takt med projekten. En ny app betyder ett nytt `.door`-block
+- [x] (löpande regel, i takt 2026-12-23: org:ens 14 repon jämförda, bara `bildfab`, `investeringar` och `wow` saknar dörr och alla tre är `noindex`; regeln står i CONTEXT.md) Håll dörrarna i takt med projekten. En ny app betyder ett nytt `.door`-block
   med appens egen accentfärg och riktiga ikon, placerat enligt nyast-överst-regeln.
 
 ## Granskning 2026-09-16
@@ -53,7 +53,7 @@ UX-audit (ux-checks 6 av 6 pass, skärmbildsgranskning 390 och 1440 px, ljust oc
 
 - [x] `[P3]` (rättad 2026-11-24, `ecf3d27`) Sidfoten på `index.html` vid 390 px svenska och 320 px engelska: mittpunkten stod ensam sist på raden och "Om oss" ensam på nästa. Under 30rem står "Fortsättning följer." på egen rad och länkarna på nästa.
 - [x] `[P3]` (rättad 2026-11-24, `e825a03`) `integritet.html` "Projekten bakom dörrarna" saknade Dinodecks och ./terminals policyer, båda live 200. Länkade på svenska och engelska.
-- [ ] `[P2]` `integritet.html` säger att varje projekt bakom en dörr har en egen policy, men Flaskor, Beefcake och Bulk har ingen (ingen fil i repona, inga träffar live). Flaskor och Beefcake har konton. Policyn skrivs i respektive app-repo, sedan läggs länken här. Mätt igen 2026-12-02: fortfarande 404 för alla tre.
+- [ ] `[P2]` `integritet.html` säger att varje projekt bakom en dörr har en egen policy, men Flaskor, Beefcake och Bulk har ingen (ingen fil i repona, inga träffar live). Flaskor och Beefcake har konton. Policyn skrivs i respektive app-repo, sedan läggs länken här. Mätt igen 2026-12-02: fortfarande 404 för alla tre. Utkast skrivna 2026-12-23 med källrad i koden för varje påstående, väntar på Patriks svar och läsning innan de läggs i app-repona.
 - [ ] `[P3]` Undertiteln skiljer sig: "webbappar, spel och guider" på `index.html`, "en samling småprojekt" på `om.html` och `integritet.html` (Similarity). Smakfråga, Patrik väljer.
 
 ## Granskning 2026-11-25
@@ -63,7 +63,7 @@ Fart, tillgänglighet och metadata, mätt live med headless Chromium: 390 px med
 - [x] `[P3]` (rättad 2026-11-25, `26bc551`) `assets/fonts.css` var den enda renderblockerande begäran på alla tre sidorna. Reglerna står nu inline med preload av två typsnitt: renderblockerande 1 till 0, CLS på index vid 1440 px 0,0105 till 0. LCP oförändrad inom brus (index 602 till 588 ms, median).
 - [x] `[P3]` (rättad 2026-11-25, `2c29d92`) `assets/ai-mark.png` var 512 px och 22 710 B för en 72 px ikon; nu 216 px palett-PNG, 4 254 B, `?v=4`. De fyra översta dörrikonerna (ovanför vecket vid 390 px) laddas inte längre lat. Index överför 274 till 253 KB.
 - [x] Metadata kontrollerad, inget att rätta: unik titel och beskrivning, `lang="sv"`, canonical, `og:image` 1200x630 och favicon på alla tre sidorna; ingen PWA, alltså inget manifest. axe-core 4.14.0: 0 fel på alla tre sidorna i båda bredderna.
-- [ ] `[P3]` Dörrikonerna från apparna är 512 px PNG men visas i 52 till 72 px: Dinodeck 47 KB, Grammat 22 KB, Sipdeck 17 KB, Beefcake 15 KB. Sex app-PNG:er väger sammanlagt 124 KB (uppmätt med curl). En mindre variant görs i respektive app-repo: regeln är att länka appens riktiga ikon, så filen skapas där, inte här.
+- [x] `[P3]` (rättad 2026-12-23, `a383b3f`: apparna hade redan 192 px-varianter live, länkarna bytta; sex ikoner 123 925 B till 41 036 B) Dörrikonerna från apparna är 512 px PNG men visas i 52 till 72 px: Dinodeck 47 KB, Grammat 22 KB, Sipdeck 17 KB, Beefcake 15 KB. Sex app-PNG:er väger sammanlagt 124 KB (uppmätt med curl). En mindre variant görs i respektive app-repo: regeln är att länka appens riktiga ikon, så filen skapas där, inte här.
 - [x] `[P3]` (rättad 2026-11-25, `5b92166`) CLS 0,018 på index vid 390 px: undertiteln i sidhuvudet stod på en rad i reservtypsnittet (Consolas på Windows) och på två i IBM Plex Mono, så `main` flyttades 16,8 px när typsnittet kom. `--font-mono` har nu `'Courier New'` före `monospace` (samma teckenbredd som Plex Mono) på alla tre sidorna. Live med typsnitten fördröjda 1,5 s: 390 px 0,0185 till 0,0006 (svenska) och 0,0002 (engelska).
 - [x] `[P3]` (rättad 2026-12-08, `b2f4114`) CLS 0,0086 på index vid 1440 px med typsnitten fördröjda 1,5 s. Orsaken var inte radbrytningen i sig utan `.door-desc{max-width:52ch}`: `ch` är nollans bredd i det typsnitt som just används (0,6 em i Plex, 0,556 em i Arial), så textspalten var 31 px smalare innan Plex kom. Nu `31.2em`, samma bredd i Plex. Lokalt, median av 3: 1440 px engelska 0,0283 till 0,0001, svenska 0,0095 till 0,0032; 1280 px 0,025 till 0,0002 och 0,0089 till 0,0020. Kvar på svenska: Grammats beskrivning blir en rad längre i Plex. Ett metrikanpassat reservtypsnitt (`size-adjust` på Arial, 99 till 105 %) provades och gav ingen CLS-vinst, så det lades inte in.
 
@@ -114,3 +114,11 @@ Headless Chromium mot en lokal server som svarar som Pages (okänd adress ger `4
 
 - [x] `[P2]` (rättad 2026-12-09) En felstavad adress (`buildapp.se/sipdek`, `/finns-inte`, `/a/b/c`) gav GitHubs engelska standardsida "Page not found · GitHub Pages": 700 px bred, så den scrollade i sidled på mobil (320 och 390 px), ingen länk tillbaka till katalogen och inget språkval. Nu `404.html` i husets skylt, svenska och engelska via samma språkval, länk till dörrarna, `noindex`. `states.mjs`: 10 fel av 28 live före, 28 av 28 lokalt efter; axe 0 fel (ljust och mörkt, 390 och 1440 px, sv och en), `zoom404.mjs` 72 av 72 och `keys404.mjs` 288 av 288 i Chromium, Firefox och WebKit.
 - [x] Utan fel: första besöket utan `localStorage` väljer svenska för `sv-SE` och engelska för `en-US` och `de-DE`, med rätt knapp aktiv; med JavaScript av visas svensk text på alla tre sidorna (engelskan är dold, språkknapparna gör inget); med ikoner, typsnitt och favicon blockerade finns rubrik och länkar kvar utan skriptfel. Sidan hämtar inga data, så det finns inga tomma listor, laddningsindikatorer eller formulär att driva till fel.
+
+## Kvotbatch 2026-12-23
+
+Headless Chromium mot live-adressen med sidans HTML utbytt. Skript utanför repot: `%TEMP%/aifabriken-lanes/kvot-buildapp-se.github.io/`.
+
+- [x] `[P3]` (rättad 2026-12-23, `a383b3f`) Dörrikonerna laddas i 192 px i stället för 512. `icons.mjs` (393 px i 3x och 1280 px i 1x och 2x, ljust och mörkt): alla sex svarar 200, dörrarnas lådor oförändrade, medelskillnad per ikon högst 1,38 av 255.
+- [x] `[P2]` (rättad 2026-12-23, `9a4e9f9`) Dinodecks dörr sa 50 dinosaurier, men appen har 70 kort sedan 2026-12-22. Nu "över 50" / "over 50", så texten håller när fler läggs till. `facts.mjs` räknar korten i appens live-kod: fel före, pass efter. Sipdecks "Över 200" stämmer (245), liksom de åtta startkorten.
+- [x] `page.mjs`: 360, 393 och 1280 px, svenska och engelska: ingen sidledsscroll, axe 0 fel, inga skriptfel.

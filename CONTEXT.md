@@ -19,7 +19,7 @@ produkt, den är huset, och varje undersida är en dörr.
   transparenta hörn; dörren visar 72 px gånger 3 i pixeltäthet) är en rendering av `favicon.svg` i repot `ai` ("Två banor"). Byter /ai ikon
   måste den renderas om här i 216 px, och `?v=` i `index.html` höjas: Cloudflare och webbläsare
   cachar filen i 4 timmar. Hämta inte den nya `?v=`-adressen före deployen, då cachas
-  den gamla bilden under den. Övriga appars ikoner refereras direkt via `buildapp.se`.
+  den gamla bilden under den. Övriga appars ikoner refereras direkt via `buildapp.se`, i 192 px-varianten (512 px är tre gånger tyngre utan synlig vinst i 52 till 72 px).
 - `404.html` visas av GitHub Pages för varje okänd adress på org-roten, på vilket djup som helst, med status 404. Den är `om.html`:s skal med `noindex` och bara absoluta sökvägar (`/assets/...`); en relativ sökväg går sönder på `/a/b/c`. Ändras skylten, typsnitten eller språkskriptet i `om.html` gäller samma ändring här.
 
 ```mermaid
@@ -116,4 +116,4 @@ Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; con
 - Database: 2026-10-25, none, static site
 - ZAP baseline: 2026-10-27, n/a, static site on GitHub Pages with no server, cookies or forms; headers, TLS and markup are covered by their own columns, so a passive ZAP scan would repeat them
 - Dependabot: 2026-10-29, pass, 0 open alerts
-- Performance: 2026-12-08, pass, CLS on index with fonts delayed 1,5 s, local, median of 3: 1440 px en 0,0283 to 0,0001 and sv 0,0095 to 0,0032 after `.door-desc` max-width moved from ch to em. 2026-11-25: live at 390 px with 4x CPU and Slow 4G: LCP index 588 ms, om 504, integritet 584 (median of 3, text LCP, unchanged within noise from 602/516/582 before); CLS index 0,018 mobile, 0 desktop (was 0,011), and later the same day with fonts delayed 1,5 s: 390 px 0,0185 to 0,0006 (mono fallback), 1440 px 0,0086; render-blocking requests 1 to 0; index transfer 274 to 253 KB. Largest asset: Dinodeck icon 47 KB at 512 px shown at 52 to 72 px (owned by the dinodeck repo)
+- Performance: 2026-12-08, pass, CLS on index with fonts delayed 1,5 s, local, median of 3: 1440 px en 0,0283 to 0,0001 and sv 0,0095 to 0,0032 after `.door-desc` max-width moved from ch to em. 2026-11-25: live at 390 px with 4x CPU and Slow 4G: LCP index 588 ms, om 504, integritet 584 (median of 3, text LCP, unchanged within noise from 602/516/582 before); CLS index 0,018 mobile, 0 desktop (was 0,011), and later the same day with fonts delayed 1,5 s: 390 px 0,0185 to 0,0006 (mono fallback), 1440 px 0,0086; render-blocking requests 1 to 0; index transfer 274 to 253 KB. 2026-12-23: the six app PNG icons went from 124 to 41 KB (192 px variants), largest is Dinodeck at 13 KB

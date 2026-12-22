@@ -4,10 +4,17 @@ status: active
 currentGoal: Hålla katalogsidan buildapp.se korrekt när projekten bakom dörrarna ändras
 nextAction: Kontrollera efter några dagar att Web Analytics i Cloudflare-dashboarden visar sidvisningar per sökväg (/sipdeck/, /grammat/ osv) och att beaconen inte blockeras av någon CSP-header som senare sätts i zonen
 blockers: []
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-23
 ---
 
 # Handoff: buildapp.se
+
+## 2026-12-23: kvotbatch (grenen `kvot/2026-12-23`, worktree `buildapp-se.github.io-1223a`) - klar
+
+- `a383b3f`: dörrikonerna från apparna länkas i 192 px, 124 till 41 KB sammanlagt, samma utseende.
+- `9a4e9f9`: Dinodecks dörr säger "över 50 dinosaurier" (appen har 70).
+- Policyutkast för Flaskor, Beefcake och Bulk är skrivna men ligger med avsikt utanför det här publika repot, i `C:/dev/aifabriken/runs/2026-12-23-kvotbatch/policyutkast/`. När Patrik godkänt dem läggs sidorna i app-repona och länkas från `integritet.html`.
+- Kvar: touch-ikoner för Tidslinjen och ./terminal (i deras repon), CAA (zonen) och undertiteln (smak).
 
 ## 2026-12-09: nattpass 14 (grenen `natt14/2026-12-09`, worktree `buildapp-se.github.io-1209h`) - klar
 
