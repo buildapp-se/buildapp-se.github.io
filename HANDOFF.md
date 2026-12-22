@@ -14,6 +14,8 @@ reviewedAt: 2026-12-23
 - `a383b3f`: dörrikonerna från apparna länkas i 192 px, 124 till 41 KB sammanlagt, samma utseende.
 - `9a4e9f9`: Dinodecks dörr säger "över 50 dinosaurier" (appen har 70).
 - Policyutkast för Flaskor, Beefcake och Bulk är skrivna men ligger med avsikt utanför det här publika repot, i `C:/dev/aifabriken/runs/2026-12-23-kvotbatch/policyutkast/`. När Patrik godkänt dem läggs sidorna i app-repona och länkas från `integritet.html`.
+- **Live 2026-12-23 00:22:** Pages-körning 51196638284 lyckades; `page.mjs`, `facts.mjs` och `icons.mjs` pass mot buildapp.se.
+- Push: vanlig `git push origin HEAD:main` fungerar. Kommandot med `gh auth git-credential` under 2026-09-23 ger 403 när ett annat `gh`-konto är aktivt.
 - Kvar: touch-ikoner för Tidslinjen och ./terminal (i deras repon), CAA (zonen) och undertiteln (smak).
 
 ## 2026-12-09: nattpass 14 (grenen `natt14/2026-12-09`, worktree `buildapp-se.github.io-1209h`) - klar
