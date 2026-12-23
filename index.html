@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-sv="Webbappar, spel och guider | buildapp.se" data-en="Web apps, games and guides | buildapp.se">Webbappar, spel och guider | buildapp.se</title>
+<title>Webbappar, spel och guider | buildapp.se</title>
 <link rel="canonical" href="https://buildapp.se/">
+<link rel="alternate" hreflang="sv" href="https://buildapp.se/">
+<link rel="alternate" hreflang="en" href="https://buildapp.se/en/">
+<link rel="alternate" hreflang="x-default" href="https://buildapp.se/en/">
 <meta name="description" content="Små webbappar, spel och guider: cocktails, recept i gram, vinkällare, AI-bolagen på en karta, arbetarrörelsens historia och Valheim. Gratis, de flesta utan konto.">
 
 <meta property="og:type" content="website">
@@ -17,10 +20,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:locale" content="sv_SE">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Webbappar, spel och guider | buildapp.se">
 <meta name="twitter:description" content="Små webbappar, spel och guider: cocktails, recept i gram, vinkällare, AI-bolagen på en karta, arbetarrörelsens historia och Valheim. Gratis, de flesta utan konto.">
 <meta name="twitter:image" content="https://buildapp.se/assets/og-image.png">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"buildapp.se","url":"https://buildapp.se/"}</script>
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
@@ -69,12 +75,12 @@ a{color:inherit;text-decoration:none}
 .eyebrow{display:block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:.35em}
 
 .lang-toggle{display:flex;border:1.5px solid var(--line);border-radius:100px;overflow:hidden;flex-shrink:0}
-.lang-toggle button{background:transparent;border:0;cursor:pointer;padding:.4em .9em;min-height:44px;min-width:44px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.06em;color:var(--ink-2)}
-.lang-toggle button.active{background:var(--ink);color:var(--wall-2)}
-/* Pillens overflow:hidden klipper en yttre ring, så fokus ritas inuti knappen i textens färg (syns på både aktiv och inaktiv). */
-.lang-toggle button:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
-.lang-toggle button:first-child{border-radius:100px 0 0 100px}.lang-toggle button:last-child{border-radius:0 100px 100px 0}
-@media (forced-colors: active){.lang-toggle button.active{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+.lang-toggle a{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:.4em .9em;min-height:44px;min-width:44px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.06em;color:var(--ink-2)}
+.lang-toggle a.active{background:var(--ink);color:var(--wall-2)}
+/* Pillens overflow:hidden klipper en yttre ring, så fokus ritas inuti länken i textens färg (syns på både aktiv och inaktiv). */
+.lang-toggle a:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.lang-toggle a:first-child{border-radius:100px 0 0 100px}.lang-toggle a:last-child{border-radius:0 100px 100px 0}
+@media (forced-colors: active){.lang-toggle a.active{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 
 .street{display:flex;flex-direction:column}
 
@@ -100,6 +106,8 @@ a{color:inherit;text-decoration:none}
 .door-tag{display:block;font-size:.85rem;font-weight:600;color:var(--tag);margin-top:.3em}
 .door-desc{display:block;font-size:.9rem;color:var(--ink-2);margin-top:.5em;max-width:31.2em}
 
+.door-preview{display:block;width:min(100%,15rem);height:auto;aspect-ratio:1200/630;object-fit:cover;margin-top:.9em;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+
 .door-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
 .door-langs{display:flex;gap:.3rem}
 .door-langs span{font-family:var(--font-mono);font-size:.62rem;font-weight:500;letter-spacing:.06em;color:var(--ink-2);border:1px solid var(--line);border-radius:100px;padding:.05em .55em}
@@ -111,9 +119,11 @@ a{color:inherit;text-decoration:none}
 @media (max-width:30rem){.street-foot .wrap>span:first-child{display:block}.street-foot .wrap>span:first-child+.foot-sep{display:none}}
 .foot-link{display:inline-block;padding:14px 2px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .foot-link:hover{text-decoration-color:currentColor}
+@media (max-width:22rem){.foot-sep{display:none}.foot-link{margin:0 .5em}}
 
 @media (max-width: 640px){
   .door-row{grid-template-columns:auto 1fr;row-gap:.25rem}
+  .door-preview{margin-bottom:.5em}
   .door-meta{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;justify-self:start}
 }
 @media (prefers-reduced-motion: reduce){
@@ -135,13 +145,13 @@ a{color:inherit;text-decoration:none}
       </svg>
       <h1 class="brand-text">
         <span class="wordmark">buildapp<span class="dot">.</span>se</span>
-        <span class="eyebrow" data-sv="webbappar, spel och guider" data-en="web apps, games and guides">webbappar, spel och guider</span>
+        <span class="eyebrow">webbappar, spel och guider</span>
       </h1>
     </a>
-    <div class="lang-toggle" role="group" aria-label="Språk / Language">
-      <button type="button" data-lang="sv">SV</button>
-      <button type="button" data-lang="en">EN</button>
-    </div>
+    <nav class="lang-toggle" aria-label="Språk">
+      <a href="/" hreflang="sv" lang="sv" class="active" aria-current="page">SV</a>
+      <a href="/en/" hreflang="en" lang="en">EN</a>
+    </nav>
   </div>
 </header>
 
@@ -152,10 +162,9 @@ a{color:inherit;text-decoration:none}
       <span class="door-icon"><img src="https://buildapp.se/flaskor/pwa-192x192.png" alt="" width="72" height="72"></span>
       <div class="door-body">
         <h2 class="door-title">Flaskor</h2>
-        <span class="door-tag" data-sv="Vinkällare, önskelista och barskåp." data-en="Wine cellar, wishlist and bar cabinet.">Vinkällare, önskelista och barskåp.</span>
-        <span class="door-desc"
-          data-sv="Lägg in flaskor med Systembolagets artikelnummer och få pris, drickfönster och Vivino-betyg. Prova utan konto, eller logga in och dela källaren med dem du bor med."
-          data-en="Add bottles by Systembolaget article number and get price, drinking window and Vivino rating. Try it without an account, or sign in and share the cellar with the people you live with. Swedish only.">Lägg in flaskor med Systembolagets artikelnummer och få pris, drickfönster och Vivino-betyg. Prova utan konto, eller logga in och dela källaren med dem du bor med.</span>
+        <span class="door-tag">Vinkällare, önskelista och barskåp.</span>
+        <span class="door-desc">Lägg in flaskor med Systembolagets artikelnummer och få pris, drickfönster och Vivino-betyg. Prova utan konto, eller logga in och dela källaren med dem du bor med.</span>
+        <img class="door-preview" src="https://buildapp.se/flaskor/og-image.png" alt="" width="1200" height="630" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <span class="door-meta"><span class="door-slug">/flaskor</span><span class="door-langs"><span>SV</span></span></span>
     </div>
@@ -167,9 +176,8 @@ a{color:inherit;text-decoration:none}
       <div class="door-body">
         <h2 class="door-title">Sipdeck</h2>
         <span class="door-tag">Swipe. Save. Shake.</span>
-        <span class="door-desc"
-          data-sv="Över 200 drinkar i en svepbar kortlek. Svep höger för att spara, vänster för att skippa, snurra på hjulet om du inte kan bestämma dig. Gratis, med konto följer favoriterna med mellan mobil och dator."
-          data-en="Over 200 drinks in a swipeable card deck. Swipe right to save, left to skip, spin the wheel if you can't decide. Free, with an account your favorites follow you across devices.">Över 200 drinkar i en svepbar kortlek. Svep höger för att spara, vänster för att skippa, snurra på hjulet om du inte kan bestämma dig. Gratis, med konto följer favoriterna med mellan mobil och dator.</span>
+        <span class="door-desc">Över 200 drinkar i en svepbar kortlek. Svep höger för att spara, vänster för att skippa, snurra på hjulet om du inte kan bestämma dig. Gratis, med konto följer favoriterna med mellan mobil och dator.</span>
+        <img class="door-preview" src="https://buildapp.se/sipdeck/og.png" alt="" width="1200" height="630" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <span class="door-meta"><span class="door-slug">/sipdeck</span><span class="door-langs"><span>SV</span><span>EN</span></span></span>
     </div>
@@ -180,10 +188,9 @@ a{color:inherit;text-decoration:none}
       <span class="door-icon"><img src="https://buildapp.se/grammat/icons/icon-192.png" alt="" width="72" height="72"></span>
       <div class="door-body">
         <h2 class="door-title">Grammat</h2>
-        <span class="door-tag" data-sv="Recept och inköpslista, allt i gram." data-en="Recipes and a shopping list, all in grams.">Recept och inköpslista, allt i gram.</span>
-        <span class="door-desc"
-          data-sv="Klistra in en länk eller ett recept, AI:n gör om det till rätt format automatiskt. Inköpslistan slår ihop alla recept till en lista du bockar av i butiken. Gratis, dela konto med sambon och spara era egna recept."
-          data-en="Paste in a link or a recipe and AI reformats it for you. The shopping list adds every recipe together into one list you check off in the store. Free, share an account with your partner and save your own recipes.">Klistra in en länk eller ett recept, AI:n gör om det till rätt format automatiskt. Inköpslistan slår ihop alla recept till en lista du bockar av i butiken. Gratis, dela konto med sambon och spara era egna recept.</span>
+        <span class="door-tag">Recept och inköpslista, allt i gram.</span>
+        <span class="door-desc">Klistra in en länk eller ett recept, AI:n gör om det till rätt format automatiskt. Inköpslistan slår ihop alla recept till en lista du bockar av i butiken. Gratis, dela konto med sambon och spara era egna recept.</span>
+        <img class="door-preview" src="https://buildapp.se/grammat/og.png" alt="" width="1200" height="630" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <span class="door-meta"><span class="door-slug">/grammat</span><span class="door-langs"><span>SV</span></span></span>
     </div>
@@ -191,13 +198,12 @@ a{color:inherit;text-decoration:none}
 
   <a class="door" style="--accent:#35606F" href="https://buildapp.se/ai/">
     <div class="wrap door-row">
-      <span class="door-icon"><img src="./assets/ai-mark.png?v=4" alt="" width="72" height="72"></span>
+      <span class="door-icon"><img src="/assets/ai-mark.png?v=4" alt="" width="72" height="72"></span>
       <div class="door-body">
-        <h2 class="door-title" data-sv="AI: från idé till publicerad sida" data-en="AI: from idea to published site">AI: från idé till publicerad sida</h2>
-        <span class="door-tag" data-sv="AI-bolagen på en karta." data-en="The AI labs on a map.">AI-bolagen på en karta.</span>
-        <span class="door-desc"
-          data-sv="Se vilka modeller och verktyg bolagen har, och följ vägen från idé till en publicerad sida, steg för steg. Gratis, ingen inloggning behövs."
-          data-en="See the models and tools each lab offers, then follow the path from idea to a published site, step by step. Free, no login needed.">Se vilka modeller och verktyg bolagen har, och följ vägen från idé till en publicerad sida, steg för steg. Gratis, ingen inloggning behövs.</span>
+        <h2 class="door-title">AI: från idé till publicerad sida</h2>
+        <span class="door-tag">AI-bolagen på en karta.</span>
+        <span class="door-desc">Se vilka modeller och verktyg bolagen har, och följ vägen från idé till en publicerad sida, steg för steg. Gratis, ingen inloggning behövs.</span>
+        <img class="door-preview" src="https://buildapp.se/ai/og.png" alt="" width="1200" height="630" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <span class="door-meta"><span class="door-slug">/ai</span><span class="door-langs"><span>SV</span><span>EN</span></span></span>
     </div>
@@ -207,11 +213,10 @@ a{color:inherit;text-decoration:none}
     <div class="wrap door-row">
       <span class="door-icon"><img src="https://buildapp.se/tidslinje/favicon.svg" alt="" width="72" height="72" loading="lazy"></span>
       <div class="door-body">
-        <h2 class="door-title" data-sv="Arbetarrörelsens tidslinje" data-en="The Labor Movement's Timeline">Arbetarrörelsens tidslinje</h2>
-        <span class="door-tag" data-sv="Svensk arbetarrörelse, 1846 till idag." data-en="The Swedish labor movement, 1846 to today.">Svensk arbetarrörelse, 1846 till idag.</span>
-        <span class="door-desc"
-          data-sv="Klicka dig igenom tre epoker och fördjupa dig i varje händelse med poddar och videolänkar. Gratis och öppen för alla, byggd för fackliga kurser och nyfikna."
-          data-en="Click through three eras and dig deeper into each event with podcasts and video links. Free and open to everyone, built for union courses and the curious.">Klicka dig igenom tre epoker och fördjupa dig i varje händelse med poddar och videolänkar. Gratis och öppen för alla, byggd för fackliga kurser och nyfikna.</span>
+        <h2 class="door-title">Arbetarrörelsens tidslinje</h2>
+        <span class="door-tag">Svensk arbetarrörelse, 1846 till idag.</span>
+        <span class="door-desc">Klicka dig igenom tre epoker och fördjupa dig i varje händelse med poddar och videolänkar. Gratis och öppen för alla, byggd för fackliga kurser och nyfikna.</span>
+        <img class="door-preview" src="https://buildapp.se/tidslinje/og.png" alt="" width="1200" height="630" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <span class="door-meta"><span class="door-slug">/tidslinje</span><span class="door-langs"><span>SV</span></span></span>
     </div>
@@ -219,31 +224,28 @@ a{color:inherit;text-decoration:none}
 
   <a class="door" style="--accent:#d8a13a;--tag:color-mix(in srgb,#d8a13a 40%,var(--ink))" href="https://buildapp.se/valheim/">
     <div class="wrap door-row">
-      <span class="door-icon"><img src="./assets/valheim-mark.svg" alt="" width="72" height="72" loading="lazy"></span>
+      <span class="door-icon"><img src="/assets/valheim-mark.svg" alt="" width="72" height="72" loading="lazy"></span>
       <div class="door-body">
         <h2 class="door-title">Valheim Food Planner</h2>
-        <span class="door-tag" data-sv="Bästa maten för ditt bygge." data-en="The best food for your build.">Bästa maten för ditt bygge.</span>
-        <span class="door-desc"
-          data-sv="Välj hur långt du kommit så döljs allt från senare biomer. Få de bästa matkombinationerna för ditt bygge och en lista över vad du ska samla ihop för att laga dem. Gratis, ingen inloggning behövs."
-          data-en="Pick how far you've got and everything from later biomes stays hidden. Get the best food combos for your build and a list of what to gather to cook them. Free, no login needed.">Välj hur långt du kommit så döljs allt från senare biomer. Få de bästa matkombinationerna för ditt bygge och en lista över vad du ska samla ihop för att laga dem. Gratis, ingen inloggning behövs.</span>
+        <span class="door-tag">Bästa maten för ditt bygge.</span>
+        <span class="door-desc">Välj hur långt du kommit så döljs allt från senare biomer. Få de bästa matkombinationerna för ditt bygge och en lista över vad du ska samla ihop för att laga dem. Gratis, ingen inloggning behövs.</span>
+        <img class="door-preview" src="https://buildapp.se/valheim/icons/og.png" alt="" width="1200" height="630" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <span class="door-meta"><span class="door-slug">/valheim</span><span class="door-langs"><span>EN</span></span></span>
     </div>
   </a>
 
-  <h2 class="wrap section-label" data-sv="Under arbete" data-en="Work in progress">Under arbete</h2>
+  <h2 class="wrap section-label">Under arbete</h2>
 
   <a class="door wip" style="--accent:#1F9E66;--tag:color-mix(in srgb,#1F9E66 45%,var(--ink))" href="https://buildapp.se/terminal/">
     <div class="wrap door-row">
-      <span class="door-icon"><img src="https://buildapp.se/terminal/favicon.svg" alt="" width="72" height="72" loading="lazy"><span class="wip-banner" aria-hidden="true" data-sv="Under&#10;arbete" data-en="Work in&#10;progress">Under
+      <span class="door-icon"><img src="https://buildapp.se/terminal/favicon.svg" alt="" width="72" height="72" loading="lazy"><span class="wip-banner" aria-hidden="true">Under
 arbete</span></span>
       <div class="door-body">
         <h3 class="door-title">./terminal</h3>
-        <span class="sr-only" data-sv="Under arbete." data-en="Work in progress.">Under arbete.</span>
-        <span class="door-tag" data-sv="Lär dig terminalen genom att spela." data-en="Learn the terminal by playing.">Lär dig terminalen genom att spela.</span>
-        <span class="door-desc"
-          data-sv="Kommandon faller som tetrisblock och du skriver rätt innan de landar. Välj bash eller PowerShell och öva på filer och mappar, git och verktygen Claude Code använder. Gratis, ingen inloggning."
-          data-en="Commands fall like Tetris blocks and you type the right one before they land. Pick bash or PowerShell and practice files and folders, git and the tools Claude Code uses. Free, no login. Swedish only.">Kommandon faller som tetrisblock och du skriver rätt innan de landar. Välj bash eller PowerShell och öva på filer och mappar, git och verktygen Claude Code använder. Gratis, ingen inloggning.</span>
+        <span class="sr-only">Under arbete.</span>
+        <span class="door-tag">Lär dig terminalen genom att spela.</span>
+        <span class="door-desc">Kommandon faller som tetrisblock och du skriver rätt innan de landar. Välj bash eller PowerShell och öva på filer och mappar, git och verktygen Claude Code använder. Gratis, ingen inloggning.</span>
       </div>
       <span class="door-meta"><span class="door-slug">/terminal</span><span class="door-langs"><span>SV</span></span></span>
     </div>
@@ -251,15 +253,13 @@ arbete</span></span>
 
   <a class="door wip" style="--accent:#f2a03d;--tag:color-mix(in srgb,#f2a03d 40%,var(--ink))" href="https://buildapp.se/dinodeck/">
     <div class="wrap door-row">
-      <span class="door-icon"><img src="https://buildapp.se/dinodeck/icons/icon-192.png" alt="" width="72" height="72" loading="lazy"><span class="wip-banner" aria-hidden="true" data-sv="Under&#10;arbete" data-en="Work in&#10;progress">Under
+      <span class="door-icon"><img src="https://buildapp.se/dinodeck/icons/icon-192.png" alt="" width="72" height="72" loading="lazy"><span class="wip-banner" aria-hidden="true">Under
 arbete</span></span>
       <div class="door-body">
         <h3 class="door-title">Dinodeck</h3>
-        <span class="sr-only" data-sv="Under arbete." data-en="Work in progress.">Under arbete.</span>
-        <span class="door-tag" data-sv="Dinosauriekort för barn." data-en="Dinosaur cards for kids.">Dinosauriekort för barn.</span>
-        <span class="door-desc"
-          data-sv="Svep dig igenom över 50 dinosaurier och andra urtidsdjur. Åtta kort är öppna från start, resten vinner du i utmaningar. Gratis, inget konto."
-          data-en="Swipe through over 50 dinosaurs and other prehistoric animals. Eight cards are open from the start, the rest you win in challenges. Free, no account.">Svep dig igenom över 50 dinosaurier och andra urtidsdjur. Åtta kort är öppna från start, resten vinner du i utmaningar. Gratis, inget konto.</span>
+        <span class="sr-only">Under arbete.</span>
+        <span class="door-tag">Dinosauriekort för barn.</span>
+        <span class="door-desc">Svep dig igenom över 50 dinosaurier och andra urtidsdjur. Åtta kort är öppna från start, resten vinner du i utmaningar. Gratis, inget konto.</span>
       </div>
       <span class="door-meta"><span class="door-slug">/dinodeck</span><span class="door-langs"><span>SV</span><span>EN</span></span></span>
     </div>
@@ -267,15 +267,13 @@ arbete</span></span>
 
   <a class="door wip" style="--accent:#137738;--tag:color-mix(in srgb,#137738 45%,var(--ink))" href="https://buildapp.se/bulk/">
     <div class="wrap door-row">
-      <span class="door-icon"><img src="https://buildapp.se/bulk/icon-192.png" alt="" width="72" height="72" loading="lazy"><span class="wip-banner" aria-hidden="true" data-sv="Under&#10;arbete" data-en="Work in&#10;progress">Under
+      <span class="door-icon"><img src="https://buildapp.se/bulk/icon-192.png" alt="" width="72" height="72" loading="lazy"><span class="wip-banner" aria-hidden="true">Under
 arbete</span></span>
       <div class="door-body">
         <h3 class="door-title">Bulk</h3>
-        <span class="sr-only" data-sv="Under arbete." data-en="Work in progress.">Under arbete.</span>
-        <span class="door-tag" data-sv="Mealprep i bulk, ny smak per låda." data-en="Meal prep in bulk, a new flavor per box.">Mealprep i bulk, ny smak per låda.</span>
-        <span class="door-desc"
-          data-sv="Laga neutrala baser i bulk och byt smak per låda med ett smakkit. Räknar näring, inköpslista och tillagningsschema. Gratis, ingen inloggning."
-          data-en="Cook neutral bases in bulk and change the flavor per box with a flavor kit. Works out nutrition, a shopping list and a cooking schedule. Free, no login. Swedish only.">Laga neutrala baser i bulk och byt smak per låda med ett smakkit. Räknar näring, inköpslista och tillagningsschema. Gratis, ingen inloggning.</span>
+        <span class="sr-only">Under arbete.</span>
+        <span class="door-tag">Mealprep i bulk, ny smak per låda.</span>
+        <span class="door-desc">Laga neutrala baser i bulk och byt smak per låda med ett smakkit. Räknar näring, inköpslista och tillagningsschema. Gratis, ingen inloggning.</span>
       </div>
       <span class="door-meta"><span class="door-slug">/bulk</span><span class="door-langs"><span>SV</span></span></span>
     </div>
@@ -283,15 +281,13 @@ arbete</span></span>
 
   <a class="door wip" style="--accent:#b8202f" href="https://buildapp.se/beefcake/">
     <div class="wrap door-row">
-      <span class="door-icon"><img src="https://buildapp.se/beefcake/icons/icon-192.png" alt="" width="72" height="72" loading="lazy"><span class="wip-banner" aria-hidden="true" data-sv="Under&#10;arbete" data-en="Work in&#10;progress">Under
+      <span class="door-icon"><img src="https://buildapp.se/beefcake/icons/icon-192.png" alt="" width="72" height="72" loading="lazy"><span class="wip-banner" aria-hidden="true">Under
 arbete</span></span>
       <div class="door-body">
         <h3 class="door-title">Beefcake</h3>
-        <span class="sr-only" data-sv="Under arbete." data-en="Work in progress.">Under arbete.</span>
-        <span class="door-tag" data-sv="Träningslogg för styrketräning." data-en="A training log for strength training.">Träningslogg för styrketräning.</span>
-        <span class="door-desc"
-          data-sv="Välj dagens pass, se vad du lyfte förra gången, justera vikterna och spara. Gratis, fungerar utan konto, logga in för att spara passen i molnet."
-          data-en="Pick today's workout, see what you lifted last time, adjust the weights and save. Free, works without an account, sign in to keep your workouts in the cloud. Swedish only.">Välj dagens pass, se vad du lyfte förra gången, justera vikterna och spara. Gratis, fungerar utan konto, logga in för att spara passen i molnet.</span>
+        <span class="sr-only">Under arbete.</span>
+        <span class="door-tag">Träningslogg för styrketräning.</span>
+        <span class="door-desc">Välj dagens pass, se vad du lyfte förra gången, justera vikterna och spara. Gratis, fungerar utan konto, logga in för att spara passen i molnet.</span>
       </div>
       <span class="door-meta"><span class="door-slug">/beefcake</span><span class="door-langs"><span>SV</span></span></span>
     </div>
@@ -301,45 +297,12 @@ arbete</span></span>
 
 <footer class="street-foot">
   <div class="wrap">
-    <span data-sv="Fortsättning följer." data-en="To be continued.">Fortsättning följer.</span>
-    <span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" href="/integritet.html" data-sv="Integritetspolicy" data-en="Privacy policy">Integritetspolicy</a>
-    <span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" href="/om.html" data-sv="Om oss" data-en="About us">Om oss</a>
+    <span>Fortsättning följer.</span>
+    <span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" href="/integritet.html">Integritetspolicy</a>
+    <span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" href="/om.html">Om oss</a>
+    <span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" href="mailto:kontakt@buildapp.se?subject=Synpunkter%20p%C3%A5%20buildapp.se">Synpunkter</a>
   </div>
 </footer>
-
-<script>
-(function(){
-  var KEY = 'buildapp-lang';
-  var toggle = document.querySelector('.lang-toggle');
-  var buttons = toggle.querySelectorAll('button');
-
-  function apply(lang){
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-sv]').forEach(function(el){
-      el.textContent = lang === 'sv' ? el.getAttribute('data-sv') : el.getAttribute('data-en');
-    });
-    buttons.forEach(function(b){ var on = b.dataset.lang === lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-  }
-
-  // Back-knappen kan visa sidan ur bfcache, och en annan flik kan ha bytt språk: läs om valet då.
-  function load(){
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved !== 'sv' && saved !== 'en') saved = (navigator.language || 'sv').toLowerCase().indexOf('sv') === 0 ? 'sv' : 'en';
-    apply(saved);
-  }
-  load();
-  addEventListener('pageshow', function(e){ if (e.persisted) load(); });
-  addEventListener('storage', load);
-
-  toggle.addEventListener('click', function(e){
-    var btn = e.target.closest('button[data-lang]');
-    if(!btn) return;
-    try { localStorage.setItem(KEY, btn.dataset.lang); } catch (e) {}
-    apply(btn.dataset.lang);
-  });
-})();
-</script>
 
 </body>
 </html>

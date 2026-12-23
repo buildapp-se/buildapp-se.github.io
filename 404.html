@@ -88,7 +88,7 @@ main a:hover{border-color:var(--accent)}
 
 <header class="street-sign">
   <div class="wrap sign-row">
-    <a class="brand" href="/">
+    <a class="brand" href="/" data-home>
       <svg class="brand-icon" viewBox="0 0 52 52" aria-hidden="true">
         <rect x="1" y="1" width="50" height="50" rx="10" fill="var(--ink)"/>
         <polygon points="26,11 40,24 12,24" fill="var(--wall)"/>
@@ -105,7 +105,7 @@ main a:hover{border-color:var(--accent)}
         <button type="button" data-lang="sv">SV</button>
         <button type="button" data-lang="en">EN</button>
       </div>
-      <a class="back" href="/" data-sv="&larr; Tillbaka" data-en="&larr; Back">&larr; Tillbaka</a>
+      <a class="back" href="/" data-home data-sv="&larr; Tillbaka" data-en="&larr; Back">&larr; Tillbaka</a>
     </div>
   </div>
 </header>
@@ -121,19 +121,18 @@ main a:hover{border-color:var(--accent)}
 <div lang="en" data-doc="en" hidden>
   <h1>Page not found</h1>
   <p class="lede">This address leads nowhere. It may be misspelled, or the page has moved.</p>
-  <p><a href="/">To all the doors on buildapp.se</a></p>
+  <p><a href="/en/">To all the doors on buildapp.se</a></p>
 </div>
 
 </main>
 
 <footer class="street-foot">
-  <div class="wrap">buildapp.se &middot; <a href="/" data-sv="Tillbaka till dörrarna" data-en="Back to the doors">Tillbaka till dörrarna</a></div>
+  <div class="wrap">buildapp.se &middot; <a href="/" data-home data-sv="Tillbaka till dörrarna" data-en="Back to the doors">Tillbaka till dörrarna</a></div>
 </footer>
 
 <script>
 (function(){
-  // Samma nyckel som katalogsidan, sa sprakvalet foljer med hit.
-  var KEY = 'buildapp-lang';
+  // Sidorna har en adress per språk, men GitHub Pages visar en enda 404-fil för alla adresser: därför väljs språket här med skript.
   var buttons = document.querySelectorAll('.lang-toggle button');
 
   function apply(lang){
@@ -144,24 +143,15 @@ main a:hover{border-color:var(--accent)}
     document.querySelectorAll('[data-sv]').forEach(function(el){
       el.textContent = lang === 'sv' ? el.getAttribute('data-sv') : el.getAttribute('data-en');
     });
+    document.querySelectorAll('[data-home]').forEach(function(a){ a.href = lang === 'sv' ? '/' : '/en/'; });
     buttons.forEach(function(b){ var on = b.dataset.lang === lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
 
-  // Back-knappen kan visa sidan ur bfcache, och en annan flik kan ha bytt språk: läs om valet då.
-  function load(){
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved !== 'sv' && saved !== 'en') saved = (navigator.language || 'sv').toLowerCase().indexOf('sv') === 0 ? 'sv' : 'en';
-    apply(saved);
-  }
-  load();
-  addEventListener('pageshow', function(e){ if (e.persisted) load(); });
-  addEventListener('storage', load);
+  apply(location.pathname.indexOf('/en/') !== 0 && (navigator.language || 'sv').toLowerCase().indexOf('sv') === 0 ? 'sv' : 'en');
 
   document.querySelector('.lang-toggle').addEventListener('click', function(e){
     var btn = e.target.closest('button[data-lang]');
     if(!btn) return;
-    try { localStorage.setItem(KEY, btn.dataset.lang); } catch (e) {}
     apply(btn.dataset.lang);
   });
 })();

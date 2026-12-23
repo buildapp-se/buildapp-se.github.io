@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-sv="Om oss | buildapp.se" data-en="About us | buildapp.se">Om oss | buildapp.se</title>
+<title>Om oss | buildapp.se</title>
 <meta name="description" content="Om buildapp.se: vem som bygger projekten och hur du hittar mer.">
 <link rel="canonical" href="https://buildapp.se/om.html">
+<link rel="alternate" hreflang="sv" href="https://buildapp.se/om.html">
+<link rel="alternate" hreflang="en" href="https://buildapp.se/en/about.html">
+<link rel="alternate" hreflang="x-default" href="https://buildapp.se/en/about.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
@@ -20,6 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:locale" content="sv_SE">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Om oss | buildapp.se">
 <meta name="twitter:description" content="Om buildapp.se: vem som bygger projekten och hur du hittar mer.">
@@ -70,12 +74,12 @@ a{color:inherit}
 .eyebrow{display:block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:.35em}
 .sign-right{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;flex-shrink:0;max-width:100%}
 .lang-toggle{display:flex;border:1.5px solid var(--line);border-radius:100px;overflow:hidden;flex-shrink:0}
-.lang-toggle button{background:transparent;border:0;cursor:pointer;padding:.4em .9em;min-height:44px;min-width:44px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.06em;color:var(--ink-2)}
-.lang-toggle button.active{background:var(--ink);color:var(--wall-2)}
-/* Pillens overflow:hidden klipper en yttre ring, så fokus ritas inuti knappen i textens färg (syns på både aktiv och inaktiv). */
-.lang-toggle button:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
-.lang-toggle button:first-child{border-radius:100px 0 0 100px}.lang-toggle button:last-child{border-radius:0 100px 100px 0}
-@media (forced-colors: active){.lang-toggle button.active{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+.lang-toggle a{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:.4em .9em;min-height:44px;min-width:44px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.06em;color:var(--ink-2)}
+.lang-toggle a.active{background:var(--ink);color:var(--wall-2)}
+/* Pillens overflow:hidden klipper en yttre ring, så fokus ritas inuti länken i textens färg (syns på både aktiv och inaktiv). */
+.lang-toggle a:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.lang-toggle a:first-child{border-radius:100px 0 0 100px}.lang-toggle a:last-child{border-radius:0 100px 100px 0}
+@media (forced-colors: active){.lang-toggle a.active{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 .back{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:.75rem;color:var(--ink-2);white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
 .back:hover{text-decoration-color:var(--accent);color:var(--accent)}
 
@@ -112,83 +116,36 @@ main a:hover{border-color:var(--accent)}
       </svg>
       <div>
         <span class="wordmark">buildapp<span class="dot">.</span>se</span>
-        <span class="eyebrow" data-sv="en samling småprojekt" data-en="a small collection of projects">en samling småprojekt</span>
+        <span class="eyebrow">en samling småprojekt</span>
       </div>
     </a>
     <div class="sign-right">
-      <div class="lang-toggle" role="group" aria-label="Språk / Language">
-        <button type="button" data-lang="sv">SV</button>
-        <button type="button" data-lang="en">EN</button>
-      </div>
-      <a class="back" href="/" data-sv="&larr; Tillbaka" data-en="&larr; Back">&larr; Tillbaka</a>
+      <nav class="lang-toggle" aria-label="Språk">
+        <a href="/om.html" hreflang="sv" lang="sv" class="active" aria-current="page">SV</a>
+        <a href="/en/about.html" hreflang="en" lang="en">EN</a>
+      </nav>
+      <a class="back" href="/">&larr; Tillbaka</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
-<div lang="sv" data-doc="sv">
-  <h1>Om oss</h1>
-  <p class="lede">Bakom buildapp.se står Patrik Löfgren. Projekten här byggs ett i taget, på kvällar och helger, och öppnas när de är bra nog att användas på riktigt. Till vardags jobbar jag med organisationsutveckling och utbildning.</p>
-  <h2>Hitta mer</h2>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/patrik-l%C3%B6fgren/" rel="external noopener" target="_blank">LinkedIn</a></li>
-    <li><a href="https://orgutveckling.se" rel="external noopener" target="_blank">orgutveckling.se</a></li>
-  </ul>
-</div>
-
-<div lang="en" data-doc="en" hidden>
-  <h1>About us</h1>
-  <p class="lede">buildapp.se is built by Patrik Löfgren. The projects here are made one at a time, on evenings and weekends, and open once they are good enough to actually use. By day I work with organisational development and training.</p>
-  <h2>Find out more</h2>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/patrik-l%C3%B6fgren/" rel="external noopener" target="_blank">LinkedIn</a></li>
-    <li><a href="https://orgutveckling.se" rel="external noopener" target="_blank">orgutveckling.se</a></li>
-  </ul>
-</div>
+<h1>Om oss</h1>
+<p class="lede">Bakom buildapp.se står Patrik Löfgren. Projekten här byggs ett i taget, på kvällar och helger, och öppnas när de är bra nog att användas på riktigt. Till vardags jobbar jag med organisationsutveckling och utbildning.</p>
+<h2>Synpunkter</h2>
+<p>Är något fel, eller saknar du något? Skriv till <a href="mailto:kontakt@buildapp.se?subject=Synpunkter%20p%C3%A5%20buildapp.se">kontakt@buildapp.se</a>, det gäller också projekten som är under arbete.</p>
+<h2>Hitta mer</h2>
+<ul>
+  <li><a href="https://www.linkedin.com/in/patrik-l%C3%B6fgren/" rel="external noopener" target="_blank">LinkedIn</a></li>
+  <li><a href="https://orgutveckling.se" rel="external noopener" target="_blank">orgutveckling.se</a></li>
+</ul>
 
 </main>
 
 <footer class="street-foot">
-  <div class="wrap">buildapp.se &middot; <a href="/" data-sv="Tillbaka till dörrarna" data-en="Back to the doors">Tillbaka till dörrarna</a></div>
+  <div class="wrap">buildapp.se &middot; <a href="/">Tillbaka till dörrarna</a></div>
 </footer>
-
-<script>
-(function(){
-  // Samma nyckel som katalogsidan, sa sprakvalet foljer med hit.
-  var KEY = 'buildapp-lang';
-  var buttons = document.querySelectorAll('.lang-toggle button');
-
-  function apply(lang){
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-doc]').forEach(function(el){
-      el.hidden = el.getAttribute('data-doc') !== lang;
-    });
-    document.querySelectorAll('[data-sv]').forEach(function(el){
-      el.textContent = lang === 'sv' ? el.getAttribute('data-sv') : el.getAttribute('data-en');
-    });
-    buttons.forEach(function(b){ var on = b.dataset.lang === lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-  }
-
-  // Back-knappen kan visa sidan ur bfcache, och en annan flik kan ha bytt språk: läs om valet då.
-  function load(){
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved !== 'sv' && saved !== 'en') saved = (navigator.language || 'sv').toLowerCase().indexOf('sv') === 0 ? 'sv' : 'en';
-    apply(saved);
-  }
-  load();
-  addEventListener('pageshow', function(e){ if (e.persisted) load(); });
-  addEventListener('storage', load);
-
-  document.querySelector('.lang-toggle').addEventListener('click', function(e){
-    var btn = e.target.closest('button[data-lang]');
-    if(!btn) return;
-    try { localStorage.setItem(KEY, btn.dataset.lang); } catch (e) {}
-    apply(btn.dataset.lang);
-  });
-})();
-</script>
 
 </body>
 </html>

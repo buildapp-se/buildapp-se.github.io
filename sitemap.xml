@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://buildapp.se/</loc></url>
-  <url><loc>https://buildapp.se/integritet.html</loc></url>
-  <url><loc>https://buildapp.se/om.html</loc></url>
-  <url><loc>https://buildapp.se/ai/</loc></url>
-  <url><loc>https://buildapp.se/beefcake/</loc></url>
-  <url><loc>https://buildapp.se/bulk/</loc></url>
-  <url><loc>https://buildapp.se/dinodeck/</loc></url>
-  <url><loc>https://buildapp.se/grammat/</loc></url>
-  <url><loc>https://buildapp.se/flaskor/</loc></url>
-  <url><loc>https://buildapp.se/sipdeck/</loc></url>
-  <url><loc>https://buildapp.se/sipdeck/info.html</loc></url>
-  <url><loc>https://buildapp.se/tidslinje/</loc></url>
-  <url><loc>https://buildapp.se/terminal/</loc></url>
-  <url><loc>https://buildapp.se/valheim/</loc></url>
-  <url><loc>https://buildapp.se/valheim/privacy.html</loc></url>
+  <url><loc>https://buildapp.se/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/en/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/integritet.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/en/privacy.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/om.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/en/about.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/ai/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/beefcake/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/bulk/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://buildapp.se/dinodeck/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/grammat/</loc><lastmod>2026-11-02</lastmod></url>
+  <url><loc>https://buildapp.se/flaskor/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/sipdeck/</loc><lastmod>2026-11-02</lastmod></url>
+  <url><loc>https://buildapp.se/sipdeck/info.html</loc><lastmod>2026-11-02</lastmod></url>
+  <url><loc>https://buildapp.se/tidslinje/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/terminal/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/valheim/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://buildapp.se/valheim/privacy.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
