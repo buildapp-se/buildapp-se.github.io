@@ -40,12 +40,14 @@
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-sans.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2')}
+/* Reservtypsnitt i samma bredd som Big Shoulders, så att skylten inte radbryts om när typsnittet kommer. */
+@font-face{font-family:'Big Shoulders Fallback';font-weight:700 900;size-adjust:62%;src:local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica Bold'),local('Helvetica-Bold'),local('Roboto Bold'),local('Roboto-Bold')}
 </style>
 <style>
 :root{
   --wall:#DFDDD5; --wall-2:#D2CFC5; --surface:#EAE8E0;
   --ink:#211F1A; --ink-2:#56534A; --line:rgba(33,31,26,.14);
-  --font-display:'Big Shoulders Display',sans-serif;
+  --font-display:'Big Shoulders Display','Big Shoulders Fallback',sans-serif;
   --font-body:'IBM Plex Sans',sans-serif;
   --font-mono:'IBM Plex Mono','Courier New',monospace;
 }
