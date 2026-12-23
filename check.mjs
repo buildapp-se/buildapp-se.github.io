@@ -28,6 +28,8 @@ for (const [svFile, svUrl, enFile, enUrl] of pairs) {
 const doors = f => all(read(f), /(<a class="door.*?<\/a>)/gs).map(d => all(d, /((?:class|style|href|src|loading)="[^"]*"|<span>(?:SV|EN)<\/span>)/g))
 assert.ok(doors('index.html').length > 0, 'index.html: inga dörrar hittade')
 assert.deepEqual(doors('en/index.html'), doors('index.html'), 'dörrarna skiljer sig mellan index.html och en/index.html')
-for (const [, , href] of doors('index.html')) assert.ok(sitemap.includes(`<loc>${href.slice(6, -1)}</loc>`), `sitemap.xml saknar ${href}`)
+// Flaskor är noindex i sin egen index.html. En noindex-sida i sitemapen blir ett fel i Search Console.
+const noindex = [`${site}/flaskor/`]
+for (const href of doors('index.html').map(d => d[2].slice(6, -1))) assert.equal(sitemap.includes(`<loc>${href}</loc>`), !noindex.includes(href), `sitemap.xml: ${href} ska ${noindex.includes(href) ? 'inte ' : ''}finnas med`)
 assert.equal(all(sitemap, /(<lastmod>\d{4}-\d\d-\d\d<)/g).length, all(sitemap, /(<url>)/g).length, 'sitemap.xml: en adress saknar lastmod')
 console.log(`pass: ${pairs.length} sidpar, ${doors('index.html').length} dörrar`)
