@@ -1,6 +1,7 @@
 // Kör: node check.mjs. Varje sida finns i två filer (svenska och engelska); här fångas det som bara ändrats i den ena.
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
+import vm from 'node:vm'
 
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8').replace(/\r\n/g, '\n')
 const all = (s, re) => [...s.matchAll(re)].map(m => m[1])
@@ -39,4 +40,24 @@ for (const d of all(read('en/index.html'), /(<a class="door.*?<\/a>)/gs)) assert
 const noindex = [`${site}/flaskor/`]
 for (const href of doors('index.html').map(d => d[2].slice(6, -1))) assert.equal(sitemap.includes(`<loc>${href}</loc>`), !noindex.includes(href), `sitemap.xml: ${href} ska ${noindex.includes(href) ? 'inte ' : ''}finnas med`)
 assert.equal(all(sitemap, /(<lastmod>\d{4}-\d\d-\d\d<)/g).length, all(sitemap, /(<url>)/g).length, 'sitemap.xml: en adress saknar lastmod')
+
+// 404.html visas på alla djup, är sajtens enda sida med skript och har en egen kopia av om.html:s skal.
+const nf = read('404.html')
+const css = html => all(html, /<style>(.*?)<\/style>/gs).join('').replace(/^.*(?:\.lang-toggle|Pillens).*\n/gm, '')
+assert.ok(css(nf) === css(read('om.html')), '404.html: annan CSS än om.html (språkvalet undantaget)')
+assert.deepEqual(all(nf, /(?:href|src)="([^"]+)"/g).filter(u => !u.startsWith('/')), [], '404.html: relativ sökväg')
+assert.ok(nf.includes('<meta name="robots" content="noindex">'), '404.html: noindex saknas')
+const el = (attr, extra) => ({ getAttribute: k => attr[k], setAttribute() {}, classList: { toggle() {} }, ...extra })
+for (const [pathname, language, want] of [['/sipdek', 'sv-SE', 'sv'], ['/sipdek', 'en-US', 'en'], ['/sipdek', 'de-DE', 'en'], ['/en/nope', 'sv-SE', 'en']]) {
+  const docs = ['sv', 'en'].map(l => el({ 'data-doc': l })), home = {}, title = el({ 'data-sv': 'sv', 'data-en': 'en' }), root = {}
+  let click
+  const found = { '.lang-toggle button': ['sv', 'en'].map(lang => el({}, { dataset: { lang } })), '[data-doc]': docs, '[data-sv]': [title], '[data-home]': [home] }
+  const document = { documentElement: root, querySelectorAll: s => found[s], querySelector: () => ({ addEventListener: (_, f) => { click = f } }) }
+  const shows = l => assert.deepEqual([root.lang, docs.find(d => !d.hidden).getAttribute('data-doc'), docs.filter(d => d.hidden).length, title.textContent, home.href], [l, l, 1, l, l === 'sv' ? '/' : '/en/'], `404.html: fel språk på ${pathname} för ${language}`)
+  vm.runInNewContext(all(nf, /<script>(.*?)<\/script>/gs)[0], { document, location: { pathname }, navigator: { language } })
+  shows(want)
+  const other = want === 'sv' ? 'en' : 'sv'
+  click({ target: { closest: () => ({ dataset: { lang: other } }) } })
+  shows(other)
+}
 console.log(`pass: ${pairs.length} sidpar, ${doors('index.html').length} dörrar`)
