@@ -122,3 +122,18 @@ Headless Chromium mot live-adressen med sidans HTML utbytt. Skript utanför repo
 - [x] `[P3]` (rättad 2026-12-23, `a383b3f`) Dörrikonerna laddas i 192 px i stället för 512. `icons.mjs` (393 px i 3x och 1280 px i 1x och 2x, ljust och mörkt): alla sex svarar 200, dörrarnas lådor oförändrade, medelskillnad per ikon högst 1,38 av 255.
 - [x] `[P2]` (rättad 2026-12-23, `9a4e9f9`) Dinodecks dörr sa 50 dinosaurier, men appen har 70 kort sedan 2026-12-22. Nu "över 50" / "over 50", så texten håller när fler läggs till. `facts.mjs` räknar korten i appens live-kod: fel före, pass efter. Sipdecks "Över 200" stämmer (245), liksom de åtta startkorten.
 - [x] `page.mjs`: 360, 393 och 1280 px, svenska och engelska: ingen sidledsscroll, axe 0 fel, inga skriptfel.
+
+## Kvotbatch 2026-12-23, omgång 2: godkända förslag
+
+Skript utanför repot: `%TEMP%/aifabriken-lanes/kvot2-buildapp-se.github.io/` (`t.mjs`: sex sidor och 404 i Chromium, Firefox och WebKit vid 320, 360, 393 och 1280 px, ljust och mörkt, axe, 200 % text, språklänkar med tangentbord och bakåt; `f.mjs`: sidfot och trasig förhandsbild; `cls.mjs`; `lcp.mjs`).
+
+- [x] Engelskan på egen adress (förslag 64e4f10b87970fa8, byggt 2026-12-23, `4417145`): `/en/`, `/en/about.html`, `/en/privacy.html` med egna metataggar och `hreflang` åt båda håll, SV/EN är länkar, `/` alltid svensk. Integritetspolicyn är version 1.5, eftersom språkvalet inte längre sparas i webbläsaren. `t.mjs` 1186 av 1186 pass live, `check.mjs` jämför språkparen.
+- [x] `WebSite`-märkning (förslag 15694fa7197909bd, byggt 2026-12-23, `4417145`), bara på `/`.
+- [x] Veckokontroll av länkar och ikoner (förslag 59090886502bd75f, byggt 2026-12-23, `0de99d3`): `links.yml`, första körningen 51231306008 på GitHub utan fel. Lokalt före utlägg fångade samma kommando de adresser som ännu inte fanns. Steget som öppnar ärendet har inte körts på riktigt, eftersom inget var trasigt.
+- [x] `<lastmod>` i `sitemap.xml` (förslag 3f7c2d53c5cf870b, första halvan, byggt 2026-12-23, `4417145`).
+- [ ] "Begär indexering" i Search Console för `/grammat/`, `/flaskor/`, `/bulk/`, `/dinodeck/` och `/valheim/` (förslag 3f7c2d53c5cf870b, andra halvan), gärna också `/en/`. Kräver Patriks inloggning.
+- [ ] Crawler Hints i Cloudflare-zonen (förslag d1f0ea53807f13e5). Zoninställning, görs inte av en batch.
+- [x] Förhandsbild på de sex färdiga dörrarna (förslag 9758ed83fc19990c, byggt 2026-12-23, `4417145`). Ingen sidledsscroll vid 320 och 360 px.
+- [x] Länken "Synpunkter" i sidfoten och ett stycke på om-sidan (förslag bf09e90740c5fbce, byggt 2026-12-23, `4417145`).
+- [x] `[P2]` (rättad 2026-12-23, `403587d`) Skylten hoppade 45 px på mobil när typsnittet kom: reservtypsnittet var bredare, så SV/EN hamnade på en egen rad först. Fanns före den här omgången (om.html live 0,153). CLS med typsnitten fördröjda 1,5 s: upp till 0,24 före, högst 0,0012 efter.
+- [ ] `[P3]` Förhandsbilderna är apparnas `og:image` i 1200 px (sammanlagt 624 KB, AI-guiden 297 KB) men visas i 240 px. På långsamt mobilnät är den första klar efter 2,5 s; texten syns lika snabbt som förut. `fetchpriority="high"` på den första provades och gav inget. En variant på 480 px görs i respektive app-repo, som för ikonerna.

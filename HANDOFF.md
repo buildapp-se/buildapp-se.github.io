@@ -2,12 +2,20 @@
 schemaVersion: 1
 status: active
 currentGoal: Hålla katalogsidan buildapp.se korrekt när projekten bakom dörrarna ändras
-nextAction: Kontrollera efter några dagar att Web Analytics i Cloudflare-dashboarden visar sidvisningar per sökväg (/sipdeck/, /grammat/ osv) och att beaconen inte blockeras av någon CSP-header som senare sätts i zonen
+nextAction: Patrik loggar in i Search Console och begär indexering av /en/, /grammat/, /flaskor/, /bulk/, /dinodeck/ och /valheim/, och slår på Crawler Hints i Cloudflare om han vill
 blockers: []
 reviewedAt: 2026-12-23
 ---
 
 # Handoff: buildapp.se
+
+## 2026-12-23: kvotbatch omgång 2 (grenen `kvot2/2026-12-23`, worktree `buildapp-se.github.io-1223c`) - klar
+
+Patriks godkända förslag byggda, detaljer och mätvärden i BACKLOG `## Kvotbatch 2026-12-23, omgång 2`, reglerna i CONTEXT.md. En ny eller ändrad dörr skrivs nu i **två** filer, `index.html` och `en/index.html`; kör `node check.mjs` före commit.
+
+- **Live 2026-12-23 03:47:** Pages-körning 51231304538 och länkkontrollen 51231306008 lyckades (239 länkar, 0 fel); `t.mjs` 1186 av 1186 mot buildapp.se.
+- Fälla: `gh workflow run` ger 403 när fel `gh`-konto är aktivt. `links.yml` körs därför också när filen själv ändras.
+- Kvar: Search Console (inloggning), Crawler Hints (zonen), mindre förhandsbilder (app-repona), undertiteln (smak).
 
 ## 2026-12-23: robots.txt (från tidslinjens kvotbatch)
 
@@ -301,10 +309,12 @@ dokument. Påståenden om undersidor kontrolleras mot live, inte mot den här fi
 
 1. Hämta appens **egen** accentfärg och riktiga ikon. Uppfinn aldrig en ny här.
 2. Kopiera ett helt `.door`-block och byt `--accent`, ikon, titel, tagline,
-   beskrivning och slug.
+   beskrivning, slug och förhandsbild (färdiga dörrar).
 3. Skriv beskrivningen sanningsenlig. Påstå inga funktioner som inte finns, det har
    blivit fel en gång.
 4. Ordningen är nyast repo överst.
+5. Lägg in dörren i både `index.html` och `en/index.html`, uppdatera `sitemap.xml` med
+   `<lastmod>` (dagen då sidan senast ändrades på riktigt) och kör `node check.mjs`.
 
 ⚠️ `CNAME`-filen är genererad av GitHub från Pages-inställningen för custom domain.
 Rör den aldrig manuellt.
