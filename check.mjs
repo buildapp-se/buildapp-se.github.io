@@ -33,6 +33,8 @@ for (const [svFile, svUrl, enFile, enUrl] of pairs) {
 const doors = f => all(read(f), /(<a class="door.*?<\/a>)/gs).map(d => all(d, /((?:class|style|href|src|loading)="[^"]*"|<span>(?:SV|EN)<\/span>)/g))
 assert.ok(doors('index.html').length > 0, 'index.html: inga dörrar hittade')
 assert.deepEqual(doors('en/index.html'), doors('index.html'), 'dörrarna skiljer sig mellan index.html och en/index.html')
+// En app som bara finns på svenska ska säga det i ord på den engelska sidan, inte bara med chipet SV.
+for (const d of all(read('en/index.html'), /(<a class="door.*?<\/a>)/gs)) assert.equal(d.includes('Swedish only.'), !d.includes('<span>EN</span>'), `en/index.html: "Swedish only." och språkchips säger olika: ${all(d, /href="([^"]+)"/g)[0]}`)
 // Flaskor är noindex i sin egen index.html. En noindex-sida i sitemapen blir ett fel i Search Console.
 const noindex = [`${site}/flaskor/`]
 for (const href of doors('index.html').map(d => d[2].slice(6, -1))) assert.equal(sitemap.includes(`<loc>${href}</loc>`), !noindex.includes(href), `sitemap.xml: ${href} ska ${noindex.includes(href) ? 'inte ' : ''}finnas med`)
