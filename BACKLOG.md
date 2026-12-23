@@ -53,7 +53,7 @@ UX-audit (ux-checks 6 av 6 pass, skärmbildsgranskning 390 och 1440 px, ljust oc
 
 - [x] `[P3]` (rättad 2026-11-24, `ecf3d27`) Sidfoten på `index.html` vid 390 px svenska och 320 px engelska: mittpunkten stod ensam sist på raden och "Om oss" ensam på nästa. Under 30rem står "Fortsättning följer." på egen rad och länkarna på nästa.
 - [x] `[P3]` (rättad 2026-11-24, `e825a03`) `integritet.html` "Projekten bakom dörrarna" saknade Dinodecks och ./terminals policyer, båda live 200. Länkade på svenska och engelska.
-- [ ] `[P2]` `integritet.html` säger att varje projekt bakom en dörr har en egen policy, men Flaskor, Beefcake och Bulk har ingen (ingen fil i repona, inga träffar live). Flaskor och Beefcake har konton. Policyn skrivs i respektive app-repo, sedan läggs länken här. Mätt igen 2026-12-02: fortfarande 404 för alla tre. Utkast skrivna 2026-12-23 med källrad i koden för varje påstående, väntar på Patriks svar och läsning innan de läggs i app-repona.
+- [ ] `[P2]` `integritet.html` säger att varje projekt bakom en dörr har en egen policy, men Flaskor, Beefcake och Bulk har ingen (ingen fil i repona, inga träffar live). Flaskor och Beefcake har konton. Policyn skrivs i respektive app-repo, sedan läggs länken här. Mätt igen 2026-12-02: fortfarande 404 för alla tre. Utkast skrivna 2026-12-23 med källrad i koden för varje påstående, väntar på Patriks svar och läsning innan de läggs i app-repona. Rättelse 2026-12-23: Flaskor har en integritetstext i själva appen (på inloggningen och under Konto), men ingen egen adress att länka till.
 - [ ] `[P3]` Undertiteln skiljer sig: "webbappar, spel och guider" på `index.html`, "en samling småprojekt" på `om.html` och `integritet.html` (Similarity). Smakfråga, Patrik väljer.
 
 ## Granskning 2026-11-25
@@ -131,9 +131,18 @@ Skript utanför repot: `%TEMP%/aifabriken-lanes/kvot2-buildapp-se.github.io/` (`
 - [x] `WebSite`-märkning (förslag 15694fa7197909bd, byggt 2026-12-23, `4417145`), bara på `/`.
 - [x] Veckokontroll av länkar och ikoner (förslag 59090886502bd75f, byggt 2026-12-23, `0de99d3`): `links.yml`, första körningen 51231306008 på GitHub utan fel. Lokalt före utlägg fångade samma kommando de adresser som ännu inte fanns. Steget som öppnar ärendet har inte körts på riktigt, eftersom inget var trasigt.
 - [x] `<lastmod>` i `sitemap.xml` (förslag 3f7c2d53c5cf870b, första halvan, byggt 2026-12-23, `4417145`).
-- [ ] "Begär indexering" i Search Console för `/grammat/`, `/flaskor/`, `/bulk/`, `/dinodeck/` och `/valheim/` (förslag 3f7c2d53c5cf870b, andra halvan), gärna också `/en/`. Kräver Patriks inloggning.
+- [ ] "Begär indexering" i Search Console för `/grammat/`, `/bulk/`, `/dinodeck/` och `/valheim/` (förslag 3f7c2d53c5cf870b, andra halvan), gärna också `/en/`. Kräver Patriks inloggning. `/flaskor/` struken 2026-12-23: appen är `noindex`, så en begäran avvisas.
 - [ ] Crawler Hints i Cloudflare-zonen (förslag d1f0ea53807f13e5). Zoninställning, görs inte av en batch.
 - [x] Förhandsbild på de sex färdiga dörrarna (förslag 9758ed83fc19990c, byggt 2026-12-23, `4417145`). Ingen sidledsscroll vid 320 och 360 px.
 - [x] Länken "Synpunkter" i sidfoten och ett stycke på om-sidan (förslag bf09e90740c5fbce, byggt 2026-12-23, `4417145`).
 - [x] `[P2]` (rättad 2026-12-23, `403587d`) Skylten hoppade 45 px på mobil när typsnittet kom: reservtypsnittet var bredare, så SV/EN hamnade på en egen rad först. Fanns före den här omgången (om.html live 0,153). CLS med typsnitten fördröjda 1,5 s: upp till 0,24 före, högst 0,0012 efter.
 - [ ] `[P3]` Förhandsbilderna är apparnas `og:image` i 1200 px (sammanlagt 624 KB, AI-guiden 297 KB) men visas i 240 px. På långsamt mobilnät är den första klar efter 2,5 s; texten syns lika snabbt som förut. `fetchpriority="high"` på den första provades och gav inget. En variant på 480 px görs i respektive app-repo, som för ikonerna.
+
+## Kvotbatch 2026-12-23, omgång 3: hela repot läst
+
+Alla källfiler lästa i sin helhet (sju HTML-sidor, `check.mjs`, `links.yml`, sitemap, robots, `security.txt`, SVG:er, typsnitts-CSS, `og.source.html`). Skript utanför repot: `%TEMP%/aifabriken-lanes/kvot3-buildapp-se.github.io/` (`t.mjs`, `claims.mjs`).
+
+- [x] `[P2]` (rättad 2026-12-23, `ca44649`) Veckokontrollen av länkar hade öppnat ett nytt ärende varje måndag i stället för att fylla på det öppna: `gh issue list --app` hittar inget, eftersom gh skickar `app/github-actions` som användarnamn. Provat med gh 2.102.0 mot två främmande publika repon med ett känt öppet ärende från en app: tomt svar före, rätt nummer (11777 och 128) efter. Nu jämförs avsändaren i svaret. `actions/checkout` är samtidigt låst till en commit (zizmor: 1 fynd före, 0 efter). Körning 51249137132 lyckades, men steget som öppnar ärendet har fortfarande inte körts på riktigt.
+- [x] `[P3]` (rättad 2026-12-23, `a8966a1`) `sitemap.xml` bad Google indexera `/flaskor/`, som är `noindex, nofollow` med avsikt (Flaskors CONTEXT). Raden borttagen, `check.mjs` fallerar om den kommer tillbaka. Övriga 17 adresser och alla i tidslinjens sitemap kontrollerade live: ingen annan är `noindex`.
+- [x] `[P3]` (rättad 2026-12-23, `105d018`) Den engelska policysidan sa inte att AI-guidens policy bara finns på svenska, som den gör för de andra svenska.
+- [x] Utan fel: `t.mjs` 1186 av 1186 lokalt och live, dörrarnas texter och språkchips mot apparna live. Sipdecks "Över 200 drinkar" är 245 recept, varianter inräknade; kortleken visar 133 kort.

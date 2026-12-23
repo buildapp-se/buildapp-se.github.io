@@ -2,12 +2,20 @@
 schemaVersion: 1
 status: active
 currentGoal: Hålla katalogsidan buildapp.se korrekt när projekten bakom dörrarna ändras
-nextAction: Patrik loggar in i Search Console och begär indexering av /en/, /grammat/, /flaskor/, /bulk/, /dinodeck/ och /valheim/, och slår på Crawler Hints i Cloudflare om han vill
+nextAction: Patrik loggar in i Search Console och begär indexering av /en/, /grammat/, /bulk/, /dinodeck/ och /valheim/, och slår på Crawler Hints i Cloudflare om han vill
 blockers: []
 reviewedAt: 2026-12-23
 ---
 
 # Handoff: buildapp.se
+
+## 2026-12-23: kvotbatch omgång 3 (grenen `kvot3/2026-12-23`, worktree `buildapp-se.github.io-1223g`) - klar
+
+Hela repot läst. Tre rättningar (`a8966a1`, `ca44649`, `105d018`), detaljer i BACKLOG `## Kvotbatch 2026-12-23, omgång 3`.
+
+- **Live 2026-12-23 05:41:** Pages-körning 51249135057 och länkkontrollen 51249137132 lyckades; `t.mjs` 1186 av 1186 mot buildapp.se.
+- Fälla: `gh issue list --app <namn>` ger tomt svar utan fel. Filtrera på `author.login` i `--jq`.
+- Öppet för Patrik: ska Flaskor gå att hitta i Google? Appen är `noindex` men har en öppen dörr här.
 
 ## 2026-12-23: kvotbatch omgång 2 (grenen `kvot2/2026-12-23`, worktree `buildapp-se.github.io-1223c`) - klar
 

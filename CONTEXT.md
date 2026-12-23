@@ -80,7 +80,7 @@ graph LR
 - Ingen build-time-i18n: texten skrivs för hand i båda filerna. `data-sv` och `data-en` finns bara kvar i `404.html`. Sidorna sparar inget i webbläsaren.
 - `index.html` har `WebSite`-märkning (JSON-LD) med namnet "buildapp.se". Google läser webbplatsnamnet bara på startsidan, så den ska inte upprepas i `/en/`.
 - Synpunkter går till `kontakt@buildapp.se` via `mailto:` i sidfoten och på om-sidan. Cloudflare döljer adressen i HTML:en och återställer den med ett eget skript.
-- `<lastmod>` i `sitemap.xml` är dagen då sidan senast ändrades på riktigt, aldrig automatiskt dagens datum: Google slutar annars lita på värdet. Appars datum tas ur apprepots senaste synliga ändring.
+- `<lastmod>` i `sitemap.xml` är dagen då sidan senast ändrades på riktigt, aldrig automatiskt dagens datum: Google slutar annars lita på värdet. Appars datum tas ur apprepots senaste synliga ändring. En app som är `noindex` (Flaskor) ska inte stå där; listan finns i `check.mjs`. Blir Flaskor indexerbar: ta bort den ur listan och lägg till raden i sitemapen.
 - Ordningen på dörrarna är nyast repo överst, med undantag för Valheim Food Planner som ligger sist bland de färdiga (Patriks val 2026-09-15). Dörrar under arbete ligger i en egen sektion efter alla färdiga, under rubriken `h2.section-label` "Under arbete", också de nyast överst (Patrik 2026-10-22). Klart projekt: flytta dörren upp bland de färdiga och byt titeln från `h3` till `h2`.
 - Rubrikstruktur (2026-10-22, efter en extern SEO-granskning): `h1` är ordmärket plus undertiteln "webbappar, spel och guider", färdiga projekts titlar är `h2`, projekt under arbete `h3`. Dörrens rad och kropp är `div`, inte `span`, eftersom en rubrik inte får ligga i en `span`. Sidtiteln är "Webbappar, spel och guider | buildapp.se", canonical pekar på `https://buildapp.se/`.
 - Varje dörr visar vilka språk appen finns på som chips under sluggen (`.door-langs`, SV och/eller EN). Chipsen följer appen, inte katalogsidans språkval, så kontrollera dem när en app får eller tappar ett språk.
@@ -106,7 +106,7 @@ Ingen backend, inga hemligheter.
 ## Audits
 Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; conventions in elwyn-dash `docs/security.md`.
 
-- OWASP Top 10: 2026-10-30, warn, code review (Mistral Large, medium and high checked by Claude), no live probe; 0 high, 2 medium: zone CSP lacks script-src, catalog shares origin with account-bearing apps
+- OWASP Top 10: 2026-12-23, warn, all source files read in full plus live headers; 0 high. Injection: no user input, 404.html only compares the path and language. Workflow: write access limited to issues, both actions pinned to a commit. Same 2 medium as 2026-10-30: zone CSP lacks script-src (measured live), catalog shares origin with account-bearing apps
 - Headers: 2026-12-23, pass, 6 of 6 on buildapp.se via a host-scoped Transform Rule on the zone
 - Search Console: 2026-10-22, warn, sitemap last read 2026-10-17 (valid, 0 errors), resubmitted 2026-10-22 with beefcake. Indexed: /, /ai/, /sipdeck/, /terminal/. Discovered not indexed: /tidslinje/. Unknown to Google: /grammat/, /flaskor/, /bulk/, /dinodeck/, /valheim/. 90 days: 46 impressions, 3 clicks, "buildapp" ranks 2,5
 - TLS: 2026-12-23, pass, SSL Labs A+ on buildapp.se
