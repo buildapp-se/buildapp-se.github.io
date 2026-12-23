@@ -20,7 +20,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -38,7 +38,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TITLE: Trasiga länkar på buildapp.se
         run: |
-          nr=$(gh issue list --state open --app github-actions --limit 100 --json number,title --jq 'map(select(.title == env.TITLE))[0].number // empty')
+          nr=$(gh issue list --state open --limit 100 --json number,title,author --jq 'map(select(.title == env.TITLE and .author.login == "app/github-actions"))[0].number // empty')
           if [ -n "$nr" ]; then
             gh issue comment "$nr" --body-file lychee/out.md
           else
