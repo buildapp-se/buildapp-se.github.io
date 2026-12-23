@@ -146,3 +146,12 @@ Alla källfiler lästa i sin helhet (sju HTML-sidor, `check.mjs`, `links.yml`, s
 - [x] `[P3]` (rättad 2026-12-23, `a8966a1`) `sitemap.xml` bad Google indexera `/flaskor/`, som är `noindex, nofollow` med avsikt (Flaskors CONTEXT). Raden borttagen, `check.mjs` fallerar om den kommer tillbaka. Övriga 17 adresser och alla i tidslinjens sitemap kontrollerade live: ingen annan är `noindex`.
 - [x] `[P3]` (rättad 2026-12-23, `105d018`) Den engelska policysidan sa inte att AI-guidens policy bara finns på svenska, som den gör för de andra svenska.
 - [x] Utan fel: `t.mjs` 1186 av 1186 lokalt och live, dörrarnas texter och språkchips mot apparna live. Sipdecks "Över 200 drinkar" är 245 recept, varianter inräknade; kortleken visar 133 kort.
+
+## Kvotbatch 2026-12-23, omgång 5: granskning av dagens ändringar
+
+Hela dagens diff (`95c9a8e` till `da5e15e`) läst med gamla och nya filer bredvid varandra. Skript utanför repot: `%TEMP%/aifabriken-lanes/kvot5-buildapp-se.github.io/` (`t.mjs`, `own.mjs`).
+
+- [x] `[P3]` (rättad 2026-12-23) `check.mjs` märkte inte om en länk ändrades i bara den ena språkfilen, till exempel en ny policylänk på `integritet.html` som glöms i `en/privacy.html`. Nu jämförs alla länkar utom språkvalet. Fyra inlagda fel (policylänk ändrad, policylänk borttagen, sidfotslänk och Tillbaka till fel språk) fångas; policylänken och sidfotslänken släpptes igenom före.
+- [ ] `[P3]` Apparnas engelska sidor länkar till de svenska adresserna här, som förut visade engelska för en engelsk webbläsare. `valheim/privacy.html` ska peka på `https://buildapp.se/en/privacy.html` (provat live: hamnar i dag på svenska policyn). Engelska delen av `dinodeck/public/integritet.html` och engelska läget i `ai/index.html` ska peka på `https://buildapp.se/en/`. Görs i de tre app-repona.
+- [ ] `[P3]` Grammats `og.png`, som sedan i dag syns som förhandsbild på dörren, visar adressen `buildapp.se/recept`, som svarar 404. Bilden görs om i grammat-repot.
+- [x] Utan fel: live är samma som `main` på alla sju sidor (Cloudflare lägger till e-postskydd och robots-rader), `t.mjs` 1186 av 1186 live, inga konsolfel, ingen avklippt text vid 393 och 1280 px, sidorna fungerar utan JavaScript, ett gammalt sparat `buildapp-lang` stör inget. `links.yml` läst mot lychee-actionens kod: rapportfil och `exit_code` stämmer.

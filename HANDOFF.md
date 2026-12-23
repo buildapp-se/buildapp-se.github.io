@@ -9,6 +9,10 @@ reviewedAt: 2026-12-23
 
 # Handoff: buildapp.se
 
+## 2026-12-23: round 5 review (grenen `kvot5/2026-12-23`, worktree `buildapp-se.github.io-1223n`) - klar
+
+Oberoende granskning av dagens ändringar. Inget återställt. `check.mjs` jämför nu även länkarna i språkparen. Två fynd ligger i app-repona (engelska länkar i valheim, dinodeck och ai; gammal adress i Grammats `og.png`), se BACKLOG `## Kvotbatch 2026-12-23, omgång 5`.
+
 ## 2026-12-23: kvotbatch omgång 3 (grenen `kvot3/2026-12-23`, worktree `buildapp-se.github.io-1223g`) - klar
 
 Hela repot läst. Tre rättningar (`a8966a1`, `ca44649`, `105d018`), detaljer i BACKLOG `## Kvotbatch 2026-12-23, omgång 3`.

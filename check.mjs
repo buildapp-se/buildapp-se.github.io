@@ -12,9 +12,14 @@ const pairs = [
   ['integritet.html', '/integritet.html', 'en/privacy.html', '/en/privacy.html'],
 ]
 
+// Sidans länkar utom språkvalet, med svenska sidor bytta mot sin engelska tvilling. Ämnesraden i mejllänken är översatt.
+const twin = Object.fromEntries(pairs.map(([, svUrl, , enUrl]) => [svUrl, enUrl]))
+const links = html => all(html.replace(/<nav.*?<\/nav>/gs, ''), /<a [^>]*href="([^"?]+)/g)
+
 for (const [svFile, svUrl, enFile, enUrl] of pairs) {
   const sv = read(svFile), en = read(enFile)
   assert.equal(all(en, /<style>(.*?)<\/style>/gs).join(), all(sv, /<style>(.*?)<\/style>/gs).join(), `${enFile}: annan CSS än ${svFile}`)
+  assert.deepEqual(links(en), links(sv).map(u => twin[u] ?? u), `${enFile}: andra länkar än ${svFile}`)
   for (const [file, html, lang, url] of [[svFile, sv, 'sv', svUrl], [enFile, en, 'en', enUrl]]) {
     assert.deepEqual(all(html, /<html lang="(\w+)"/g), [lang], `${file}: html lang`)
     assert.deepEqual(all(html, /rel="canonical" href="([^"]+)"/g), [site + url], `${file}: canonical`)

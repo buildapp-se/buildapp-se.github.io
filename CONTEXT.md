@@ -13,7 +13,7 @@ produkt, den är huset, och varje undersida är en dörr.
   svensk, engelskan ligger i `/en/`. Paren är `index.html` och `en/index.html`, `om.html`
   och `en/about.html`, `integritet.html` och `en/privacy.html`, hopkopplade med `hreflang`
   (`x-default` är engelskan). SV/EN är vanliga länkar. En ändring görs därför i två filer,
-  och `node check.mjs` fallerar när CSS, dörrar, `hreflang` eller sitemap skiljer sig.
+  och `node check.mjs` fallerar när CSS, länkar, dörrar, `hreflang` eller sitemap skiljer sig.
 - `.github/workflows/links.yml` kör lychee varje måndag morgon mot alla sidor och
   `sitemap.xml`, och öppnar eller fyller på ärendet "Trasiga länkar på buildapp.se". GitHub
   stänger av schemat efter 60 dagar utan aktivitet i repot.
