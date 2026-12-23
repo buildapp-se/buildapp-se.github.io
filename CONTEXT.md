@@ -13,7 +13,7 @@ produkt, den är huset, och varje undersida är en dörr.
   svensk, engelskan ligger i `/en/`. Paren är `index.html` och `en/index.html`, `om.html`
   och `en/about.html`, `integritet.html` och `en/privacy.html`, hopkopplade med `hreflang`
   (`x-default` är engelskan). SV/EN är vanliga länkar. En ändring görs därför i två filer,
-  och `node check.mjs` fallerar när CSS, länkar, dörrar, `hreflang` eller sitemap skiljer sig.
+  och `node check.mjs` fallerar när CSS, länkar, dörrar, `hreflang` eller sitemap skiljer sig. Den kör också `404.html`:s skript.
 - `.github/workflows/links.yml` kör lychee varje måndag morgon mot alla sidor och
   `sitemap.xml`, och öppnar eller fyller på ärendet "Trasiga länkar på buildapp.se". GitHub
   stänger av schemat efter 60 dagar utan aktivitet i repot.
@@ -125,5 +125,5 @@ Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; con
 - ZAP baseline: 2026-10-27, n/a, static site on GitHub Pages with no server, cookies or forms; headers, TLS and markup are covered by their own columns, so a passive ZAP scan would repeat them
 - Dependabot: 2026-10-29, pass, 0 open alerts
 - Performance: 2026-12-23, warn, live at 390 px with 4x CPU and Slow 4G, median: index text visible 0,5 to 0,7 s as before, but LCP 604 ms to 2,5 s and transfer 179 to 686 KB since the app previews (reserved space, no shift). om LCP 556 ms. CLS with fonts delayed 1,5 s, local: 0,24 on index at 360 px and 0,18 to 0,21 on om and integritet at 390 px to at most 0,0012 on all pages at 360, 390 and 1280 px, after the fallback font got the same width as Big Shoulders
-- Mutation: 2026-12-23, n/a, static HTML, the only code is check.mjs, itself a check
+- Mutation: 2026-12-23, n/a, static HTML, the only code is check.mjs and the 404.html script, which check.mjs runs (7 of 7 hand-made faults in 404.html caught)
 - Git history: 2026-12-23, warn, all 134 commits searched for e-mail addresses, phone numbers, personal identity numbers and street addresses: file contents only hold the public contact addresses, but 56 commits carry a private e-mail address as author

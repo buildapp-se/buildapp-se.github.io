@@ -152,6 +152,14 @@ Alla källfiler lästa i sin helhet (sju HTML-sidor, `check.mjs`, `links.yml`, s
 Hela dagens diff (`95c9a8e` till `da5e15e`) läst med gamla och nya filer bredvid varandra. Skript utanför repot: `%TEMP%/aifabriken-lanes/kvot5-buildapp-se.github.io/` (`t.mjs`, `own.mjs`).
 
 - [x] `[P3]` (rättad 2026-12-23) `check.mjs` märkte inte om en länk ändrades i bara den ena språkfilen, till exempel en ny policylänk på `integritet.html` som glöms i `en/privacy.html`. Nu jämförs alla länkar utom språkvalet. Fyra inlagda fel (policylänk ändrad, policylänk borttagen, sidfotslänk och Tillbaka till fel språk) fångas; policylänken och sidfotslänken släpptes igenom före.
-- [ ] `[P3]` Apparnas engelska sidor länkar till de svenska adresserna här, som förut visade engelska för en engelsk webbläsare. `valheim/privacy.html` ska peka på `https://buildapp.se/en/privacy.html` (provat live: hamnar i dag på svenska policyn). Engelska delen av `dinodeck/public/integritet.html` och engelska läget i `ai/index.html` ska peka på `https://buildapp.se/en/`. Görs i de tre app-repona.
+- [ ] `[P3]` Apparnas engelska sidor länkar till de svenska adresserna här, som förut visade engelska för en engelsk webbläsare. `valheim/privacy.html` ska peka på `https://buildapp.se/en/privacy.html` (provat live: hamnar i dag på svenska policyn). Engelska delen av `dinodeck/public/integritet.html` ska peka på `https://buildapp.se/en/`. Görs i de två app-repona. (`ai` klart 2026-12-23, `681f2b1` i det repot: engelska läget länkar till `/en/`, provat live.)
 - [ ] `[P3]` Grammats `og.png`, som sedan i dag syns som förhandsbild på dörren, visar adressen `buildapp.se/recept`, som svarar 404. Bilden görs om i grammat-repot.
 - [x] Utan fel: live är samma som `main` på alla sju sidor (Cloudflare lägger till e-postskydd och robots-rader), `t.mjs` 1186 av 1186 live, inga konsolfel, ingen avklippt text vid 393 och 1280 px, sidorna fungerar utan JavaScript, ett gammalt sparat `buildapp-lang` stör inget. `links.yml` läst mot lychee-actionens kod: rapportfil och `exit_code` stämmer.
+
+## Kvotbatch 2026-12-23, omgång 4: använd som en besökare
+
+Skript utanför repot: `%TEMP%/aifabriken-lanes/kvot4-buildapp-se.github.io/` (`use.mjs`, `t.mjs`).
+
+- [x] `[P3]` (rättad 2026-12-23, `2384395`) Engelska sidan sa "Swedish only." på fyra av de sex dörrarna till appar som bara finns på svenska, men inte på Grammat och tidslinjen. `check.mjs` fallerar nu när texten och språkchipsen säger olika.
+- [x] `[P3]` (2026-12-23, `797130a`) `404.html` har sajtens enda skript och en egen kopia av `om.html`:s CSS, men inget test. `check.mjs` kör nu skriptet (språk efter adress och webbläsare, knappbyte, länken hem) och kontrollerar absoluta sökvägar, `noindex` och CSS. Sju inlagda fel i `404.html` fångas alla.
+- [x] Utan fel, lokalt och live: `use.mjs` 216 av 216 (alla sidor och 404 i 18 bredder från 197 till 1920 px, textavstånd enligt WCAG 1.4.12, tryck på varje dörr och tillbaka med pekskärm vid 393 px), `t.mjs` 1186 av 1186.

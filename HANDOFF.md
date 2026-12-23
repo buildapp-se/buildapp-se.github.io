@@ -9,6 +9,13 @@ reviewedAt: 2026-12-23
 
 # Handoff: buildapp.se
 
+## 2026-12-23: kvotbatch omgång 4 (grenen `kvot4/2026-12-23`, worktree `buildapp-se.github.io-1223u`) - klar
+
+Sajten använd som en besökare. En rättning (`2384395`, "Swedish only." på två dörrar till) och test av 404-sidan i `check.mjs` (`797130a`), detaljer i BACKLOG `## Kvotbatch 2026-12-23, omgång 4`. Ingen oberoende granskning av diffen: sessionen kunde inte starta en underagent.
+
+- **Live 2026-12-23 11:50:** Pages-körning 51313633240 lyckades; `use.mjs` 216 av 216 och `t.mjs` 1186 av 1186 mot buildapp.se.
+- Kvar i app-repona: engelska länkar hit från valheim och dinodeck, Grammats `og.png`.
+
 ## 2026-12-23: round 5 review (grenen `kvot5/2026-12-23`, worktree `buildapp-se.github.io-1223n`) - klar
 
 Oberoende granskning av dagens ändringar. Inget återställt. `check.mjs` jämför nu även länkarna i språkparen. Två fynd ligger i app-repona (engelska länkar i valheim, dinodeck och ai; gammal adress i Grammats `og.png`), se BACKLOG `## Kvotbatch 2026-12-23, omgång 5`.
