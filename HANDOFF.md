@@ -14,6 +14,7 @@ reviewedAt: 2026-12-29
 Startsidan öppnar med alla tio apparna som saker att göra, på båda språken. Reglerna står i CONTEXT.md (Namntavlan), mätvärden och det som valdes bort i BACKLOG `## Namntavla 2026-12-29`.
 
 - Fälla: ett fast antal kolumner lät långa ord sticka ut ur rutan vid 200 % text på 768 och 1280 px. Kolumnernas minsta bredd är därför i `rem`.
+- **Live 2026-12-29 00:04:** Pages-körning 52404463235 lyckades, `t.mjs` 146 av 146 mot buildapp.se.
 - Kvar för Patrik: rubriken och de tio raderna (smak), och om förhandsbilderna får kopieras hit.
 
 ## 2026-12-23: kvotbatch omgång 4 (grenen `kvot4/2026-12-23`, worktree `buildapp-se.github.io-1223u`) - klar
