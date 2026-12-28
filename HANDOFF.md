@@ -4,10 +4,17 @@ status: active
 currentGoal: Hålla katalogsidan buildapp.se korrekt när projekten bakom dörrarna ändras
 nextAction: Patrik loggar in i Search Console och begär indexering av /en/, /grammat/, /bulk/, /dinodeck/ och /valheim/, och slår på Crawler Hints i Cloudflare om han vill
 blockers: []
-reviewedAt: 2026-12-23
+reviewedAt: 2026-12-29
 ---
 
 # Handoff: buildapp.se
+
+## 2026-12-29: namntavlan (grenen `forska/2026-12-29`, worktree `buildapp-se.github.io-1229d`) - klar
+
+Startsidan öppnar med alla tio apparna som saker att göra, på båda språken. Reglerna står i CONTEXT.md (Namntavlan), mätvärden och det som valdes bort i BACKLOG `## Namntavla 2026-12-29`.
+
+- Fälla: ett fast antal kolumner lät långa ord sticka ut ur rutan vid 200 % text på 768 och 1280 px. Kolumnernas minsta bredd är därför i `rem`.
+- Kvar för Patrik: rubriken och de tio raderna (smak), och om förhandsbilderna får kopieras hit.
 
 ## 2026-12-23: kvotbatch omgång 4 (grenen `kvot4/2026-12-23`, worktree `buildapp-se.github.io-1223u`) - klar
 
@@ -332,6 +339,7 @@ dokument. Påståenden om undersidor kontrolleras mot live, inte mot den här fi
 3. Skriv beskrivningen sanningsenlig. Påstå inga funktioner som inte finns, det har
    blivit fel en gång.
 4. Ordningen är nyast repo överst.
+   Lägg till samma app på namntavlan överst (`nav.board`), på samma plats i ordningen.
 5. Lägg in dörren i både `index.html` och `en/index.html`, uppdatera `sitemap.xml` med
    `<lastmod>` (dagen då sidan senast ändrades på riktigt) och kör `node check.mjs`.
 

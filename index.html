@@ -86,6 +86,22 @@ a{color:inherit;text-decoration:none}
 
 .street{display:flex;flex-direction:column}
 
+/* Namntavlan: en skylt med fack, inte lösa kort. Linjerna är riktiga kanter så att de syns även i tvingade färger. */
+.board{width:100%;padding-top:clamp(1rem,3vw,1.75rem);padding-bottom:clamp(1.25rem,3vw,2rem)}
+.board-title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.35rem,3vw,1.75rem);text-transform:uppercase;line-height:1.05;margin-bottom:.6rem}
+.board-label{font-size:.85rem;font-weight:600;color:var(--ink-2);margin:.8rem 0 .4rem}
+.board ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));list-style:none;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.board li{display:flex;min-width:0;border:solid var(--line);border-width:1px 0 0 1px;margin:-1px 0 0 -1px}
+@media (min-width:48rem){.board ul{grid-template-columns:repeat(auto-fill,minmax(max(11rem,33%),1fr))}.board .board-label+ul{grid-template-columns:repeat(auto-fill,minmax(max(11rem,24%),1fr))}}
+.tile{flex:1;min-width:0;display:flex;align-items:center;gap:.6rem;min-height:60px;padding:.5rem;transition:background-color .18s ease}
+.tile:hover,.tile:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tile:focus-visible{outline-offset:-4px;border-radius:8px}
+.tile img{flex-shrink:0;width:40px;height:40px;object-fit:cover;border:1px solid var(--line);border-radius:22%}
+.tile-body{min-width:0;overflow-wrap:break-word}
+.tile-do{display:block;font-size:.9rem;font-weight:600;line-height:1.2}
+.tile-app{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .4rem;margin-top:.2rem;font-family:var(--font-mono);font-size:.75rem;line-height:1.3;color:var(--ink-2)}
+.board+.door{border-top:1px solid var(--line)}
+
 .door{--tag:color-mix(in srgb,var(--accent) 80%,var(--ink));display:block;border-bottom:1px solid var(--line);transition:background-color .18s ease}
 @media (prefers-color-scheme: dark){.door{--tag:color-mix(in srgb,var(--accent) 60%,var(--ink))}}
 .door:hover,.door:focus-visible{background:color-mix(in srgb, var(--accent) 8%, transparent)}
@@ -129,7 +145,7 @@ a{color:inherit;text-decoration:none}
   .door-meta{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;justify-self:start}
 }
 @media (prefers-reduced-motion: reduce){
-  .door,.door-icon,.door-slug{transition:none}
+  .door,.door-icon,.door-slug,.tile{transition:none}
   .door:hover .door-icon,.door:focus-visible .door-icon{transform:none}
 }
 </style>
@@ -158,6 +174,25 @@ a{color:inherit;text-decoration:none}
 </header>
 
 <main class="street">
+
+  <nav class="wrap board" aria-labelledby="board-title">
+    <h2 class="board-title" id="board-title">Vad vill du göra?</h2>
+    <ul>
+      <li><a class="tile" style="--accent:#85444F" href="https://buildapp.se/flaskor/"><img src="https://buildapp.se/flaskor/pwa-192x192.png" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Håll koll på vinet</span> <span class="tile-app">Flaskor</span></span></a></li>
+      <li><a class="tile" style="--accent:#2F6B3F" href="https://buildapp.se/sipdeck/#/hjul"><img src="https://buildapp.se/sipdeck/icons/icon-192.png" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Snurra fram en drink</span> <span class="tile-app">Sipdeck</span></span></a></li>
+      <li><a class="tile" style="--accent:#9E2B3E" href="https://buildapp.se/grammat/#/allas"><img src="https://buildapp.se/grammat/icons/icon-192.png" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Hitta ett recept</span> <span class="tile-app">Grammat</span></span></a></li>
+      <li><a class="tile" style="--accent:#35606F" href="https://buildapp.se/ai/"><img src="/assets/ai-mark.png?v=4" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Utforska AI-bolagen</span> <span class="tile-app">AI</span></span></a></li>
+      <li><a class="tile" style="--accent:#B0342B" href="https://buildapp.se/tidslinje/"><img src="https://buildapp.se/tidslinje/favicon.svg" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Res genom historien</span> <span class="tile-app">Tidslinjen</span></span></a></li>
+      <li><a class="tile" style="--accent:#d8a13a" href="https://buildapp.se/valheim/"><img src="/assets/valheim-mark.svg" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Planera Valheim-maten</span> <span class="tile-app">Valheim <span class="door-langs" aria-hidden="true"><span>EN</span></span><span class="sr-only">Bara på engelska</span></span></span></a></li>
+    </ul>
+    <p class="board-label" id="board-wip">Under arbete</p>
+    <ul aria-labelledby="board-wip">
+      <li><a class="tile" style="--accent:#1F9E66" href="https://buildapp.se/terminal/"><img src="https://buildapp.se/terminal/favicon.svg" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Lär dig terminalen</span> <span class="tile-app">./terminal</span></span></a></li>
+      <li><a class="tile" style="--accent:#f2a03d" href="https://buildapp.se/dinodeck/#/utmaning"><img src="https://buildapp.se/dinodeck/icons/icon-192.png" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Vinn en dinosaurie</span> <span class="tile-app">Dinodeck</span></span></a></li>
+      <li><a class="tile" style="--accent:#137738" href="https://buildapp.se/bulk/"><img src="https://buildapp.se/bulk/icon-192.png" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Planera matlådorna</span> <span class="tile-app">Bulk</span></span></a></li>
+      <li><a class="tile" style="--accent:#b8202f" href="https://buildapp.se/beefcake/"><img src="https://buildapp.se/beefcake/icons/icon-192.png" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Logga styrkepasset</span> <span class="tile-app">Beefcake</span></span></a></li>
+    </ul>
+  </nav>
 
   <a class="door" style="--accent:#85444F" href="https://buildapp.se/flaskor/">
     <div class="wrap door-row">

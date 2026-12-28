@@ -34,6 +34,20 @@ for (const [svFile, svUrl, enFile, enUrl] of pairs) {
 const doors = f => all(read(f), /(<a class="door.*?<\/a>)/gs).map(d => all(d, /((?:class|style|href|src|loading)="[^"]*"|<span>(?:SV|EN)<\/span>)/g))
 assert.ok(doors('index.html').length > 0, 'index.html: inga dörrar hittade')
 assert.deepEqual(doors('en/index.html'), doors('index.html'), 'dörrarna skiljer sig mellan index.html och en/index.html')
+// Namntavlan överst: en ruta per dörr, i dörrarnas ordning, med samma accent och ikon, i rätt lista. Chip bara när appen saknar sidans språk.
+const one = (s, re) => all(s, re)[0]
+for (const [file, lang] of [['index.html', 'SV'], ['en/index.html', 'EN']]) {
+  const html = read(file)
+  const want = all(html, /(<a class="door.*?<\/a>)/gs).map(d => {
+    const langs = all(d, /<span>(SV|EN)<\/span>/g)
+    return [one(d, /href="([^"]+)"/g), one(d, /--accent:(#\w+)/g), one(d, /<img src="([^"]+)"/g), d.startsWith('<a class="door wip"'), langs.includes(lang) ? [] : langs]
+  })
+  const got = all(html, /<nav class="wrap board"(.*?)<\/nav>/gs).flatMap(b => all(b, /(<ul.*?<\/ul>)/gs)).flatMap(ul => all(ul, /(<a class="tile".*?<\/a>)/gs).map(t =>
+    [one(t, /href="([^"#]+)/g), one(t, /--accent:(#\w+)/g), one(t, /<img src="([^"]+)"/g), ul.startsWith('<ul aria-labelledby="board-wip">'), all(t, /<span>(SV|EN)<\/span>/g)]))
+  assert.deepEqual(got, want, `${file}: namntavlan stämmer inte med dörrarna`)
+}
+const tiles = f => all(read(f), /<a class="tile"[^>]*href="([^"]+)"/g)
+assert.deepEqual(tiles('en/index.html'), tiles('index.html'), 'namntavlans adresser skiljer sig mellan språken')
 // En app som bara finns på svenska ska säga det i ord på den engelska sidan, inte bara med chipet SV.
 for (const d of all(read('en/index.html'), /(<a class="door.*?<\/a>)/gs)) assert.equal(d.includes('Swedish only.'), !d.includes('<span>EN</span>'), `en/index.html: "Swedish only." och språkchips säger olika: ${all(d, /href="([^"]+)"/g)[0]}`)
 // Flaskor är noindex i sin egen index.html. En noindex-sida i sitemapen blir ett fel i Search Console.

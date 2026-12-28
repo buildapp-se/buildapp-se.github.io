@@ -163,3 +163,14 @@ Skript utanför repot: `%TEMP%/aifabriken-lanes/kvot4-buildapp-se.github.io/` (`
 - [x] `[P3]` (rättad 2026-12-23, `2384395`) Engelska sidan sa "Swedish only." på fyra av de sex dörrarna till appar som bara finns på svenska, men inte på Grammat och tidslinjen. `check.mjs` fallerar nu när texten och språkchipsen säger olika.
 - [x] `[P3]` (2026-12-23, `797130a`) `404.html` har sajtens enda skript och en egen kopia av `om.html`:s CSS, men inget test. `check.mjs` kör nu skriptet (språk efter adress och webbläsare, knappbyte, länken hem) och kontrollerar absoluta sökvägar, `noindex` och CSS. Sju inlagda fel i `404.html` fångas alla.
 - [x] Utan fel, lokalt och live: `use.mjs` 216 av 216 (alla sidor och 404 i 18 bredder från 197 till 1920 px, textavstånd enligt WCAG 1.4.12, tryck på varje dörr och tillbaka med pekskärm vid 393 px), `t.mjs` 1186 av 1186.
+
+## Namntavla 2026-12-29
+
+Vald efter jämförelse med andra katalogsidor. Skript utanför repot: `%TEMP%/aifabriken-lanes/forska-buildapp-se.github.io/` (`t.mjs`, `faults.mjs`, `lcp.mjs`).
+
+- [x] `[P2]` (byggd 2026-12-29) Vid 393x852 och 1280x800 syntes bara två av tio appar utan att scrolla. Nu syns alla tio på första skärmen, även vid 360x800, på svenska och engelska. Lokalt: `t.mjs` 146 av 146 (Chromium, Firefox och WebKit, 320 till 1280 px, axe, 200 % text, tangentbord, tryck på varje ruta och tillbaka), CLS 0,0003 med typsnitten fördröjda 1,5 s. LCP vid 393 px med 4x CPU och Slow 4G, median av 7: 2,35 s före och 2,41 s efter, spridningarna överlappar. Sju inlagda fel på tavlan fångas av `check.mjs`.
+- [ ] `[P3]` `needs-info` Lättare förhandsbilder genom egna kopior i `assets/`, i stället för punkten om 480 px i app-repona. Inte byggt: det ändrar beslutet att länka bilden direkt från appen, och kopiorna blir gamla utan en ny kontroll i `links.yml`. Patrik väljer.
+- [ ] `[P3]` `needs-triage` Egen adress till tidslinjens kortspel, så att rutan kan öppna spelet direkt. Görs i tidslinje-repot.
+- [ ] `[P3]` `needs-triage` Förhandsbilder med riktigt innehåll (en drink, ett recept, en händelse) för Sipdeck, Grammat och Tidslinjen, som i dag mest upprepar ikon och namn. Rör beslutet "aldrig en skärmdump" och kräver ändringar i app-repona.
+- [ ] `[P3]` `needs-triage` Dörrarna i två kolumner på datorn, för en kortare sida. Ändrar en layout Patrik har finjusterat och hjälper inte mobilen.
+- [ ] `[P3]` `needs-triage` En länk som öppnar en slumpvis vald app. Ger lite med tio appar och kräver skript på en sida som inte har något.
