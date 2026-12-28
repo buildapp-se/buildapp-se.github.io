@@ -48,6 +48,8 @@ for (const [file, lang] of [['index.html', 'SV'], ['en/index.html', 'EN']]) {
 }
 const tiles = f => all(read(f), /<a class="tile"[^>]*href="([^"]+)"/g)
 assert.deepEqual(tiles('en/index.html'), tiles('index.html'), 'namntavlans adresser skiljer sig mellan språken')
+// Tidslinjen handlar bara om arbetarrörelsen. Rutan får inte lova historia i allmänhet.
+for (const [file, topic] of [['index.html', /arbetar/i], ['en/index.html', /labor/i]]) assert.match(one(read(file), /<a class="tile"[^>]*tidslinje\/".*?<span class="tile-do">([^<]+)/g), topic, `${file}: tidslinjens ruta säger inte att den handlar om arbetarrörelsen`)
 // En app som bara finns på svenska ska säga det i ord på den engelska sidan, inte bara med chipet SV.
 for (const d of all(read('en/index.html'), /(<a class="door.*?<\/a>)/gs)) assert.equal(d.includes('Swedish only.'), !d.includes('<span>EN</span>'), `en/index.html: "Swedish only." och språkchips säger olika: ${all(d, /href="([^"]+)"/g)[0]}`)
 // Flaskor är noindex i sin egen index.html. En noindex-sida i sitemapen blir ett fel i Search Console.

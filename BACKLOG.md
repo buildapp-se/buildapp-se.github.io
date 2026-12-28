@@ -174,3 +174,11 @@ Vald efter jämförelse med andra katalogsidor. Skript utanför repot: `%TEMP%/a
 - [ ] `[P3]` `needs-triage` Förhandsbilder med riktigt innehåll (en drink, ett recept, en händelse) för Sipdeck, Grammat och Tidslinjen, som i dag mest upprepar ikon och namn. Rör beslutet "aldrig en skärmdump" och kräver ändringar i app-repona.
 - [ ] `[P3]` `needs-triage` Dörrarna i två kolumner på datorn, för en kortare sida. Ändrar en layout Patrik har finjusterat och hjälper inte mobilen.
 - [ ] `[P3]` `needs-triage` En länk som öppnar en slumpvis vald app. Ger lite med tio appar och kräver skript på en sida som inte har något.
+
+## Namntavla 2026-12-29, provad som besökare
+
+Skript utanför repot: `%TEMP%/aifabriken-lanes/forska-prov-buildapp-se.github.io/` (`v.mjs`, `t.mjs`).
+
+- [x] `[P2]` (rättad 2026-12-29) Tidslinjens ruta sa "Res genom historien" / "Travel through history", men appen handlar bara om arbetarrörelsen. Nu "Följ arbetarnas historia" / "Discover labor history". `check.mjs` fallerade före och passerar efter.
+- [x] Utan fel: `v.mjs` 176 av 176 live (Chromium och WebKit, 393 och 1280 px, svenska och engelska: varje ruta med tryck eller Enter till rätt adress och tillbaka, omladdning mitt på sidan, gammalt värde i `buildapp-lang`, inga konsolfel), `t.mjs` 146 av 146 lokalt efter rättningen.
+- [ ] `[P3]` `/ai/` öppnar på svenska även för en engelsk webbläsare, så rutan "Explore the AI labs" och dörren på `/en/` leder till svensk text tills man trycker på "English". Fanns före tavlan. Görs i ai-repot: följ webbläsarens språk eller ge engelskan en egen adress att länka till.

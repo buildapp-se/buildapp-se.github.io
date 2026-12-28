@@ -9,6 +9,13 @@ reviewedAt: 2026-12-29
 
 # Handoff: buildapp.se
 
+## 2026-12-29: namntavlan använd som en besökare (grenen `forska-prov/2026-12-29`, worktree `buildapp-se.github.io-1229dr`) - klar
+
+Hela diffen `79022de..34554d9` läst: inget som inte hör till tavlan. En rättning, tidslinjens ruta sa inte att den handlar om arbetarrörelsen. Detaljer i BACKLOG `## Namntavla 2026-12-29, provad som besökare`.
+
+- Fälla: Playwrights `goBack` i WebKit svarar för tidigt från `/valheim/`, eftersom appen kör `replaceState` när den lämnas. Vänta på adressen, Tillbaka fungerar.
+- Kvar i ai-repot: engelska besökare möts av svenska (BACKLOG).
+
 ## 2026-12-29: namntavlan (grenen `forska/2026-12-29`, worktree `buildapp-se.github.io-1229d`) - klar
 
 Startsidan öppnar med alla tio apparna som saker att göra, på båda språken. Reglerna står i CONTEXT.md (Namntavlan), mätvärden och det som valdes bort i BACKLOG `## Namntavla 2026-12-29`.
