@@ -55,12 +55,17 @@ for (const [file, label] of [['index.html', 'Prova direkt'], ['en/index.html', '
   assert.ok(rows.length > 0 && rows.length === all(html, /(class="door-try")/g).length, `${file}: en genvägsrad står inte direkt efter en dörr`)
   for (const [, door, accent, row] of rows) {
     const home = one(door, /href="([^"]+)"/g), hrefs = all(row, /<a href="([^"]+)">[^<]+<\/a>/g), id = `try-${home.split('/').at(-2)}`
+    // Guiderna i /ai finns bara på svenska, även i appens engelska läge.
+    const text = label + (file === 'en/index.html' && id === 'try-ai' ? ' (in Swedish)' : '')
     assert.ok(hrefs.length >= 1 && hrefs.length <= 3 && hrefs.length === all(row, /(<a )/g).length, `${file}: ${home} ska ha 1 till 3 genvägar`)
     assert.deepEqual(hrefs.filter(h => !h.startsWith(home) || h === home), [], `${file}: genväg som inte går djupare in i ${home}`)
     assert.equal(new Set(hrefs).size, hrefs.length, `${file}: samma genväg två gånger under ${home}`)
     assert.equal(accent, one(door, /--accent:(#\w+)/g), `${file}: genvägarnas accent under ${home}`)
-    assert.ok(row.includes(`<p class="door-try-label" id="${id}">${label}</p>`) && row.includes(`<ul aria-labelledby="${id}">`), `${file}: genvägarnas etikett under ${home}`)
+    assert.ok(row.includes(`<p class="door-try-label" id="${id}">${text}</p>`) && row.includes(`<ul aria-labelledby="${id}">`), `${file}: genvägarnas etikett under ${home}`)
   }
+  // Provat som ny besökare 2026-12-29: Flaskor möter med inloggning, och Bulks inköpslista ligger fem skärmar ned på sin sida.
+  assert.ok(!html.includes('id="try-flaskor"'), `${file}: Flaskors genvägar öppnar inloggningen, inte saken`)
+  assert.ok(html.includes('bulk/ingredienser/#:~:text=Ink%C3%B6pslista"'), `${file}: genvägen till inköpslistan öppnar inte listan`)
 }
 // Tidslinjen handlar bara om arbetarrörelsen. Rutan får inte lova historia i allmänhet.
 for (const [file, topic] of [['index.html', /arbetar/i], ['en/index.html', /labor/i]]) assert.match(one(read(file), /<a class="tile"[^>]*tidslinje\/".*?<span class="tile-do">([^<]+)/g), topic, `${file}: tidslinjens ruta säger inte att den handlar om arbetarrörelsen`)

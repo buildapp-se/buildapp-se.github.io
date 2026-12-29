@@ -192,3 +192,14 @@ Vald efter jämförelse med andra katalogsidor. Skript utanför repot: `%TEMP%/a
 - [ ] `[P3]` `needs-triage` Egna adresser åt tidslinjens tre aktiviteter (samma sak som punkten om kortspelet ovan, men även kurvan och arbetsåret), ./terminals tävling mot Claude och Valheims delar, så att även de kan få genvägar. Görs i de tre app-repona.
 - [ ] `[P3]` `needs-triage` Dinodecks ruta på namntavlan: "Måla en triceratops" i stället för "Vinn en dinosaurie". Ger något att göra snabbare. Smakfråga, Patrik väljer.
 - Två andra idéer från samma jämförelse finns redan ovan: förhandsbilder med riktigt innehåll (`## Namntavla 2026-12-29`) och lättare förhandsbilder.
+
+## Genvägar 2026-12-29, provade som besökare
+
+Skript utanför repot: `%TEMP%/aifabriken-lanes/forska7-prov-buildapp-se.github.io/` (`use.mjs`, `m3.mjs`, `land.mjs`, `v.mjs`, `t.mjs`), headless och utan ljud. Alla 19 genvägar öppnade live som ny besökare i Chromium och WebKit, 393 och 1280 px, med tryck eller Enter och omladdning, och första skärmen granskad.
+
+- [x] `[P2]` (rättad 2026-12-29) Flaskors två "Prova direkt" öppnade inloggningen, inte saken; det tidigare testet tryckte själv på "Prova utan konto" först. Raden är borttagen, dörren är kvar.
+- [x] `[P2]` (rättad 2026-12-29) "Se inköpslistan" öppnade Bulks ingredienser, med listan 4 491 px ned vid 393 px. Länken rullar nu till listan i Chromium, WebKit och Firefox (385 till 398 px från toppen).
+- [x] `[P2]` (rättad 2026-12-29) På `/en/` ledde AI-dörrens tre genvägar till text som bara finns på svenska, även med appen på engelska. Etiketten säger nu "Try it now (in Swedish)".
+- [x] `check.mjs` fallerade på alla tre felen före och passerar efter. Lokalt `v.mjs` 356 av 356 och `t.mjs` 146 av 146.
+- [ ] `[P3]` `needs-triage` En adress i Flaskor som öppnar gästläget direkt, så att raden kan komma tillbaka. Görs i flaskor-repot.
+- [ ] `[P3]` `needs-triage` `/ai/#benchmarks` hamnar ibland i fel avsnitt och blir kvar där: 1 av 32 öppningar en i taget, 7 av 32 med flera sidor öppna samtidigt (Chromium och WebKit, inte Firefox). `#start` och `#koll` hamnade rätt eller nära. Trolig orsak är att avsnitten ovanför växer när de laddas. Görs i ai-repot.

@@ -9,6 +9,12 @@ reviewedAt: 2026-12-29
 
 # Handoff: buildapp.se
 
+## 2026-12-29: genvägarna använda som en besökare (grenen `forska7-prov/2026-12-29`, worktree `buildapp-se.github.io-1229jr`) - klar
+
+Hela diffen `7bb460d..016b22d` läst: inget som inte hör till genvägarna. Tre rättningar: Flaskors rad borttagen (mötte med inloggning), Bulks länk rullar till inköpslistan, AI-raden på `/en/` säger "(in Swedish)". Nu sju dörrar och 17 genvägar. Detaljer i BACKLOG `## Genvägar 2026-12-29, provade som besökare`.
+
+- Fälla: ett test som själv trycker bort inloggningen döljer att besökaren möts av den. Titta på första skärmen.
+
 ## 2026-12-29: genvägar under dörrarna (grenen `forska7/2026-12-29`, worktree `buildapp-se.github.io-1229j`) - klar
 
 Åtta dörrar har raden "Prova direkt" och sju dörrtexter är uppdaterade. Reglerna står i CONTEXT.md (Genvägarna), mätvärden och det som valdes bort i BACKLOG `## Genvägar under dörrarna 2026-12-29`.
