@@ -13,6 +13,7 @@ reviewedAt: 2026-12-29
 
 Hela diffen `7bb460d..016b22d` läst: inget som inte hör till genvägarna. Tre rättningar: Flaskors rad borttagen (mötte med inloggning), Bulks länk rullar till inköpslistan, AI-raden på `/en/` säger "(in Swedish)". Nu sju dörrar och 17 genvägar. Detaljer i BACKLOG `## Genvägar 2026-12-29, provade som besökare`.
 
+- **Live 2026-12-29 16:13:** Pages-körning 52549632088 lyckades (`ac42d66`); `v.mjs` 356 av 356 och `land.mjs` 12 av 12 mot buildapp.se.
 - Fälla: ett test som själv trycker bort inloggningen döljer att besökaren möts av den. Titta på första skärmen.
 
 ## 2026-12-29: genvägar under dörrarna (grenen `forska7/2026-12-29`, worktree `buildapp-se.github.io-1229j`) - klar
