@@ -13,7 +13,7 @@ reviewedAt: 2026-12-29
 
 Åtta dörrar har raden "Prova direkt" och sju dörrtexter är uppdaterade. Reglerna står i CONTEXT.md (Genvägarna), mätvärden och det som valdes bort i BACKLOG `## Genvägar under dörrarna 2026-12-29`.
 
-- Före utlägg: `v.mjs` 384 av 384 och `t.mjs` 146 av 146 lokalt.
+- **Live 2026-12-29 15:52:** Pages-körning 52545756464 lyckades (`5ab8303`); `v.mjs` 384 av 384 och `t.mjs` 146 av 146 mot buildapp.se.
 - Kvar för Patrik (smak): etiketten, knapptexterna och Dinodecks ruta. Dinodeck, Bulk, Beefcake och ./terminal står kvar som "Under arbete".
 
 ## 2026-12-29: namntavlan använd som en besökare (grenen `forska-prov/2026-12-29`, worktree `buildapp-se.github.io-1229dr`) - klar
