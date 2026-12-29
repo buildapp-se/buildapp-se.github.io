@@ -9,6 +9,13 @@ reviewedAt: 2026-12-29
 
 # Handoff: buildapp.se
 
+## 2026-12-29: genvägar under dörrarna (grenen `forska7/2026-12-29`, worktree `buildapp-se.github.io-1229j`) - klar
+
+Åtta dörrar har raden "Prova direkt" och sju dörrtexter är uppdaterade. Reglerna står i CONTEXT.md (Genvägarna), mätvärden och det som valdes bort i BACKLOG `## Genvägar under dörrarna 2026-12-29`.
+
+- Före utlägg: `v.mjs` 384 av 384 och `t.mjs` 146 av 146 lokalt.
+- Kvar för Patrik (smak): etiketten, knapptexterna och Dinodecks ruta. Dinodeck, Bulk, Beefcake och ./terminal står kvar som "Under arbete".
+
 ## 2026-12-29: namntavlan använd som en besökare (grenen `forska-prov/2026-12-29`, worktree `buildapp-se.github.io-1229dr`) - klar
 
 Hela diffen `79022de..34554d9` läst: inget som inte hör till tavlan. En rättning, tidslinjens ruta sa inte att den handlar om arbetarrörelsen. Detaljer i BACKLOG `## Namntavla 2026-12-29, provad som besökare`.

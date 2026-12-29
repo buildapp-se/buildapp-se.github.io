@@ -182,3 +182,13 @@ Skript utanför repot: `%TEMP%/aifabriken-lanes/forska-prov-buildapp-se.github.i
 - [x] `[P2]` (rättad 2026-12-29) Tidslinjens ruta sa "Res genom historien" / "Travel through history", men appen handlar bara om arbetarrörelsen. Nu "Följ arbetarnas historia" / "Discover labor history". `check.mjs` fallerade före och passerar efter.
 - [x] Utan fel: `v.mjs` 176 av 176 live (Chromium och WebKit, 393 och 1280 px, svenska och engelska: varje ruta med tryck eller Enter till rätt adress och tillbaka, omladdning mitt på sidan, gammalt värde i `buildapp-lang`, inga konsolfel), `t.mjs` 146 av 146 lokalt efter rättningen.
 - [ ] `[P3]` `/ai/` öppnar på svenska även för en engelsk webbläsare, så rutan "Explore the AI labs" och dörren på `/en/` leder till svensk text tills man trycker på "English". Fanns före tavlan. Görs i ai-repot: följ webbläsarens språk eller ge engelskan en egen adress att länka till.
+
+## Genvägar under dörrarna 2026-12-29
+
+Vald efter jämförelse med andra katalogsidor. Skript utanför repot: `%TEMP%/aifabriken-lanes/forska7-buildapp-se.github.io/` (`v.mjs`, `t.mjs`, `claims.mjs`, `faults.mjs`), alla med ljudet avstängt.
+
+- [x] `[P2]` (byggt 2026-12-29) Dörrarna ledde bara till appens startsida. Nu har åtta av tio en rad "Prova direkt" med 19 länkar sammanlagt till en bestämd sak, på svenska och engelska. Lokal sida mot apparna live: `v.mjs` 384 av 384 (varje länk tryckt vid 393 och 1280 px på båda språken, rätt innehåll, inga skriptfel och tillbaka till samma plats; Chromium, Firefox och WebKit 320 till 1280 px i 100 och 200 % text, axe ljust och mörkt, tangentbordsordning), `t.mjs` 146 av 146 (namntavlan ryms fortfarande på första skärmen, CLS 0,0003). Elva inlagda fel fångas av `check.mjs`. Sidan blev 28 % högre vid 393 px (3 778 till 4 821 px), på engelska 30 % (3 800 till 4 930).
+- [x] `[P2]` (rättat 2026-12-29) Sju dörrtexter nämnde inte det som byggts i apparna 28 och 29 december: Flaskor, AI, tidslinjen, ./terminal, Dinodeck, Bulk och Beefcake. Varje nytt påstående kontrollerat mot appen live (`claims.mjs`); Beefcakes rad om 12 veckor bara i den publicerade koden, eftersom den kräver tidigare pass.
+- [ ] `[P3]` `needs-triage` Egna adresser åt tidslinjens tre aktiviteter (samma sak som punkten om kortspelet ovan, men även kurvan och arbetsåret), ./terminals tävling mot Claude och Valheims delar, så att även de kan få genvägar. Görs i de tre app-repona.
+- [ ] `[P3]` `needs-triage` Dinodecks ruta på namntavlan: "Måla en triceratops" i stället för "Vinn en dinosaurie". Ger något att göra snabbare. Smakfråga, Patrik väljer.
+- Två andra idéer från samma jämförelse finns redan ovan: förhandsbilder med riktigt innehåll (`## Namntavla 2026-12-29`) och lättare förhandsbilder.

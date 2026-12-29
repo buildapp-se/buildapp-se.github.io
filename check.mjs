@@ -48,6 +48,20 @@ for (const [file, lang] of [['index.html', 'SV'], ['en/index.html', 'EN']]) {
 }
 const tiles = f => all(read(f), /<a class="tile"[^>]*href="([^"]+)"/g)
 assert.deepEqual(tiles('en/index.html'), tiles('index.html'), 'namntavlans adresser skiljer sig mellan språken')
+// Genvägarna: raden står direkt efter dörren den hör till, har dörrens accent och 1 till 3 olika länkar djupare in i samma app.
+for (const [file, label] of [['index.html', 'Prova direkt'], ['en/index.html', 'Try it now']]) {
+  const html = read(file)
+  const rows = [...html.matchAll(/(<a class="door(?:(?!<\/a>).)*<\/a>)\n  <div class="door-try" style="--accent:(#\w+)">(.*?)\n  <\/div>/gs)]
+  assert.ok(rows.length > 0 && rows.length === all(html, /(class="door-try")/g).length, `${file}: en genvägsrad står inte direkt efter en dörr`)
+  for (const [, door, accent, row] of rows) {
+    const home = one(door, /href="([^"]+)"/g), hrefs = all(row, /<a href="([^"]+)">[^<]+<\/a>/g), id = `try-${home.split('/').at(-2)}`
+    assert.ok(hrefs.length >= 1 && hrefs.length <= 3 && hrefs.length === all(row, /(<a )/g).length, `${file}: ${home} ska ha 1 till 3 genvägar`)
+    assert.deepEqual(hrefs.filter(h => !h.startsWith(home) || h === home), [], `${file}: genväg som inte går djupare in i ${home}`)
+    assert.equal(new Set(hrefs).size, hrefs.length, `${file}: samma genväg två gånger under ${home}`)
+    assert.equal(accent, one(door, /--accent:(#\w+)/g), `${file}: genvägarnas accent under ${home}`)
+    assert.ok(row.includes(`<p class="door-try-label" id="${id}">${label}</p>`) && row.includes(`<ul aria-labelledby="${id}">`), `${file}: genvägarnas etikett under ${home}`)
+  }
+}
 // Tidslinjen handlar bara om arbetarrörelsen. Rutan får inte lova historia i allmänhet.
 for (const [file, topic] of [['index.html', /arbetar/i], ['en/index.html', /labor/i]]) assert.match(one(read(file), /<a class="tile"[^>]*tidslinje\/".*?<span class="tile-do">([^<]+)/g), topic, `${file}: tidslinjens ruta säger inte att den handlar om arbetarrörelsen`)
 // En app som bara finns på svenska ska säga det i ord på den engelska sidan, inte bara med chipet SV.

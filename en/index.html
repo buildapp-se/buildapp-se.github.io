@@ -130,6 +130,18 @@ a{color:inherit;text-decoration:none}
 .door-slug{font-family:var(--font-mono);font-size:.75rem;color:var(--ink-2);white-space:nowrap;border-bottom:1px solid transparent;transition:border-color .18s ease}
 .door:hover .door-slug,.door:focus-visible .door-slug{border-color:var(--accent);color:var(--tag)}
 
+/* Genvägarna under en dörr. Dörren är själv en länk, så raden ligger efter den; linjen mellan apparna flyttar med ned. */
+.door:has(+.door-try){border-bottom:0}
+.door:has(+.door-try) .door-row{padding-bottom:.25rem}
+.door-try{border-bottom:1px solid var(--line);padding:.5rem 0 clamp(1.25rem,3vw,2rem)}
+/* Samma vänsterkant som dörrens text: ikonens bredd plus mellanrummet i .door-row. */
+.door-try-in{margin-left:calc(clamp(52px,8vw,72px) + clamp(1rem,3vw,1.75rem))}
+.door-try-label{font-size:.85rem;font-weight:600;color:var(--ink-2);margin-bottom:.4rem}
+.door-try ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none}
+.door-try li{min-width:0}
+.door-try a{display:flex;align-items:center;min-height:44px;padding:.4rem .8rem;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:.85rem;font-weight:500;line-height:1.25;overflow-wrap:anywhere;transition:background-color .18s ease}
+.door-try a:hover,.door-try a:focus-visible{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+
 .street-foot{padding-top:1.5rem;padding-bottom:3rem;font-family:var(--font-mono);font-size:.75rem;color:var(--ink-2);text-align:center}
 .foot-sep{margin:0 .5em;opacity:.5}
 @media (max-width:30rem){.street-foot .wrap>span:first-child{display:block}.street-foot .wrap>span:first-child+.foot-sep{display:none}}
@@ -143,7 +155,7 @@ a{color:inherit;text-decoration:none}
   .door-meta{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;justify-self:start}
 }
 @media (prefers-reduced-motion: reduce){
-  .door,.door-icon,.door-slug,.tile{transition:none}
+  .door,.door-icon,.door-slug,.tile,.door-try a{transition:none}
   .door:hover .door-icon,.door:focus-visible .door-icon{transform:none}
 }
 </style>
@@ -198,12 +210,21 @@ a{color:inherit;text-decoration:none}
       <div class="door-body">
         <h2 class="door-title">Flaskor</h2>
         <span class="door-tag">Wine cellar, wishlist and bar cabinet.</span>
-        <span class="door-desc">Add bottles by Systembolaget article number and get price, drinking window and Vivino rating. Try it without an account, or sign in and share the cellar with the people you live with. Swedish only.</span>
+        <span class="door-desc">Add bottles by Systembolaget article number, one at a time or a whole bag, and get price, drinking window and Vivino rating. See the collection as photos on a shelf. Try it without an account, or sign in and share the cellar with the people you live with. Swedish only.</span>
         <img class="door-preview" src="https://buildapp.se/flaskor/og-image.png" alt="" width="1200" height="630" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <span class="door-meta"><span class="door-slug">/flaskor</span><span class="door-langs"><span>SV</span></span></span>
     </div>
   </a>
+  <div class="door-try" style="--accent:#85444F">
+    <div class="wrap"><div class="door-try-in">
+      <p class="door-try-label" id="try-flaskor">Try it now</p>
+      <ul aria-labelledby="try-flaskor">
+        <li><a href="https://buildapp.se/flaskor/#/packa-upp">Unpack a whole bag</a></li>
+        <li><a href="https://buildapp.se/flaskor/#/lagg-till">Add a bottle</a></li>
+      </ul>
+    </div></div>
+  </div>
 
   <a class="door" style="--accent:#2F6B3F" href="https://buildapp.se/sipdeck/">
     <div class="wrap door-row">
@@ -217,6 +238,16 @@ a{color:inherit;text-decoration:none}
       <span class="door-meta"><span class="door-slug">/sipdeck</span><span class="door-langs"><span>SV</span><span>EN</span></span></span>
     </div>
   </a>
+  <div class="door-try" style="--accent:#2F6B3F">
+    <div class="wrap"><div class="door-try-in">
+      <p class="door-try-label" id="try-sipdeck">Try it now</p>
+      <ul aria-labelledby="try-sipdeck">
+        <li><a href="https://buildapp.se/sipdeck/#/hjul">Spin the wheel</a></li>
+        <li><a href="https://buildapp.se/sipdeck/#/sok">Search for a drink</a></li>
+        <li><a href="https://buildapp.se/sipdeck/#/hemma">See what you can mix at home</a></li>
+      </ul>
+    </div></div>
+  </div>
 
   <a class="door" style="--accent:#9E2B3E" href="https://buildapp.se/grammat/">
     <div class="wrap door-row">
@@ -230,6 +261,16 @@ a{color:inherit;text-decoration:none}
       <span class="door-meta"><span class="door-slug">/grammat</span><span class="door-langs"><span>SV</span></span></span>
     </div>
   </a>
+  <div class="door-try" style="--accent:#9E2B3E">
+    <div class="wrap"><div class="door-try-in">
+      <p class="door-try-label" id="try-grammat">Try it now</p>
+      <ul aria-labelledby="try-grammat">
+        <li><a href="https://buildapp.se/grammat/#/guide/kottbitar">Find the right cut of meat</a></li>
+        <li><a href="https://buildapp.se/grammat/#/allas">Browse recipes</a></li>
+        <li><a href="https://buildapp.se/grammat/#/guide/matt">Convert dl to grams</a></li>
+      </ul>
+    </div></div>
+  </div>
 
   <a class="door" style="--accent:#35606F" href="https://buildapp.se/ai/">
     <div class="wrap door-row">
@@ -237,12 +278,22 @@ a{color:inherit;text-decoration:none}
       <div class="door-body">
         <h2 class="door-title">AI: from idea to published site</h2>
         <span class="door-tag">The AI labs on a map.</span>
-        <span class="door-desc">See the models and tools each lab offers, then follow the path from idea to a published site, step by step. Free, no login needed.</span>
+        <span class="door-desc">See the models and tools each lab offers. Line the labs up by test score, or light up those that do code, images, video or voice. Then follow the path from idea to a published site. Free, no login needed.</span>
         <img class="door-preview" src="https://buildapp.se/ai/og.png" alt="" width="1200" height="630" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <span class="door-meta"><span class="door-slug">/ai</span><span class="door-langs"><span>SV</span><span>EN</span></span></span>
     </div>
   </a>
+  <div class="door-try" style="--accent:#35606F">
+    <div class="wrap"><div class="door-try-in">
+      <p class="door-try-label" id="try-ai">Try it now</p>
+      <ul aria-labelledby="try-ai">
+        <li><a href="https://buildapp.se/ai/#start">Get a project idea</a></li>
+        <li><a href="https://buildapp.se/ai/#koll">Check your site</a></li>
+        <li><a href="https://buildapp.se/ai/#benchmarks">Compare model prices and scores</a></li>
+      </ul>
+    </div></div>
+  </div>
 
   <a class="door" style="--accent:#B0342B" href="https://buildapp.se/tidslinje/">
     <div class="wrap door-row">
@@ -250,12 +301,20 @@ a{color:inherit;text-decoration:none}
       <div class="door-body">
         <h2 class="door-title">The Labor Movement's Timeline</h2>
         <span class="door-tag">The Swedish labor movement, 1846 to today.</span>
-        <span class="door-desc">Click through three eras and dig deeper into each event with podcasts and video links. Free and open to everyone, built for union courses and the curious. Swedish only.</span>
+        <span class="door-desc">Click through three eras with podcasts and video links. Put events in the right order, draw how many belonged to a union and compare your working year with that of 1915. Free and open to everyone, built for union courses and the curious. Swedish only.</span>
         <img class="door-preview" src="https://buildapp.se/tidslinje/og.png" alt="" width="1200" height="630" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <span class="door-meta"><span class="door-slug">/tidslinje</span><span class="door-langs"><span>SV</span></span></span>
     </div>
   </a>
+  <div class="door-try" style="--accent:#B0342B">
+    <div class="wrap"><div class="door-try-in">
+      <p class="door-try-label" id="try-tidslinje">Try it now</p>
+      <ul aria-labelledby="try-tidslinje">
+        <li><a href="https://buildapp.se/tidslinje/#1909-storstrejk">Read about the 1909 general strike</a></li>
+      </ul>
+    </div></div>
+  </div>
 
   <a class="door" style="--accent:#d8a13a;--tag:color-mix(in srgb,#d8a13a 40%,var(--ink))" href="https://buildapp.se/valheim/">
     <div class="wrap door-row">
@@ -280,7 +339,7 @@ progress</span></span>
         <h3 class="door-title">./terminal</h3>
         <span class="sr-only">Work in progress.</span>
         <span class="door-tag">Learn the terminal by playing.</span>
-        <span class="door-desc">Commands fall like Tetris blocks and you type the right one before they land. Pick bash or PowerShell and practice files and folders, git and the tools Claude Code uses. Free, no login. Swedish only.</span>
+        <span class="door-desc">Commands fall like Tetris blocks and you type the right one before they land. Practice files and folders, git, SQL and the tools Claude Code uses, or race a simulated Claude, first to 10 blocks. Bash or PowerShell. Free, no login. Swedish only.</span>
       </div>
       <span class="door-meta"><span class="door-slug">/terminal</span><span class="door-langs"><span>SV</span></span></span>
     </div>
@@ -294,11 +353,21 @@ progress</span></span>
         <h3 class="door-title">Dinodeck</h3>
         <span class="sr-only">Work in progress.</span>
         <span class="door-tag">Dinosaur cards for kids.</span>
-        <span class="door-desc">Swipe through over 50 dinosaurs and other prehistoric animals. Eight cards are open from the start, the rest you win in challenges. Free, no account.</span>
+        <span class="door-desc">Swipe through over 50 dinosaurs and other prehistoric animals, paint them and feed them in a scene. Eight cards are open from the start, the rest you win in challenges. Free, no account.</span>
       </div>
       <span class="door-meta"><span class="door-slug">/dinodeck</span><span class="door-langs"><span>SV</span><span>EN</span></span></span>
     </div>
   </a>
+  <div class="door-try" style="--accent:#f2a03d">
+    <div class="wrap"><div class="door-try-in">
+      <p class="door-try-label" id="try-dinodeck">Try it now</p>
+      <ul aria-labelledby="try-dinodeck">
+        <li><a href="https://buildapp.se/dinodeck/#/mala/triceratops">Paint a triceratops</a></li>
+        <li><a href="https://buildapp.se/dinodeck/#/scen/triceratops">Feed dinosaurs</a></li>
+        <li><a href="https://buildapp.se/dinodeck/#/tidslinje">Who lived when?</a></li>
+      </ul>
+    </div></div>
+  </div>
 
   <a class="door wip" style="--accent:#137738;--tag:color-mix(in srgb,#137738 45%,var(--ink))" href="https://buildapp.se/bulk/">
     <div class="wrap door-row">
@@ -308,11 +377,20 @@ progress</span></span>
         <h3 class="door-title">Bulk</h3>
         <span class="sr-only">Work in progress.</span>
         <span class="door-tag">Meal prep in bulk, a new flavor per box.</span>
-        <span class="door-desc">Cook neutral bases in bulk and change the flavor per box with a flavor kit. Works out nutrition, a shopping list and a cooking schedule. Free, no login. Swedish only.</span>
+        <span class="door-desc">Cook neutral bases in bulk and change the flavor per box with a flavor kit. Start from a ready-made suggestion, see the nutrition and what the shopping list costs at Willys and Coop, and cook step by step. Free, no login. Swedish only.</span>
       </div>
       <span class="door-meta"><span class="door-slug">/bulk</span><span class="door-langs"><span>SV</span></span></span>
     </div>
   </a>
+  <div class="door-try" style="--accent:#137738">
+    <div class="wrap"><div class="door-try-in">
+      <p class="door-try-label" id="try-bulk">Try it now</p>
+      <ul aria-labelledby="try-bulk">
+        <li><a href="https://buildapp.se/bulk/tillagning/">Cook step by step</a></li>
+        <li><a href="https://buildapp.se/bulk/ingredienser/">See shopping list</a></li>
+      </ul>
+    </div></div>
+  </div>
 
   <a class="door wip" style="--accent:#b8202f" href="https://buildapp.se/beefcake/">
     <div class="wrap door-row">
@@ -322,11 +400,20 @@ progress</span></span>
         <h3 class="door-title">Beefcake</h3>
         <span class="sr-only">Work in progress.</span>
         <span class="door-tag">A training log for strength training.</span>
-        <span class="door-desc">Pick today's workout, see what you lifted last time, adjust the weights and save. Free, works without an account, sign in to keep your workouts in the cloud. Swedish only.</span>
+        <span class="door-desc">Pick today's workout, see what you lifted last time and what beats your best of the last 12 weeks, and look back on your whole training year. Free, works without an account, sign in to keep your workouts in the cloud. Swedish only.</span>
       </div>
       <span class="door-meta"><span class="door-slug">/beefcake</span><span class="door-langs"><span>SV</span></span></span>
     </div>
   </a>
+  <div class="door-try" style="--accent:#b8202f">
+    <div class="wrap"><div class="door-try-in">
+      <p class="door-try-label" id="try-beefcake">Try it now</p>
+      <ul aria-labelledby="try-beefcake">
+        <li><a href="https://buildapp.se/beefcake/templates">Pick a program</a></li>
+        <li><a href="https://buildapp.se/beefcake/ovningar">Look up an exercise</a></li>
+      </ul>
+    </div></div>
+  </div>
 
 </main>
 
