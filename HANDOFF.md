@@ -9,6 +9,13 @@ reviewedAt: 2026-12-30
 
 # Handoff: buildapp.se
 
+## 2026-12-30: dagens fyra i skyltfönstret (grenen `forska17/2026-12-30`, worktree `buildapp-se.github.io-1230h`) - klar
+
+Skyltfönstret visar fyra nya saker varje dag och har knappen "Visa fyra andra", på båda språken. Reglerna och hur man lägger till en sak står i CONTEXT.md (Skyltfönstret, Dagens fyra), mätvärden och det som valdes bort i BACKLOG `## Dagens fyra 2026-12-30`.
+
+- Fälla: `cloneNode` på en `<img loading="lazy">` hämtar den gamla bilden direkt i Chromium. Skapa en ny `<img>` och sätt `loading` före `src`.
+- Kvar för Patrik (smak): knappens och radens text, och vilka saker som är med. Skotten i Ådalen 1931, där fem dog, kan hamna bredvid en drink och en dinosaurie; en rad i varje fil att ta bort.
+
 ## 2026-12-30: sökfältet använt som en besökare (grenen `forska14-prov/2026-12-30`, worktree `buildapp-se.github.io-1230er`) - klar
 
 Hela diffen `d55a05e..3bca0f9` läst: inget som inte hör till sökfältet. Två rättningar: frågor som "trex", "drinkar" och "lax i ugn" gav inga träffar, och rensakrysset var trasigt i WebKit. Detaljer i BACKLOG `## Sökfält 2026-12-30, provat som besökare`.

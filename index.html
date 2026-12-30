@@ -128,6 +128,16 @@ a{color:inherit;text-decoration:none}
 .pane img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;padding:.4rem;margin-bottom:.5rem;background:#FFFAF4;border-radius:4px}
 .pane .pane-photo{object-fit:cover;padding:0}
 .window+.door{border-top:1px solid var(--line)}
+/* Knappen är 44 px hög att trycka på men ritas 34, och marginalen äter upp skillnaden mot rubriken: bilderna ligger kvar på första skärmen. */
+.window-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem .5rem;margin-bottom:.6rem}
+.window-head .board-title{margin:0}
+.window-more{position:relative;z-index:0;min-height:44px;margin:-.7rem 0;padding:.4rem .8rem;color:var(--ink);background:none;border:0;border-radius:22px;font:500 .85rem/1.25 var(--font-body);cursor:pointer}
+.window-more::before{content:"";position:absolute;z-index:-1;inset:5px 0;background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:background-color .18s ease}
+.window-more:hover::before,.window-more:focus-visible::before{background:color-mix(in srgb,var(--ink) 12%,var(--surface))}
+.window-more:focus-visible{outline-offset:-2px}
+/* Plats för två rader namn och en rad app, så att rutorna inte byter höjd mellan trycken. */
+.pane-body{display:block;min-height:calc(.9rem*1.2*2 + .2rem + .75rem*1.3)}
+.window-note{margin-top:.6rem;font-size:.85rem;color:var(--ink-2)}
 
 .door{--tag:color-mix(in srgb,var(--accent) 80%,var(--ink));display:block;border-bottom:1px solid var(--line);transition:background-color .18s ease}
 @media (prefers-color-scheme: dark){.door{--tag:color-mix(in srgb,var(--accent) 60%,var(--ink))}}
@@ -184,7 +194,7 @@ a{color:inherit;text-decoration:none}
   .door-meta{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;justify-self:start}
 }
 @media (prefers-reduced-motion: reduce){
-  .door,.door-icon,.door-slug,.tile,.pane,.door-try a{transition:none}
+  .door,.door-icon,.door-slug,.tile,.pane,.window-more::before,.door-try a{transition:none}
   .door:hover .door-icon,.door:focus-visible .door-icon{transform:none}
 }
 </style>
@@ -315,13 +325,84 @@ a{color:inherit;text-decoration:none}
   </nav>
 
   <section class="wrap window" aria-labelledby="window-title">
-    <h2 class="board-title" id="window-title">Ur apparna</h2>
+    <div class="window-head">
+      <h2 class="board-title" id="window-title">Ur apparna</h2>
+      <button class="window-more" type="button" hidden>Visa fyra andra</button>
+    </div>
     <ul>
-      <li><a class="pane" style="--accent:#2F6B3F" href="https://buildapp.se/sipdeck/#/drink/margarita"><img src="https://buildapp.se/sipdeck/img/margarita.webp" alt="" width="640" height="800" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span class="tile-do">Blanda en margarita</span> <span class="tile-app">Sipdeck</span></a></li>
-      <li><a class="pane" style="--accent:#f2a03d" href="https://buildapp.se/dinodeck/#/dino/tyrannosaurus-rex"><img src="https://buildapp.se/dinodeck/img/tyrannosaurus-rex.webp" alt="" width="900" height="551" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span class="tile-do">Möt Tyrannosaurus rex</span> <span class="tile-app">Dinodeck, under arbete</span></a></li>
-      <li><a class="pane" style="--accent:#9E2B3E" href="https://buildapp.se/grammat/#/guide/kottbitar"><img src="https://buildapp.se/grammat/guide-img/not.webp" alt="" width="960" height="633" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span class="tile-do">Hitta rätt köttbit</span> <span class="tile-app">Grammat</span></a></li>
-      <li><a class="pane" style="--accent:#B0342B" href="https://buildapp.se/tidslinje/h/1909-storstrejk/"><img class="pane-photo" src="https://buildapp.se/tidslinje/images/cards/1909-storstrejk.webp" alt="" width="640" height="400" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span class="tile-do">Läs om storstrejken 1909</span> <span class="tile-app">Tidslinjen</span></a></li>
+      <li><a class="pane" style="--accent:#2F6B3F" href="https://buildapp.se/sipdeck/#/drink/margarita"><img src="https://buildapp.se/sipdeck/img/margarita.webp" alt="" width="640" height="800" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span class="pane-body"><span class="tile-do">Blanda en margarita</span> <span class="tile-app">Sipdeck</span></span></a></li>
+      <li><a class="pane" style="--accent:#f2a03d" href="https://buildapp.se/dinodeck/#/dino/tyrannosaurus-rex"><img src="https://buildapp.se/dinodeck/img/tyrannosaurus-rex.webp" alt="" width="900" height="551" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span class="pane-body"><span class="tile-do">Möt Tyrannosaurus rex</span> <span class="tile-app">Dinodeck, under arbete</span></span></a></li>
+      <li><a class="pane" style="--accent:#9E2B3E" href="https://buildapp.se/grammat/#/guide/kottbitar"><img src="https://buildapp.se/grammat/guide-img/not.webp" alt="" width="960" height="633" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span class="pane-body"><span class="tile-do">Hitta rätt köttbit</span> <span class="tile-app">Grammat</span></span></a></li>
+      <li><a class="pane" style="--accent:#B0342B" href="https://buildapp.se/tidslinje/h/1909-storstrejk/"><img class="pane-photo" src="https://buildapp.se/tidslinje/images/cards/1909-storstrejk.webp" alt="" width="640" height="400" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span class="pane-body"><span class="tile-do">Läs om storstrejken 1909</span> <span class="tile-app">Tidslinjen</span></span></a></li>
     </ul>
+    <p class="window-note" hidden>Nya bilder varje dag.</p>
+    <p class="sr-only" role="status"></p>
+  <script>
+  /* Skyltfönstret. Samma skript i index.html och en/index.html. Står direkt efter rutorna, så att dagens bilder är på plats innan webbläsaren hämtar de fyra i HTML:en.
+     En rad per sak: adress och bild i appen, bildens bredd och höjd, namn på svenska och engelska. Lägg bara till det som är öppnat live utan konto. */
+  const pools = [
+    { app: 'https://buildapp.se/sipdeck/', items: [
+      ['#/drink/margarita', 'img/margarita.webp', 640, 800, 'Blanda en margarita', 'Mix a margarita'],
+      ['#/drink/mojito', 'img/mojito.webp', 640, 800, 'Blanda en mojito', 'Mix a mojito'],
+      ['#/drink/negroni', 'img/negroni.webp', 640, 800, 'Blanda en negroni', 'Mix a negroni'],
+      ['#/drink/old-fashioned', 'img/old-fashioned.webp', 640, 800, 'Blanda en old fashioned', 'Mix an old fashioned'],
+      ['#/drink/espresso-martini', 'img/espresso-martini.webp', 640, 800, 'Blanda en espresso martini', 'Mix an espresso martini'],
+      ['#/drink/daiquiri', 'img/daiquiri.webp', 640, 800, 'Blanda en daiquiri', 'Mix a daiquiri'],
+      ['#/drink/aperol-spritz', 'img/aperol-spritz.webp', 640, 800, 'Blanda en aperol spritz', 'Mix an aperol spritz'],
+      ['#/drink/cosmopolitan', 'img/cosmopolitan.webp', 640, 800, 'Blanda en cosmopolitan', 'Mix a cosmopolitan'],
+      ['#/drink/pina-colada', 'img/pina-colada.webp', 640, 800, 'Blanda en piña colada', 'Mix a piña colada'],
+      ['#/drink/whiskey-sour', 'img/whiskey-sour.webp', 640, 800, 'Blanda en whiskey sour', 'Mix a whiskey sour'],
+      ['#/drink/mai-tai', 'img/mai-tai.webp', 640, 800, 'Blanda en mai tai', 'Mix a mai tai'],
+      ['#/drink/moscow-mule', 'img/moscow-mule.webp', 640, 800, 'Blanda en moscow mule', 'Mix a moscow mule'],
+      ['#/drink/tequila-sunrise', 'img/tequila-sunrise.webp', 640, 800, 'Blanda en tequila sunrise', 'Mix a tequila sunrise']
+    ] },
+    { app: 'https://buildapp.se/dinodeck/', items: [
+      ['#/dino/tyrannosaurus-rex', 'img/tyrannosaurus-rex.webp', 900, 551, 'Möt Tyrannosaurus rex', 'Meet Tyrannosaurus rex'],
+      ['#/dino/triceratops', 'img/triceratops.webp', 900, 680, 'Möt Triceratops', 'Meet Triceratops'],
+      ['#/dino/stegosaurus', 'img/stegosaurus.webp', 900, 605, 'Möt Stegosaurus', 'Meet Stegosaurus'],
+      ['#/dino/brachiosaurus', 'img/brachiosaurus.webp', 900, 882, 'Möt Brachiosaurus', 'Meet Brachiosaurus'],
+      ['#/dino/velociraptor', 'img/velociraptor.webp', 900, 650, 'Möt Velociraptor', 'Meet Velociraptor'],
+      ['#/dino/diplodocus', 'img/diplodocus.webp', 900, 420, 'Möt Diplodocus', 'Meet Diplodocus'],
+      ['#/dino/ankylosaurus', 'img/ankylosaurus.webp', 900, 497, 'Möt Ankylosaurus', 'Meet Ankylosaurus'],
+      ['#/dino/pteranodon', 'img/pteranodon.webp', 900, 780, 'Möt Pteranodon', 'Meet Pteranodon']
+    ] },
+    { app: 'https://buildapp.se/grammat/', items: [
+      ['#/guide/kottbitar', 'guide-img/not.webp', 960, 633, 'Hitta rätt köttbit', 'Find the right cut of meat'],
+      ['#/guide/kottbitar/gris', 'guide-img/gris.webp', 960, 537, 'Hitta rätt bit på grisen', 'Find the right cut of pork'],
+      ['#/guide/kottbitar/lamm', 'guide-img/lamm.webp', 960, 697, 'Hitta rätt bit på lammet', 'Find the right cut of lamb'],
+      ['#/guide/kottbitar/kyckling', 'guide-img/kyckling.webp', 960, 774, 'Hitta rätt bit på kycklingen', 'Find the right cut of chicken']
+    ] },
+    { app: 'https://buildapp.se/tidslinje/', items: [
+      ['h/1909-storstrejk/', 'images/cards/1909-storstrejk.webp', 640, 400, 'Läs om storstrejken 1909', 'Read about the 1909 general strike'],
+      ['h/1919-8timmar/', 'images/cards/1919-8timmar.webp', 640, 400, 'Läs om åtta timmars arbetsdag 1919', 'Read about the eight-hour day, 1919'],
+      ['h/1931-adalen/', 'images/cards/1931-adalen.webp', 640, 400, 'Läs om skotten i Ådalen 1931', 'Read about the 1931 Ådalen shootings'],
+      ['h/1938-saltsjobad/', 'images/cards/1938-saltsjobad.webp', 640, 400, 'Läs om Saltsjöbadsavtalet', 'Read about the 1938 Saltsjöbaden pact'],
+      ['h/1945-metallstrejken/', 'images/cards/1945-metallstrejken.webp', 640, 400, 'Läs om metallstrejken 1945', "Read about the 1945 metalworkers' strike"],
+      ['h/1971-arbetstid/', 'images/cards/1971-arbetstid.webp', 640, 400, 'Läs om 40-timmarsveckan 1971', 'Read about the 40-hour week, 1971'],
+      ['h/1879-sundsvall/', 'images/cards/1879-sundsvall.webp', 640, 400, 'Läs om Sundsvallsstrejken', 'Read about the 1879 Sundsvall strike']
+    ] }
+  ]
+  /* Dagens nummer efter besökarens egen kalender, så att bytet sker vid midnatt där hen är. Knappen räknar upp samma nummer: varje pool går runt, och alla fyra byts varje gång. */
+  const today = (d = new Date()) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5
+  const pick = n => pools.map(({ app, items }) => ({ app, item: items[(n % items.length + items.length) % items.length] }))
+
+  {
+    const box = document.currentScript.parentElement, panes = [...box.querySelectorAll('.pane')], more = box.querySelector('.window-more')
+    let n = today()
+    const show = () => pick(n).map(({ app, item: [to, src, width, height, sv, en] }, i) => {
+      /* En ny bild i stället för ny src på den gamla: annars står förra bilden kvar över det nya namnet medan den nya laddar.
+         Ingen cloneNode, Chromium hämtar då även den gamla bilden. Av samma skäl kommer loading före src. */
+      const old = panes[i].querySelector('img'), img = document.createElement('img')
+      Object.assign(img, { className: old.className, alt: '', loading: 'lazy', decoding: 'async', onerror: old.onerror, width, height, src: app + src })
+      old.replaceWith(img)
+      panes[i].href = app + to
+      return panes[i].querySelector('.tile-do').textContent = document.documentElement.lang === 'sv' ? sv : en
+    })
+    show()
+    more.addEventListener('click', () => { n++; box.querySelector('[role=status]').textContent = show().join(', ') })
+    more.hidden = box.querySelector('.window-note').hidden = false
+  }
+  </script>
   </section>
 
   <a class="door" style="--accent:#85444F" href="https://buildapp.se/flaskor/">

@@ -94,16 +94,17 @@ const scripts = ['index.html', 'en/index.html'].map(f => {
   const html = read(f), board = one(html, /<nav class="wrap board"(.*?)<\/nav>/gs)
   assert.ok(all(html, /(class="search")/g).length === 1 && /<\/h2>\n    <div class="search" role="search" hidden>(?:(?!<ul>\n).)*\n    <\/div>\n  <script>.*?<\/script>\n    <ul>/s.test(board), `${f}: sökfältet ska stå en gång, dolt, mellan namntavlans rubrik och rutorna, med skriptet direkt efter`)
   assert.ok(!/innerHTML|insertAdjacentHTML|document\.write|localStorage|sessionStorage/.test(html), `${f}: sökningen får varken skriva HTML ur text eller spara något`)
-  return all(html, /<script>(.*?)<\/script>/gs).join()
+  return all(html, /<script>(.*?)<\/script>/gs)
 })
-assert.equal(scripts[1], scripts[0], 'sökfältets skript skiljer sig mellan index.html och en/index.html')
+assert.equal(scripts[0].length, 2, 'index.html: väntade två skript, sökfältets och skyltfönstrets')
+assert.deepEqual(scripts[1], scripts[0], 'skripten skiljer sig mellan index.html och en/index.html')
 const addresses = sok.flatMap(g => g.items.map(([id]) => g.app + g.to + id))
 assert.equal(new Set(addresses).size, addresses.length, 'assets/sok.json: samma adress två gånger')
 for (const g of sok) assert.ok(g.items.length && g.sv && g.en && g.items.every(([id, name]) => id && name) && doors('index.html').some(d => d.includes(`href="${g.app}"`)), `assets/sok.json: gruppen ${g.app}${g.to} är tom, trasig eller hör inte till någon dörr`)
 // Skriptets sökning körd mot riktiga index, med en sida som inte gör något.
 const stub = new Proxy(() => stub, { get: (_, k) => k === Symbol.toPrimitive ? () => '' : stub, set: () => true })
 const search = vm.createContext({ document: stub, addEventListener() {}, fetch() { assert.fail('sökfältet hämtar något innan det används') } })
-vm.runInContext(`${scripts[0]}\nObject.assign(globalThis, { find, unpack })`, search)
+vm.runInContext(`${scripts[0][0]}\nObject.assign(globalThis, { find, unpack })`, search)
 const names = search.unpack(sok)
 const hits = q => search.find(q, names).map(h => h.app.split('/').at(-2) + '/' + h.to)
 for (const [q, want] of [
@@ -120,6 +121,59 @@ for (const q of ['mojito', 'lax', 'strejk', 'salmon']) assert.ok(hits(q).length,
 for (const q of ['utmaning', 'oven', 'köttbit']) assert.equal(hits(q).length, 0, `sökningen: "${q}" träffar på raden under namnet`)
 assert.match(read('index.html'), /search-cancel-button\{[^}]*mask:none/, 'sökfältet: WebKits egen mask klipper sönder rensakrysset')
 assert.equal(hits('T. rex').length, 1, 'sökningen: "T. rex" ger annat än dinosaurien')
+// Skyltfönstrets skript: knappen och raden är dolda i HTML:en, skriptet står sist i sektionen.
+for (const [f, button, note] of [['index.html', 'Visa fyra andra', 'Nya bilder varje dag.'], ['en/index.html', 'Show four others', 'New pictures every day.']]) {
+  const box = one(read(f), /<section class="wrap window"(.*?)<\/section>/gs)
+  assert.ok(box.includes(`<button class="window-more" type="button" hidden>${button}</button>`) && /<\/ul>\n    <p class="window-note" hidden>([^<]+)<\/p>\n    <p class="sr-only" role="status"><\/p>\n  <script>.*<\/script>\n  $/s.exec(box)?.[1] === note, `${f}: knappen och raden i skyltfönstret ska vara dolda tills skriptet direkt efter rutorna visar dem`)
+}
+// Skriptet kört på en låtsassida med fyra rutor, efter sökfältets i samma sammanhang (de delar namn på sidan).
+process.env.TZ = 'Europe/Stockholm'
+const hide = () => {}
+const shop = (lang, ...when) => {
+  const panes = Array.from({ length: 4 }, (_, i) => {
+    const pane = { img: { className: `ruta ${i}`, onerror: hide, replaceWith(next) { next.replaceWith = this.replaceWith; pane.img = next } }, name: {} }
+    return Object.assign(pane, { querySelector: s => s === 'img' ? pane.img : pane.name })
+  })
+  const parts = { '.window-more': { hidden: true, addEventListener: (_, f) => { parts.press = f } }, '.window-note': { hidden: true }, '[role=status]': { textContent: '' } }
+  const page = vm.createContext({ document: stub, addEventListener() {}, Date: class extends Date { constructor() { super(...when) } } })
+  vm.runInContext(scripts[0][0], page)
+  page.document = { documentElement: { lang }, createElement: () => ({}), currentScript: { parentElement: { querySelectorAll: () => panes, querySelector: s => parts[s] } } }
+  vm.runInContext(`${scripts[0][1]}\nObject.assign(globalThis, { pools, today, pick })`, page)
+  return { ...page, parts, now: () => panes.map(p => [p.href, p.img.src, p.img.width, p.img.height, p.name.textContent, p.img.className, p.img.onerror === hide, p.img.loading]), order: () => panes.every(p => Object.keys(p.img).indexOf('loading') < Object.keys(p.img).indexOf('src')) }
+}
+const { pools, today, pick, parts } = shop('sv', 2026, 11, 30)
+assert.ok(!parts['.window-more'].hidden && !parts['.window-note'].hidden && !parts['[role=status]'].textContent, 'skyltfönstret: skriptet ska visa knappen och raden, och inte läsa upp något vid sidladdning')
+const known = new Set([...addresses.filter(a => !a.includes('/dinodeck/')), ...sok.filter(g => g.app.endsWith('/dinodeck/') && g.sv === 'under arbete').flatMap(g => g.items.map(([id]) => g.app + g.to + id)),
+  ...['', '/gris', '/lamm', '/kyckling'].map(a => `${site}/grammat/#/guide/kottbitar${a}`)])
+assert.equal(pools.length, 4, 'skyltfönstret: en pool per ruta')
+pools.forEach(({ app, items }, i) => {
+  assert.ok(windows[0][i][0].startsWith(app), `skyltfönstret: poolen ${app} står på fel plats`)
+  for (const k of [0, 1, 4, 5]) assert.ok(items.length > 1 && new Set(items.map(x => x[k])).size === items.length, `skyltfönstret: ${app} har för få saker eller samma sak två gånger`)
+  for (const [to, src, w, h, sv, en, ...rest] of items) {
+    assert.ok(known.has(app + to), `skyltfönstret: ${app + to} finns inte, eller kräver att man vunnit kortet`)
+    assert.ok(/^[\w/-]+\.webp$/.test(src) && w > 0 && h > 0 && sv && en && sv !== en && !rest.length, `skyltfönstret: raden för ${app + to} är trasig`)
+    // Bilden ska visa samma sak som adressen öppnar; nötkreaturets adress är guidens startsida.
+    assert.equal(src.split('/').at(-1), (to === '#/guide/kottbitar' ? 'not' : to.split('/').filter(Boolean).at(-1)) + '.webp', `skyltfönstret: fel bild för ${app + to}`)
+  }
+})
+for (const [file, k] of [['index.html', 4], ['en/index.html', 5]]) {
+  const still = all(read(file), /(<a class="pane".*?<\/a>)/gs).map(p => [one(p, /href="([^"]+)"/g), one(p, / src="([^"]+)"/g), +one(p, / width="(\d+)"/g), +one(p, / height="(\d+)"/g), one(p, /class="tile-do">([^<]+)/g)])
+  still.forEach((p, i) => assert.ok(pools[i].items.some(x => p.join() === [pools[i].app + x[0], pools[i].app + x[1], x[2], x[3], x[k]].join()), `${file}: rutan ${p[0]} i HTML:en stämmer inte med skriptets rad`))
+}
+const day = (...at) => today(new Date(...at))
+for (const [y, m, d] of [[2026, 11, 30], [2026, 11, 31], [2027, 2, 27], [2027, 2, 28], [2027, 9, 31]]) assert.deepEqual([day(y, m, d, 23, 59), day(y, m, d + 1, 0, 1)], [day(y, m, d, 0, 1), day(y, m, d, 0, 1) + 1], `skyltfönstret: dagen byter inte vid lokal midnatt ${y}-${m + 1}-${d}`)
+for (const n of [-1, 0, 20817]) for (let i = n; i < n + 730; i++) pick(i).forEach((p, k) => assert.ok(p.item && p.item !== pick(i + 1)[k].item, `skyltfönstret: ruta ${k + 1} byts inte mellan ${i} och ${i + 1}`))
+const sv = shop('sv', 2026, 11, 30, 23, 59), en = shop('en', 2026, 11, 30, 0, 1), next = shop('sv', 2026, 11, 31, 0, 1)
+for (let i = 0; i < 20; i++) {
+  const a = sv.now(), b = en.now(), want = Array.from(pick(day(2026, 11, 30) + i))
+  assert.deepEqual(a, want.map(({ app, item }, k) => [app + item[0], app + item[1], item[2], item[3], item[4], `ruta ${k}`, true, 'lazy']), `skyltfönstret: fel ruta efter ${i} tryck`)
+  assert.deepEqual(b.map(p => p.slice(0, 4)), a.map(p => p.slice(0, 4)), 'skyltfönstret: språken visar olika saker samma dag')
+  assert.deepEqual(b.map(p => p[4]), want.map(({ item }) => item[5]), 'skyltfönstret: fel språk på /en/')
+  assert.ok(sv.order(), 'skyltfönstret: src sätts före loading, så att bilden hämtas direkt')
+  if (i) assert.equal(sv.parts['[role=status]'].textContent, a.map(p => p[4]).join(', '), 'skyltfönstret: de nya namnen läses inte upp')
+  sv.parts.press(); en.parts.press()
+  if (!i) assert.deepEqual(next.now(), sv.now(), 'skyltfönstret: nästa dag visar inte nästa fyra')
+}
 // Tidslinjen handlar bara om arbetarrörelsen. Rutan får inte lova historia i allmänhet.
 for (const [file, topic] of [['index.html', /arbetar/i], ['en/index.html', /labor/i]]) assert.match(one(read(file), /<a class="tile"[^>]*tidslinje\/".*?<span class="tile-do">([^<]+)/g), topic, `${file}: tidslinjens ruta säger inte att den handlar om arbetarrörelsen`)
 // En app som bara finns på svenska ska säga det i ord på den engelska sidan, inte bara med chipet SV.
