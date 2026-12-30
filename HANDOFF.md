@@ -13,6 +13,8 @@ reviewedAt: 2026-12-30
 
 Hela diffen `a9b4a3f..b315534` läst: inget som inte hör till skyltfönstret. En rättning, Tillbaka från en app visade andra rutor än dem man bläddrat fram till. Detaljer i BACKLOG `## Dagens fyra 2026-12-30, provat som besökare`.
 
+- **Live 2026-12-30 13:57:** Pages-körning 52754599463 lyckades (`2468829`); `u.mjs` 396 av 396 mot buildapp.se.
+
 ## 2026-12-30: dagens fyra i skyltfönstret (grenen `forska17/2026-12-30`, worktree `buildapp-se.github.io-1230h`) - klar
 
 Skyltfönstret visar fyra nya saker varje dag och har knappen "Visa fyra andra", på båda språken. Reglerna och hur man lägger till en sak står i CONTEXT.md (Skyltfönstret, Dagens fyra), mätvärden och det som valdes bort i BACKLOG `## Dagens fyra 2026-12-30`.
