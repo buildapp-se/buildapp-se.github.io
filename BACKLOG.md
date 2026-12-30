@@ -203,3 +203,15 @@ Skript utanför repot: `%TEMP%/aifabriken-lanes/forska7-prov-buildapp-se.github.
 - [x] `check.mjs` fallerade på alla tre felen före och passerar efter. Lokalt `v.mjs` 356 av 356 och `t.mjs` 146 av 146.
 - [ ] `[P3]` `needs-triage` En adress i Flaskor som öppnar gästläget direkt, så att raden kan komma tillbaka. Görs i flaskor-repot.
 - [ ] `[P3]` `needs-triage` `/ai/#benchmarks` hamnar ibland i fel avsnitt och blir kvar där: 1 av 32 öppningar en i taget, 7 av 32 med flera sidor öppna samtidigt (Chromium och WebKit, inte Firefox). `#start` och `#koll` hamnade rätt eller nära. Trolig orsak är att avsnitten ovanför växer när de laddas. Görs i ai-repot.
+
+## Skyltfönster 2026-12-30
+
+Valt efter jämförelse med andra katalogsidor. Skript utanför repot: `%TEMP%/aifabriken-lanes/forska11-buildapp-se.github.io/` (`p.mjs`, `t.mjs`, `faults.mjs`, `lcp.mjs`), headless och utan ljud.
+
+- [x] `[P2]` (byggt 2026-12-30) Sidan visade ingen bild ur apparna förrän man scrollade till dörrarna, och där mest logotyper. Nu ligger fyra bilder under namntavlan (margarita, Tyrannosaurus rex, nötkreaturet i köttguiden, storstrejken 1909) som öppnar just den saken, på svenska och engelska. Lokal sida mot apparna live: `p.mjs` 231 av 231 (320 till 1280 px, 100 och 200 % text i Chromium, Firefox och WebKit; axe ljust och mörkt; varje ruta med tryck och Enter till rätt innehåll utan inloggning och tillbaka till samma plats; samma mått med bilderna blockerade), `t.mjs` 146 av 146 (namntavlan ryms fortfarande på första skärmen, CLS högst 0,0016 med typsnitten fördröjda 1,5 s). Första bildraden syns hel vid 393x852 och alla fyra vid 1280x800. Tretton inlagda fel fångas av `check.mjs`.
+- Kostnad, 393 px med 4x CPU och Slow 4G, median av 7: LCP 0,47 till 2,76 s och 372 till 538 KB. Största elementet är nu en bild i stället för text; texten syns lika snabbt (0,47 och 0,45 s). `fetchpriority="low"` på bilderna gav inget, `high` eller direkt laddning på första raden 0,1 s, så inget av det lades in. Tidslinjens foto tas i appens kortstorlek (56 KB i stället för 105).
+- [ ] `[P3]` `needs-triage` Mindre varianter (cirka 480 px) av Tyrannosaurus rex (63 KB) och nötkreaturet (67 KB), som skulle korta LCP. Görs i dinodeck- och grammat-repona.
+- [ ] `[P3]` `needs-triage` Ett sökfält över alla appar ("mojito", "storstrejken"). Kräver skript på en sida som inte har något och ett index i takt med flera repon.
+- [ ] `[P3]` `needs-triage` Dagens drink, dinosaurie och händelse i skyltfönstret, som skäl att komma tillbaka. Kräver skript eller ett dagligt jobb.
+- [ ] `[P3]` `needs-triage` Filter på dörrarna: utan konto, för barn, på engelska. Ger lite med tio appar på en skärm.
+- En fjärde idé, förhandsbilder med riktigt innehåll, står redan under `## Namntavla 2026-12-29`.

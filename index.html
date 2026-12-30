@@ -90,17 +90,27 @@ a{color:inherit;text-decoration:none}
 .board{width:100%;padding-top:clamp(1rem,3vw,1.75rem);padding-bottom:clamp(1.25rem,3vw,2rem)}
 .board-title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.35rem,3vw,1.75rem);text-transform:uppercase;line-height:1.05;margin-bottom:.6rem}
 .board-label{font-size:.85rem;font-weight:600;color:var(--ink-2);margin:.8rem 0 .4rem}
-.board ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));list-style:none;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.board li{display:flex;min-width:0;border:solid var(--line);border-width:1px 0 0 1px;margin:-1px 0 0 -1px}
+.board ul,.window ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));list-style:none;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.board li,.window li{display:flex;min-width:0;border:solid var(--line);border-width:1px 0 0 1px;margin:-1px 0 0 -1px}
 @media (min-width:48rem){.board ul{grid-template-columns:repeat(auto-fill,minmax(max(11rem,33%),1fr))}.board .board-label+ul{grid-template-columns:repeat(auto-fill,minmax(max(11rem,24%),1fr))}}
 .tile{flex:1;min-width:0;display:flex;align-items:center;gap:.6rem;min-height:60px;padding:.5rem;transition:background-color .18s ease}
-.tile:hover,.tile:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tile:hover,.tile:focus-visible,.pane:hover,.pane:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .tile:focus-visible{outline-offset:-4px;border-radius:8px}
 .tile img{flex-shrink:0;width:40px;height:40px;object-fit:cover;border:1px solid var(--line);border-radius:22%}
 .tile-body{min-width:0;overflow-wrap:break-word}
 .tile-do{display:block;font-size:.9rem;font-weight:600;line-height:1.2}
 .tile-app{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .4rem;margin-top:.2rem;font-family:var(--font-mono);font-size:.75rem;line-height:1.3;color:var(--ink-2)}
-.board+.door{border-top:1px solid var(--line)}
+
+/* Skyltfönstret: apparnas egna bilder. Fönstren är tända i båda lägena, i drinkbildens egen bakgrundsfärg, så att den inte syns som en ruta och de genomskinliga teckningarna går att se i mörkret. */
+.window{width:100%;padding-bottom:clamp(1.25rem,3vw,2rem)}
+.window ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(8.5rem,40%)),1fr))}
+@media (min-width:48rem){.window ul{grid-template-columns:repeat(auto-fill,minmax(max(10rem,22%),1fr))}}
+.pane{flex:1;min-width:0;padding:.4rem .4rem .6rem;overflow-wrap:break-word;transition:background-color .18s ease}
+/* Ringen ryms i ramen runt bilden: ovanpå den ljusa bilden syns den inte i mörkt läge. */
+.pane:focus-visible{outline-offset:-4px;border-radius:8px}
+.pane img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;padding:.4rem;margin-bottom:.5rem;background:#FFFAF4;border-radius:4px}
+.pane .pane-photo{object-fit:cover;padding:0}
+.window+.door{border-top:1px solid var(--line)}
 
 .door{--tag:color-mix(in srgb,var(--accent) 80%,var(--ink));display:block;border-bottom:1px solid var(--line);transition:background-color .18s ease}
 @media (prefers-color-scheme: dark){.door{--tag:color-mix(in srgb,var(--accent) 60%,var(--ink))}}
@@ -157,7 +167,7 @@ a{color:inherit;text-decoration:none}
   .door-meta{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;justify-self:start}
 }
 @media (prefers-reduced-motion: reduce){
-  .door,.door-icon,.door-slug,.tile,.door-try a{transition:none}
+  .door,.door-icon,.door-slug,.tile,.pane,.door-try a{transition:none}
   .door:hover .door-icon,.door:focus-visible .door-icon{transform:none}
 }
 </style>
@@ -205,6 +215,16 @@ a{color:inherit;text-decoration:none}
       <li><a class="tile" style="--accent:#b8202f" href="https://buildapp.se/beefcake/"><img src="https://buildapp.se/beefcake/icons/icon-192.png" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Logga styrkepasset</span> <span class="tile-app">Beefcake</span></span></a></li>
     </ul>
   </nav>
+
+  <section class="wrap window" aria-labelledby="window-title">
+    <h2 class="board-title" id="window-title">Ur apparna</h2>
+    <ul>
+      <li><a class="pane" style="--accent:#2F6B3F" href="https://buildapp.se/sipdeck/#/drink/margarita"><img src="https://buildapp.se/sipdeck/img/margarita.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><span class="tile-do">Blanda en margarita</span> <span class="tile-app">Sipdeck</span></a></li>
+      <li><a class="pane" style="--accent:#f2a03d" href="https://buildapp.se/dinodeck/#/dino/tyrannosaurus-rex"><img src="https://buildapp.se/dinodeck/img/tyrannosaurus-rex.webp" alt="" width="900" height="551" loading="lazy" decoding="async"><span class="tile-do">Möt Tyrannosaurus rex</span> <span class="tile-app">Dinodeck, under arbete</span></a></li>
+      <li><a class="pane" style="--accent:#9E2B3E" href="https://buildapp.se/grammat/#/guide/kottbitar"><img src="https://buildapp.se/grammat/guide-img/not.webp" alt="" width="960" height="633" loading="lazy" decoding="async"><span class="tile-do">Hitta rätt köttbit</span> <span class="tile-app">Grammat</span></a></li>
+      <li><a class="pane" style="--accent:#B0342B" href="https://buildapp.se/tidslinje/h/1909-storstrejk/"><img class="pane-photo" src="https://buildapp.se/tidslinje/images/cards/1909-storstrejk.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="tile-do">Läs om storstrejken 1909</span> <span class="tile-app">Tidslinjen</span></a></li>
+    </ul>
+  </section>
 
   <a class="door" style="--accent:#85444F" href="https://buildapp.se/flaskor/">
     <div class="wrap door-row">

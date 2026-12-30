@@ -4,10 +4,17 @@ status: active
 currentGoal: Hålla katalogsidan buildapp.se korrekt när projekten bakom dörrarna ändras
 nextAction: Patrik loggar in i Search Console och begär indexering av /en/, /grammat/, /bulk/, /dinodeck/ och /valheim/, och slår på Crawler Hints i Cloudflare om han vill
 blockers: []
-reviewedAt: 2026-12-29
+reviewedAt: 2026-12-30
 ---
 
 # Handoff: buildapp.se
+
+## 2026-12-30: skyltfönstret (grenen `forska11/2026-12-30`, worktree `buildapp-se.github.io-1230b`) - klar
+
+Fyra bilder ur apparna under namntavlan, på båda språken. Reglerna står i CONTEXT.md (Skyltfönstret), mätvärden och det som valdes bort i BACKLOG `## Skyltfönster 2026-12-30`.
+
+- Fälla: Grammats köttguide ritar djuret i en SVG (`<image>`), så `document.images` hittar inte bilden.
+- Kvar för Patrik (smak): rubriken "Ur apparna" och valet av de fyra bilderna.
 
 ## 2026-12-29: genvägarna använda som en besökare (grenen `forska7-prov/2026-12-29`, worktree `buildapp-se.github.io-1229jr`) - klar
 

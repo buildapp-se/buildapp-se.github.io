@@ -67,6 +67,26 @@ for (const [file, label] of [['index.html', 'Prova direkt'], ['en/index.html', '
   assert.ok(!html.includes('id="try-flaskor"'), `${file}: Flaskors genvägar öppnar inloggningen, inte saken`)
   assert.ok(html.includes('bulk/ingredienser/#:~:text=Ink%C3%B6pslista"'), `${file}: genvägen till inköpslistan öppnar inte listan`)
 }
+// Skyltfönstret: fyra bilder ur fyra olika appar mellan namntavlan och första dörren, var och en med sin dörrs accent och en adress djupare in i samma app.
+const windows = [['index.html', 'SV', 'under arbete'], ['en/index.html', 'EN', 'work in progress']].map(([file, lang, wip]) => {
+  const html = read(file), found = all(html, /(<section class="wrap window".*?<\/section>)/gs)
+  assert.ok(found.length === 1 && html.includes(`  </nav>\n\n  ${found[0]}\n\n  <a class="door"`), `${file}: skyltfönstret ska stå en gång, mellan namntavlan och första dörren`)
+  const panes = all(found[0], /(<a class="pane".*?<\/a>)/gs).map(p => [one(p, /href="([^"]+)"/g), one(p, /<img[^>]* src="([^"]+)"/g), p])
+  assert.ok(panes.length === 4 && all(found[0], /(<a )/g).length === 4, `${file}: skyltfönstret ska ha fyra rutor`)
+  const homes = panes.map(([href, src, p]) => {
+    const door = all(html, /(<a class="door.*?<\/a>)/gs).find(d => href.startsWith(one(d, /href="([^"]+)"/g)))
+    assert.ok(door, `${file}: ${href} hör inte till någon dörr`)
+    const home = one(door, /href="([^"]+)"/g), langs = all(door, /<span>(SV|EN)<\/span>/g)
+    assert.ok(href !== home && src.startsWith(home), `${file}: ${href} ska gå djupare än dörren och ha en bild ur samma app`)
+    assert.equal(one(p, /--accent:(#\w+)/g), one(door, /--accent:(#\w+)/g), `${file}: accenten på ${href}`)
+    assert.deepEqual(all(p, /<span>(SV|EN)<\/span>/g), langs.includes(lang) ? [] : langs, `${file}: språkchipet på ${href}`)
+    assert.equal(p.includes(wip), door.startsWith('<a class="door wip"'), `${file}: "${wip}" på ${href}`)
+    return home
+  })
+  assert.equal(new Set(homes).size, 4, `${file}: samma app två gånger i skyltfönstret`)
+  return panes.map(p => p.slice(0, 2))
+})
+assert.deepEqual(windows[1], windows[0], 'skyltfönstrets adresser eller bilder skiljer sig mellan språken')
 // Tidslinjen handlar bara om arbetarrörelsen. Rutan får inte lova historia i allmänhet.
 for (const [file, topic] of [['index.html', /arbetar/i], ['en/index.html', /labor/i]]) assert.match(one(read(file), /<a class="tile"[^>]*tidslinje\/".*?<span class="tile-do">([^<]+)/g), topic, `${file}: tidslinjens ruta säger inte att den handlar om arbetarrörelsen`)
 // En app som bara finns på svenska ska säga det i ord på den engelska sidan, inte bara med chipet SV.
