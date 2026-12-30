@@ -13,6 +13,7 @@ reviewedAt: 2026-12-30
 
 Hela diffen `d55a05e..3bca0f9` läst: inget som inte hör till sökfältet. Två rättningar: frågor som "trex", "drinkar" och "lax i ugn" gav inga träffar, och rensakrysset var trasigt i WebKit. Detaljer i BACKLOG `## Sökfält 2026-12-30, provat som besökare`.
 
+- **Live 2026-12-30 07:21:** Pages-körning 52693676661 lyckades (`4ba5041`); `u.mjs` 192 av 192 mot buildapp.se.
 - Fälla: WebKit lägger en egen `mask` på `::-webkit-search-cancel-button`; `appearance:none` tar inte bort den.
 
 ## 2026-12-30: sökfältet (grenen `forska14/2026-12-30`, worktree `buildapp-se.github.io-1230e`) - klar
