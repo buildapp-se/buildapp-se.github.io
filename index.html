@@ -388,8 +388,10 @@ a{color:inherit;text-decoration:none}
 
   {
     const box = document.currentScript.parentElement, panes = [...box.querySelectorAll('.pane')], more = box.querySelector('.window-more')
-    let n = today()
-    const show = () => pick(n).map(({ app, item: [to, src, width, height, sv, en] }, i) => {
+    /* Antalet tryck sparas i flikens historik, så att Tillbaka från en app visar rutan man öppnade även när webbläsaren bygger sidan på nytt. */
+    const day = today()
+    let presses = history.state?.presses ?? 0
+    const show = () => pick(day + presses).map(({ app, item: [to, src, width, height, sv, en] }, i) => {
       /* En ny bild i stället för ny src på den gamla: annars står förra bilden kvar över det nya namnet medan den nya laddar.
          Ingen cloneNode, Chromium hämtar då även den gamla bilden. Av samma skäl kommer loading före src. */
       const old = panes[i].querySelector('img'), img = document.createElement('img')
@@ -399,7 +401,11 @@ a{color:inherit;text-decoration:none}
       return panes[i].querySelector('.tile-do').textContent = document.documentElement.lang === 'sv' ? sv : en
     })
     show()
-    more.addEventListener('click', () => { n++; box.querySelector('[role=status]').textContent = show().join(', ') })
+    more.addEventListener('click', () => {
+      presses++
+      box.querySelector('[role=status]').textContent = show().join(', ')
+      history.replaceState({ presses }, '')
+    })
     more.hidden = box.querySelector('.window-note').hidden = false
   }
   </script>

@@ -253,3 +253,11 @@ Valt efter jämförelse med andra startsidor och samlingar. Skript utanför repo
 - [ ] `[P3]` `needs-triage` Lättare bilder av Triceratops (113 KB) och Stegosaurus (97 KB), i samma jobb som punkten om mindre varianter under `## Skyltfönster 2026-12-30`. Görs i dinodeck-repot.
 - [ ] `[P3]` `needs-triage` "Den här dagen" ur tidslinjen: vad som hände på dagens datum. Tidslinjen har bara årtal för sina 77 händelser, så datumen måste först tas fram med källa.
 - Tre andra idéer från jämförelsen finns redan ovan: förhandsbilder med riktigt innehåll (`## Namntavla 2026-12-29`), kortare dörrar på mobilen (`## Sökfält 2026-12-30`) och filter på dörrarna (`## Skyltfönster 2026-12-30`). En knapp som hoppar direkt till en slumpvis sak valdes bort: besökaren ser inte vad som kommer och måste gå tillbaka för att prova igen.
+
+## Dagens fyra 2026-12-30, provat som besökare
+
+Mot buildapp.se, sedan den rättade sidan lokalt mot apparna live, headless och utan ljud. Skript utanför repot: `%TEMP%/aifabriken-lanes/forska17-prov-buildapp-se.github.io/` (`u.mjs`, `v.mjs`).
+
+- [x] `[P2]` (rättad 2026-12-30) Bläddrade man fram en sak, öppnade den och gick Tillbaka, stod dagens fyra där igen när webbläsaren byggde sidan på nytt i stället för att ha den sparad i minnet. Omladdning gjorde samma sak. Nu står rutan kvar, och nästa dag kommer ändå nya bilder. `check.mjs` fallerade före och passerar efter; `u.mjs` 396 av 396 (Chromium, WebKit och Firefox, 393 och 1280 px, sv och en), `v.mjs` 389 av 389.
+- [x] Höll: rutorna öppnar rätt sak med tryck och Enter, även efter omladdning i appen, 14 tryck ändrar varken höjd eller ger sidledsscroll, gamla eller trasiga värden i `localStorage` stör inget, inga skriptfel. Hela diffen `a9b4a3f..b315534` läst: inget som inte hör till skyltfönstret.
+- Köttguiden har bara fyra djur, så den rutan börjar om efter fyra dagar eller tryck.

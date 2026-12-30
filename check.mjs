@@ -129,19 +129,20 @@ for (const [f, button, note] of [['index.html', 'Visa fyra andra', 'Nya bilder v
 // Skriptet kört på en låtsassida med fyra rutor, efter sökfältets i samma sammanhang (de delar namn på sidan).
 process.env.TZ = 'Europe/Stockholm'
 const hide = () => {}
-const shop = (lang, ...when) => {
+const visit = () => ({ state: null, replaceState(s) { this.state = structuredClone(s) } })
+const shop = (lang, when, history = visit()) => {
   const panes = Array.from({ length: 4 }, (_, i) => {
     const pane = { img: { className: `ruta ${i}`, onerror: hide, replaceWith(next) { next.replaceWith = this.replaceWith; pane.img = next } }, name: {} }
     return Object.assign(pane, { querySelector: s => s === 'img' ? pane.img : pane.name })
   })
   const parts = { '.window-more': { hidden: true, addEventListener: (_, f) => { parts.press = f } }, '.window-note': { hidden: true }, '[role=status]': { textContent: '' } }
-  const page = vm.createContext({ document: stub, addEventListener() {}, Date: class extends Date { constructor() { super(...when) } } })
+  const page = vm.createContext({ document: stub, history, addEventListener() {}, Date: class extends Date { constructor() { super(...when) } } })
   vm.runInContext(scripts[0][0], page)
   page.document = { documentElement: { lang }, createElement: () => ({}), currentScript: { parentElement: { querySelectorAll: () => panes, querySelector: s => parts[s] } } }
   vm.runInContext(`${scripts[0][1]}\nObject.assign(globalThis, { pools, today, pick })`, page)
   return { ...page, parts, now: () => panes.map(p => [p.href, p.img.src, p.img.width, p.img.height, p.name.textContent, p.img.className, p.img.onerror === hide, p.img.loading]), order: () => panes.every(p => Object.keys(p.img).indexOf('loading') < Object.keys(p.img).indexOf('src')) }
 }
-const { pools, today, pick, parts } = shop('sv', 2026, 11, 30)
+const { pools, today, pick, parts } = shop('sv', [2026, 11, 30])
 assert.ok(!parts['.window-more'].hidden && !parts['.window-note'].hidden && !parts['[role=status]'].textContent, 'skyltfönstret: skriptet ska visa knappen och raden, och inte läsa upp något vid sidladdning')
 const known = new Set([...addresses.filter(a => !a.includes('/dinodeck/')), ...sok.filter(g => g.app.endsWith('/dinodeck/') && g.sv === 'under arbete').flatMap(g => g.items.map(([id]) => g.app + g.to + id)),
   ...['', '/gris', '/lamm', '/kyckling'].map(a => `${site}/grammat/#/guide/kottbitar${a}`)])
@@ -163,7 +164,7 @@ for (const [file, k] of [['index.html', 4], ['en/index.html', 5]]) {
 const day = (...at) => today(new Date(...at))
 for (const [y, m, d] of [[2026, 11, 30], [2026, 11, 31], [2027, 2, 27], [2027, 2, 28], [2027, 9, 31]]) assert.deepEqual([day(y, m, d, 23, 59), day(y, m, d + 1, 0, 1)], [day(y, m, d, 0, 1), day(y, m, d, 0, 1) + 1], `skyltfönstret: dagen byter inte vid lokal midnatt ${y}-${m + 1}-${d}`)
 for (const n of [-1, 0, 20817]) for (let i = n; i < n + 730; i++) pick(i).forEach((p, k) => assert.ok(p.item && p.item !== pick(i + 1)[k].item, `skyltfönstret: ruta ${k + 1} byts inte mellan ${i} och ${i + 1}`))
-const sv = shop('sv', 2026, 11, 30, 23, 59), en = shop('en', 2026, 11, 30, 0, 1), next = shop('sv', 2026, 11, 31, 0, 1)
+const sv = shop('sv', [2026, 11, 30, 23, 59]), en = shop('en', [2026, 11, 30, 0, 1]), next = shop('sv', [2026, 11, 31, 0, 1])
 for (let i = 0; i < 20; i++) {
   const a = sv.now(), b = en.now(), want = Array.from(pick(day(2026, 11, 30) + i))
   assert.deepEqual(a, want.map(({ app, item }, k) => [app + item[0], app + item[1], item[2], item[3], item[4], `ruta ${k}`, true, 'lazy']), `skyltfönstret: fel ruta efter ${i} tryck`)
@@ -174,6 +175,11 @@ for (let i = 0; i < 20; i++) {
   sv.parts.press(); en.parts.press()
   if (!i) assert.deepEqual(next.now(), sv.now(), 'skyltfönstret: nästa dag visar inte nästa fyra')
 }
+// Tillbaka från en app, eller omladdning, bygger ofta sidan på nytt. Rutan man öppnade ska stå kvar, och en ny dag ändå ge nya bilder.
+const tab = visit(), before = shop('sv', [2026, 11, 30], tab)
+for (let i = 0; i < 3; i++) before.parts.press()
+assert.deepEqual(shop('sv', [2026, 11, 30], tab).now(), before.now(), 'skyltfönstret: Tillbaka visar andra rutor än de man bläddrat fram till')
+assert.ok(shop('sv', [2026, 11, 31], tab).now().every((p, k) => p[0] !== before.now()[k][0]), 'skyltfönstret: en flik man bläddrat i får inga nya bilder nästa dag')
 // Tidslinjen handlar bara om arbetarrörelsen. Rutan får inte lova historia i allmänhet.
 for (const [file, topic] of [['index.html', /arbetar/i], ['en/index.html', /labor/i]]) assert.match(one(read(file), /<a class="tile"[^>]*tidslinje\/".*?<span class="tile-do">([^<]+)/g), topic, `${file}: tidslinjens ruta säger inte att den handlar om arbetarrörelsen`)
 // En app som bara finns på svenska ska säga det i ord på den engelska sidan, inte bara med chipet SV.

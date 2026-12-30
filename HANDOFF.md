@@ -9,6 +9,10 @@ reviewedAt: 2026-12-30
 
 # Handoff: buildapp.se
 
+## 2026-12-30: dagens fyra använda som en besökare (grenen `forska17-prov/2026-12-30`, worktree `buildapp-se.github.io-1230hr`) - klar
+
+Hela diffen `a9b4a3f..b315534` läst: inget som inte hör till skyltfönstret. En rättning, Tillbaka från en app visade andra rutor än dem man bläddrat fram till. Detaljer i BACKLOG `## Dagens fyra 2026-12-30, provat som besökare`.
+
 ## 2026-12-30: dagens fyra i skyltfönstret (grenen `forska17/2026-12-30`, worktree `buildapp-se.github.io-1230h`) - klar
 
 Skyltfönstret visar fyra nya saker varje dag och har knappen "Visa fyra andra", på båda språken. Reglerna och hur man lägger till en sak står i CONTEXT.md (Skyltfönstret, Dagens fyra), mätvärden och det som valdes bort i BACKLOG `## Dagens fyra 2026-12-30`.
