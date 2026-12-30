@@ -99,6 +99,23 @@ a{color:inherit;text-decoration:none}
 .tile-do{display:block;font-size:.9rem;font-weight:600;line-height:1.2}
 .tile-app{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .4rem;margin-top:.2rem;font-family:var(--font-mono);font-size:.75rem;line-height:1.3;color:var(--ink-2)}
 
+/* Sökfältet: träfflistan hänger under fältet, ovanpå rutorna, så att inget flyttas. Raderna är kopior av rutorna. */
+.search{position:relative;margin-bottom:.75rem}
+.search svg{position:absolute;left:.85rem;top:calc(50% - 10px);width:20px;height:20px;fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.search input{display:block;width:100%;min-height:48px;padding:.5rem .75rem .5rem 2.75rem;font:inherit;font-size:max(1rem,16px);color:var(--ink);background:var(--surface);border:1px solid var(--ink-2);border-radius:8px;appearance:none;text-overflow:ellipsis}
+.search input::placeholder{color:var(--ink-2);opacity:1}
+.search input:focus-visible{outline-offset:1px}
+/* Webbläsarens eget rensakryss är blått och syns knappt i mörkt läge. */
+.search input::-webkit-search-cancel-button{appearance:none;width:20px;height:20px;background:var(--ink-2);cursor:pointer;clip-path:polygon(20% 12%,50% 42%,80% 12%,88% 20%,58% 50%,88% 80%,80% 88%,50% 58%,20% 88%,12% 80%,42% 50%,12% 20%)}
+.hits{position:absolute;z-index:2;top:calc(100% + 5px);left:0;right:0;background:var(--surface);border:1px solid var(--ink-2);border-radius:8px;overflow:hidden}
+.board .hits ul{grid-template-columns:minmax(0,1fr);border:0}
+.hits ul:empty{display:none}
+.hits .tile{min-height:56px}
+.hits .tile-app{overflow-wrap:anywhere}
+.hits p{padding:.6rem .75rem;font-size:.85rem;color:var(--ink-2);overflow-wrap:anywhere}
+.hits ul:not(:empty)+p{border-top:1px solid var(--line)}
+.hits p:empty{display:none}
+
 /* Skyltfönstret: apparnas egna bilder. Fönstren är tända i båda lägena, i drinkbildens egen bakgrundsfärg, så att den inte syns som en ruta och de genomskinliga teckningarna går att se i mörkret. */
 .window{width:100%;padding-bottom:clamp(1.25rem,3vw,2rem)}
 .window ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(8.5rem,40%)),1fr))}
@@ -197,6 +214,87 @@ a{color:inherit;text-decoration:none}
 
   <nav class="wrap board" aria-labelledby="board-title">
     <h2 class="board-title" id="board-title">What do you want to do?</h2>
+    <div class="search" role="search" hidden>
+      <label class="sr-only" for="sok">Search the apps</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="sok" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="60" placeholder="Search: mojito, ribeye, T. rex"
+        data-one="1 match" data-many="# matches" data-none="Nothing for “#”. Try mojito, salmon or T. rex." data-more="Showing 8 of # matches. Type more to narrow it down." data-wait="Loading the names inside the apps." data-fail="The search could not be fully loaded.">
+      <div class="hits" hidden><ul></ul><p></p></div>
+      <p class="sr-only" role="status"></p>
+    </div>
+  <script>
+  /* Sökfältet. Samma skript i index.html och en/index.html, texterna står i data-attributen. Frågan lämnar aldrig sidan. */
+  const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’´`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  /* 0 hela namnet, 1 en app vars ruta har orden, 2 namnet börjar så, 3 varje ord börjar ett ord, 4 orden finns någonstans, men en eller två bokstäver räknas bara i början av ett ord. */
+  const rank = (name, q, item) => {
+    const words = q.split(' ')
+    if (!words.every(w => (' ' + name).includes(w.length < 3 ? ' ' + w : w))) return 9
+    const starts = words.every(w => (' ' + name).includes(' ' + w))
+    return name === q ? 0 : starts && !item.to ? 1 : name.startsWith(q) ? 2 : starts ? 3 : 4
+  }
+  /* Högst tre per app först, sedan resten. Ger frågan inget provas orden utan sista bokstaven: matlåda hittar matlådorna, mojitos hittar mojito. */
+  const find = (query, items, again) => {
+    const q = plain(query), seen = {}, top = [], rest = []
+    if (q.length < 2) return []
+    items.map(item => ({ item, best: item.names.map(n => [rank(n, q, item), n.length]).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0] }))
+      .filter(h => h.best[0] < 9).sort((a, b) => a.best[0] - b.best[0] || a.best[1] - b.best[1])
+      .forEach(({ item }) => ((seen[item.app] = (seen[item.app] || 0) + 1) > 3 ? rest : top).push(item))
+    const shorter = q.replace(/(\p{L}{4,})\p{L}(?!\p{L})/gu, '$1')
+    return top.length || again || shorter === q ? [...top, ...rest] : find(shorter, items, true)
+  }
+  /* Filens grupper till en rad per sak. */
+  const unpack = groups => groups.flatMap(g => g.items.map(([id, sv, en, own, alias]) => (
+    { app: g.app, to: g.to + id, sv, en: en || sv, lang: en ? '' : g.lang, kind: own ? { sv: own, en: own } : g, names: [own ? sv + ' ' + own : sv, en, alias].filter(Boolean).map(plain) })))
+
+  {
+    const box = document.currentScript.previousElementSibling, field = box.querySelector('input'), say = field.dataset
+    const panel = box.querySelector('.hits'), list = panel.querySelector('ul'), note = panel.querySelector('p'), status = box.querySelector('[role=status]')
+    const lang = document.documentElement.lang
+    let items = [], ready, state = ''
+
+    const close = () => { panel.hidden = true; status.textContent = '' }
+    const row = item => {
+      const li = document.createElement('li'), a = item.tile.cloneNode(true)
+      if (item.to) {
+        const name = a.querySelector('.tile-do'), app = a.querySelector('.tile-app').firstChild
+        a.href = item.app + item.to
+        name.textContent = item[lang]
+        if (item.lang) name.lang = item.lang
+        app.data = app.data.trim() + ', ' + item.kind[lang] + ' '
+      }
+      li.append(a)
+      return li
+    }
+    const show = () => {
+      if (plain(field.value).length < 2) return close()
+      const tiles = [...document.querySelectorAll('.board > ul .tile')].map(tile => ({ tile, app: tile.href.split('#')[0], names: [plain(tile.querySelector('.tile-app').firstChild.data + ' ' + tile.querySelector('.tile-do').textContent)] }))
+      const hits = find(field.value, [...tiles, ...items]), n = hits.length
+      list.replaceChildren(...hits.slice(0, 8).map(h => row({ ...h, tile: h.tile || tiles.find(t => t.app === h.app).tile })))
+      note.textContent = state ? say[state] : !n ? say.none.replace('#', () => field.value.trim()) : n > 8 ? say.more.replace('#', n) : ''
+      panel.hidden = false
+      status.textContent = n > 8 || !n ? note.textContent : (n === 1 ? say.one : say.many.replace('#', n)) + ' ' + note.textContent
+    }
+    /* Namnen hämtas först när någon använder fältet. Gick det inte provar nästa besök i fältet igen. */
+    const load = () => ready ||= (state = 'wait', fetch('/assets/sok.json').then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(groups => { items = unpack(groups); state = '' }).catch(() => { ready = null; state = 'fail' })
+      .then(() => { if (!panel.hidden && document.activeElement === field) show() }))
+
+    field.addEventListener('focus', () => { load(); show() })
+    field.addEventListener('input', () => { if (!state && !items.length) load(); show() })
+    box.addEventListener('keydown', e => {
+      const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]
+      if (e.isComposing) return
+      if (panel.hidden && (step || e.key === 'Enter')) show()
+      if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); field.focus(); close() }
+      else if (e.key === 'Enter' && e.target === field) (state === 'wait' ? ready : Promise.resolve()).then(() => { if (!panel.hidden) list.querySelector('a')?.click() })
+      else if (step && !panel.hidden) { e.preventDefault(); const stops = [field, ...list.querySelectorAll('a')]; stops[stops.indexOf(document.activeElement) + step]?.focus() }
+    })
+    for (const type of ['pointerdown', 'focusin']) document.addEventListener(type, e => { if (!box.contains(e.target)) close() })
+    /* Tillbaka från en app: har webbläsaren kvar texten visas träffarna igen. */
+    addEventListener('pageshow', () => { if (plain(field.value).length > 1) load().then(show) })
+    box.hidden = false
+  }
+  </script>
     <ul>
       <li><a class="tile" style="--accent:#85444F" href="https://buildapp.se/flaskor/"><img src="https://buildapp.se/flaskor/pwa-192x192.png" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Keep track of your wine</span> <span class="tile-app">Flaskor <span class="door-langs" aria-hidden="true"><span>SV</span></span><span class="sr-only">Swedish only</span></span></span></a></li>
       <li><a class="tile" style="--accent:#2F6B3F" href="https://buildapp.se/sipdeck/#/hjul"><img src="https://buildapp.se/sipdeck/icons/icon-192.png" alt="" width="40" height="40"><span class="tile-body"><span class="tile-do">Spin for a drink</span> <span class="tile-app">Sipdeck</span></span></a></li>

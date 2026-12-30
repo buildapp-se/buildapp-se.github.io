@@ -7,8 +7,8 @@ produkt, den är huset, och varje undersida är en dörr.
 
 ## Architecture
 
-- Varje sida är en egen HTML-fil med inline CSS, utan skript. Inget byggsteg, inga
-  beroenden.
+- Varje sida är en egen HTML-fil med inline CSS. Skript finns bara på de två startsidorna
+  (sökfältet) och i `404.html` (språket). Inget byggsteg, inga beroenden.
 - **Varje språk har en egen adress** (Patrik 2026-12-02, byggt 2026-12-23): `/` är alltid
   svensk, engelskan ligger i `/en/`. Paren är `index.html` och `en/index.html`, `om.html`
   och `en/about.html`, `integritet.html` och `en/privacy.html`, hopkopplade med `hreflang`
@@ -27,7 +27,7 @@ produkt, den är huset, och varje undersida är en dörr.
   måste den renderas om här i 216 px, och `?v=` i `index.html` höjas: Cloudflare och webbläsare
   cachar filen i 4 timmar. Hämta inte den nya `?v=`-adressen före deployen, då cachas
   den gamla bilden under den. Övriga appars ikoner refereras direkt via `buildapp.se`, i 192 px-varianten (512 px är tre gånger tyngre utan synlig vinst i 52 till 72 px).
-- `404.html` visas av GitHub Pages för varje okänd adress på org-roten, på vilket djup som helst, med status 404. Den är `om.html`:s skal med `noindex` och bara absoluta sökvägar (`/assets/...`); en relativ sökväg går sönder på `/a/b/c`. Eftersom en enda fil visas för alla adresser är den ensam om att ha båda språken och ett skript: engelska under `/en/` och för webbläsare som inte är svenska. Ändras skylten eller typsnitten i `om.html` gäller samma ändring här.
+- `404.html` visas av GitHub Pages för varje okänd adress på org-roten, på vilket djup som helst, med status 404. Den är `om.html`:s skal med `noindex` och bara absoluta sökvägar (`/assets/...`); en relativ sökväg går sönder på `/a/b/c`. Eftersom en enda fil visas för alla adresser är den ensam om att ha båda språken, och väljer med ett skript: engelska under `/en/` och för webbläsare som inte är svenska. Ändras skylten eller typsnitten i `om.html` gäller samma ändring här.
 
 ```mermaid
 graph LR
@@ -53,8 +53,8 @@ graph LR
 
 ## Stack
 
-- Frontend: statiska HTML-filer med inline CSS, skript bara i `404.html`, inga beroenden
-- Kod: HTML och CSS, inget byggsteg; `check.mjs` (Node, inga beroenden) jämför språkparen
+- Frontend: statiska HTML-filer med inline CSS, skript bara på startsidorna och i `404.html`, inga beroenden
+- Kod: HTML och CSS, inget byggsteg; `check.mjs` (Node, inga beroenden) jämför språkparen, `sok.mjs` (Node, inga beroenden) bygger `assets/sok.json`
 - Typsnitt: självhostade i `assets/fonts/`. `@font-face`-reglerna står inline i varje sidas `<head>` (ingen renderblockerande CSS-fil) med preload av Big Shoulders och Plex Sans; `assets/fonts.css` har samma regler och används bara av `og.source.html`, håll dem i takt. `Big Shoulders Fallback` är Arial i 62 % bredd (`size-adjust`), så att rubriker och skylt tar samma plats innan typsnittet kommit
 - Data: ingen backend, inga hemligheter
 - Hosting: GitHub Pages, org-rot-repot från `main`, buildapp.se bakom Cloudflare
@@ -74,6 +74,11 @@ graph LR
 - Varje dörr använder appens **egen** accentfärg och **riktiga** ikon, aldrig en ny
   illustration och aldrig en skärmdump.
 - **Namntavlan** (`nav.board`, 2026-12-29) ligger överst i `main` med en ruta per app: ikon, vad man gör där ("Snurra fram en drink") och appens namn. Rutorna följer dörrarnas ordning, med projekt under arbete i en egen lista. **En ny, flyttad eller ändrad dörr kräver samma ändring på tavlan i båda filerna**, `check.mjs` fallerar annars. En ruta får länka djupare än dörren (`#/hjul`, `#/allas`, `#/utmaning`), men bara till en adress som är provad live utan konto. Språkchipet visas bara när appen saknar sidans språk. Den ska rymmas helt på första skärmen vid 360x800, 393x852 och 1280x800. Texten säger vad appen handlar om: tidslinjens ruta måste nämna arbetarrörelsen, `check.mjs` vaktar det. Ikonerna laddas inte lat.
+- **Sökfältet** (`.search` överst på namntavlan, 2026-12-30) hittar namnen inne i apparna och öppnar just den saken. Rutorna på tavlan söks direkt i sidan; resten ligger i `assets/sok.json`, som hämtas först när någon använder fältet. Frågan lämnar aldrig sidan och sparas inte (`integritet.html` lovar det). Fältet är `hidden` tills skriptet visar det, så utan JavaScript ser sidan ut som förut. Skriptet är likadant i båda filerna, texterna står i `data-`attribut, och träffraderna är kopior av rutorna på tavlan.
+  - **`node sok.mjs` bygger om filen, `node sok.mjs --check` säger om den är gammal.** Inget kör det av sig självt: kör `--check` när du ändrar dörrar eller när en app fått eller tappat innehåll. Källorna är publika: Sipdecks `drinks.json`, Grammats `guide.json` och `starter.json` live, samt `events.json`, `dinos.ts`, `dinos-won.ts` och `exerciseDb.json` ur respektive repo på GitHub. Indexera aldrig de delade recepten i Grammats Worker: de är användarnas och kostar kvot.
+  - En ny app med egna adresser för sina delar behöver en grupp i `sok.mjs`. Adresserna ska vara provade live utan konto. Valheim, Bulk, ./terminal, AI och Flaskor har inga och hittas bara som app.
+  - `alias` i `sok.mjs` är för det folk kallar en sak när titeln säger något annat (händelsen 1909 heter "Den stora strejken 1909", inte "Storstrejken").
+  - Orden som föreslås i fältet och vid noll träffar måste ge träffar, `check.mjs` vaktar det.
 - **Skyltfönstret** (`section.window`, "Ur apparna" / "From inside the apps", 2026-12-30) ligger mellan namntavlan och första dörren: fyra av apparnas egna bilder, länkade direkt från appen som förhandsbilderna, och varje ruta öppnar just den saken. Fyra olika appar, samma adresser och bilder på båda språken; `check.mjs` vaktar plats, antal, app, accent, språkchip och "under arbete". Rutans bild ska vara samma som möter besökaren i appen. **När en app byter en adress eller bild, öppna rutan igen:** en `#/adress` som slutat fungera svarar ändå 200, så varken `check.mjs` eller `links.yml` märker det (en borttagen bildfil ser `links.yml`). Bildytan har drinkbildens bakgrundsfärg `#FFFAF4` i båda lägena. Ett nytt historiskt foto kräver att `imageCredit` i tidslinjens `events.json` tillåter det och att källan står på sidan man kommer till. Saknas bilden döljs den (`onerror`, `visibility`), så att rutan behåller sin yta och fungerar som textlänk utan webbläsarens felikon.
 - **Genvägarna** (`.door-try`, "Prova direkt" / "Try it now", 2026-12-29) är en rad med 1 till 3 länkar direkt efter en dörr, var och en till en bestämd sak i appen. Raden ligger efter `</a>` eftersom länkar inte får ligga i varandra, och i linje med dörrens text (samma `clamp`-värden som ikonen och mellanrummet i `.door-row`; ändras de, ändra båda). **En ny dörr behöver sin rad i båda filerna**, om appen har adresser som går att öppna utan konto. `./terminal` och Valheim har ingen rad, för de har inga egna adresser för sina delar, och Flaskor ingen, för en ny besökare möts av inloggningen på varje adress; flera knappar till samma startsida är aldrig ett alternativ. Länka inte till `/flaskor/#/topplistan` (kräver konto), `/beefcake/aret` (tom för en gäst) eller `/dinodeck/#/scen` utan djur (tom scen). Inga priser och inget "Nytt" i texterna. Bulks inköpslista ligger långt ned på sin sida, så länken slutar på `#:~:text=Inköpslista` (webbläsaren rullar till ordet); byter Bulk rubriken öppnas sidans topp i stället. AI-guiderna finns bara på svenska även i appens engelska läge, därför "(in Swedish)" på `/en/`. `check.mjs` vaktar plats, antal, app, accent och etikett, men varken den eller `links.yml` märker om en `#/adress` slutar fungera, bara att sidan svarar: **när en app byter en adress, öppna länken igen.** Korta knapptexter gör att två ryms bredvid varandra på mobilen.
 - De färdiga dörrarna visar dessutom appens egen `og:image` som liten förhandsbild (`.door-preview`, Patrik 2026-12-02, byggt 2026-12-23), länkad direkt från appen och med `loading="lazy"`. Svarar bilden fel tas den bort (`onerror`), så att dörren ser ut som förut. Dörrar under arbete har ingen förhandsbild.

@@ -9,6 +9,14 @@ reviewedAt: 2026-12-30
 
 # Handoff: buildapp.se
 
+## 2026-12-30: sökfältet (grenen `forska14/2026-12-30`, worktree `buildapp-se.github.io-1230e`) - klar
+
+Ett sökfält överst på namntavlan öppnar en drink, köttbit, händelse, dinosaurie eller övning direkt, på båda språken. Reglerna och hur `assets/sok.json` byggs om står i CONTEXT.md (Sökfältet), mätvärden och det som valdes bort i BACKLOG `## Sökfält 2026-12-30`.
+
+- Fälla: Tillbaka visar träffarna igen bara om webbläsaren sparat sidan i minnet (bfcache). Playwright stänger av det; prova med `channel: 'chromium'` och `ignoreDefaultArgs: ['--disable-back-forward-cache']`.
+- Fälla: Chromium och Firefox räknar inte in fältets marginaler i `clientWidth` på ett sökfält.
+- Kvar för Patrik: exempelorden i fältet och platsen ovanför rutorna (smak), och om `links.yml` ska vakta att namnlistan är färsk.
+
 ## 2026-12-30: skyltfönstret använt som en besökare (grenen `forska11-prov/2026-12-30`, worktree `buildapp-se.github.io-1230br`) - klar
 
 Hela diffen `ba7ddcc..fce361a` läst: inget som inte hör till skyltfönstret. En rättning, en bild som inte laddar döljs i stället för att visa felikonen. Detaljer i BACKLOG `## Skyltfönster 2026-12-30, provat som besökare`.

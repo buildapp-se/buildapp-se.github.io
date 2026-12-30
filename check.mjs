@@ -88,6 +88,33 @@ const windows = [['index.html', 'SV', 'under arbete'], ['en/index.html', 'EN', '
   return panes.map(p => p.slice(0, 2))
 })
 assert.deepEqual(windows[1], windows[0], 'skyltfönstrets adresser eller bilder skiljer sig mellan språken')
+// Sökfältet: en gång per sida, överst på namntavlan, dolt tills skriptet direkt efter visar det. Samma skript på båda sidorna.
+const sok = JSON.parse(read('assets/sok.json'))
+const scripts = ['index.html', 'en/index.html'].map(f => {
+  const html = read(f), board = one(html, /<nav class="wrap board"(.*?)<\/nav>/gs)
+  assert.ok(all(html, /(class="search")/g).length === 1 && /<\/h2>\n    <div class="search" role="search" hidden>(?:(?!<ul>\n).)*\n    <\/div>\n  <script>.*?<\/script>\n    <ul>/s.test(board), `${f}: sökfältet ska stå en gång, dolt, mellan namntavlans rubrik och rutorna, med skriptet direkt efter`)
+  assert.ok(!/innerHTML|insertAdjacentHTML|document\.write|localStorage|sessionStorage/.test(html), `${f}: sökningen får varken skriva HTML ur text eller spara något`)
+  return all(html, /<script>(.*?)<\/script>/gs).join()
+})
+assert.equal(scripts[1], scripts[0], 'sökfältets skript skiljer sig mellan index.html och en/index.html')
+const addresses = sok.flatMap(g => g.items.map(([id]) => g.app + g.to + id))
+assert.equal(new Set(addresses).size, addresses.length, 'assets/sok.json: samma adress två gånger')
+for (const g of sok) assert.ok(g.items.length && g.sv && g.en && g.items.every(([id, name]) => id && name) && doors('index.html').some(d => d.includes(`href="${g.app}"`)), `assets/sok.json: gruppen ${g.app}${g.to} är tom, trasig eller hör inte till någon dörr`)
+// Skriptets sökning körd mot riktiga index, med en sida som inte gör något.
+const stub = new Proxy(() => stub, { get: (_, k) => k === Symbol.toPrimitive ? () => '' : stub, set: () => true })
+const search = vm.createContext({ document: stub, addEventListener() {}, fetch() { assert.fail('sökfältet hämtar något innan det används') } })
+vm.runInContext(`${scripts[0]}\nObject.assign(globalThis, { find, unpack })`, search)
+const names = search.unpack(sok)
+const hits = q => search.find(q, names).map(h => h.app.split('/').at(-2) + '/' + h.to)
+for (const [q, want] of [
+  ['mojito', 'sipdeck/#/drink/mojito'], ['kottfarssas', 'grammat/#/recept/kottfarssas'], ['KÖTTFÄRSSÅS', 'grammat/#/recept/kottfarssas'], ['storstrejken', 'tidslinje/h/1909-storstrejk/'],
+  ['strejken 1909', 'tidslinje/h/1909-storstrejk/'], ['ribeye', 'grammat/#/guide/kottbitar/not/not-entrecote'], ['T. rex', 'dinodeck/#/dino/tyrannosaurus-rex'], ['bees knees', 'sipdeck/#/drink/bees-knees'], ['mojitos', 'sipdeck/#/drink/mojito'],
+]) assert.equal(hits(q)[0], want, `sökningen: "${q}" ger fel första träff`)
+assert.ok(hits('bänkpress')[0]?.startsWith('beefcake/ovningar/'), 'sökningen: "bänkpress" ger ingen övning')
+assert.deepEqual([...hits('zzzz'), ...hits('m'), ...hits('?!')], [], 'sökningen: träffar på något som inte finns')
+assert.deepEqual([...search.find('ab', [1, 2, 3, 4, 5].map(to => ({ app: 'a', to, names: ['ab'] })).concat({ app: 'b', to: 6, names: ['ab'] })).map(h => h.to)], [1, 2, 3, 6, 4, 5], 'sökningen: en app tränger ut de andra')
+for (const q of ['mojito', 'lax', 'strejk', 'salmon']) assert.ok(hits(q).length, `sökningen: förslaget "${q}" ger inget`)
+assert.equal(hits('T. rex').length, 1, 'sökningen: "T. rex" ger annat än dinosaurien')
 // Tidslinjen handlar bara om arbetarrörelsen. Rutan får inte lova historia i allmänhet.
 for (const [file, topic] of [['index.html', /arbetar/i], ['en/index.html', /labor/i]]) assert.match(one(read(file), /<a class="tile"[^>]*tidslinje\/".*?<span class="tile-do">([^<]+)/g), topic, `${file}: tidslinjens ruta säger inte att den handlar om arbetarrörelsen`)
 // En app som bara finns på svenska ska säga det i ord på den engelska sidan, inte bara med chipet SV.
@@ -97,7 +124,7 @@ const noindex = [`${site}/flaskor/`]
 for (const href of doors('index.html').map(d => d[2].slice(6, -1))) assert.equal(sitemap.includes(`<loc>${href}</loc>`), !noindex.includes(href), `sitemap.xml: ${href} ska ${noindex.includes(href) ? 'inte ' : ''}finnas med`)
 assert.equal(all(sitemap, /(<lastmod>\d{4}-\d\d-\d\d<)/g).length, all(sitemap, /(<url>)/g).length, 'sitemap.xml: en adress saknar lastmod')
 
-// 404.html visas på alla djup, är sajtens enda sida med skript och har en egen kopia av om.html:s skal.
+// 404.html visas på alla djup, väljer språk med ett eget skript och har en egen kopia av om.html:s skal.
 const nf = read('404.html')
 const css = html => all(html, /<style>(.*?)<\/style>/gs).join('').replace(/^.*(?:\.lang-toggle|Pillens).*\n/gm, '')
 assert.ok(css(nf) === css(read('om.html')), '404.html: annan CSS än om.html (språkvalet undantaget)')
