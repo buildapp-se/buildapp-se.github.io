@@ -9,6 +9,12 @@ reviewedAt: 2026-12-30
 
 # Handoff: buildapp.se
 
+## 2026-12-30: skyltfönstret använt som en besökare (grenen `forska11-prov/2026-12-30`, worktree `buildapp-se.github.io-1230br`) - klar
+
+Hela diffen `ba7ddcc..fce361a` läst: inget som inte hör till skyltfönstret. En rättning, en bild som inte laddar döljs i stället för att visa felikonen. Detaljer i BACKLOG `## Skyltfönster 2026-12-30, provat som besökare`.
+
+- Fälla: Playwrights WebKit på Windows tabbar inte till länkar, varken med Tab eller Alt+Tab. Prova med `focus()` och Enter.
+
 ## 2026-12-30: skyltfönstret (grenen `forska11/2026-12-30`, worktree `buildapp-se.github.io-1230b`) - klar
 
 Fyra bilder ur apparna under namntavlan, på båda språken. Reglerna står i CONTEXT.md (Skyltfönstret), mätvärden och det som valdes bort i BACKLOG `## Skyltfönster 2026-12-30`.

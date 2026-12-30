@@ -80,6 +80,7 @@ const windows = [['index.html', 'SV', 'under arbete'], ['en/index.html', 'EN', '
     assert.ok(href !== home && src.startsWith(home), `${file}: ${href} ska gå djupare än dörren och ha en bild ur samma app`)
     assert.equal(one(p, /--accent:(#\w+)/g), one(door, /--accent:(#\w+)/g), `${file}: accenten på ${href}`)
     assert.deepEqual(all(p, /<span>(SV|EN)<\/span>/g), langs.includes(lang) ? [] : langs, `${file}: språkchipet på ${href}`)
+    assert.ok(p.includes(` onerror="this.style.visibility='hidden'"`), `${file}: bilden på ${href} visar webbläsarens felikon när den inte laddar`)
     assert.equal(p.includes(wip), door.startsWith('<a class="door wip"'), `${file}: "${wip}" på ${href}`)
     return home
   })

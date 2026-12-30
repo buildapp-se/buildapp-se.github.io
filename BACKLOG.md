@@ -215,3 +215,11 @@ Valt efter jämförelse med andra katalogsidor. Skript utanför repot: `%TEMP%/a
 - [ ] `[P3]` `needs-triage` Dagens drink, dinosaurie och händelse i skyltfönstret, som skäl att komma tillbaka. Kräver skript eller ett dagligt jobb.
 - [ ] `[P3]` `needs-triage` Filter på dörrarna: utan konto, för barn, på engelska. Ger lite med tio appar på en skärm.
 - En fjärde idé, förhandsbilder med riktigt innehåll, står redan under `## Namntavla 2026-12-29`.
+
+## Skyltfönster 2026-12-30, provat som besökare
+
+Mot buildapp.se i Chromium och WebKit, headless och utan ljud. Skript utanför repot: `%TEMP%/aifabriken-lanes/forska11-prov-buildapp-se.github.io/` (`see.mjs`, `hard.mjs`, `blocked.mjs`, `faults.mjs`).
+
+- [x] `[P3]` (rättad 2026-12-30) En bild som inte laddade visade webbläsarens felikon i rutan. Nu döljs den, rutan behåller sin höjd och går att trycka på. `blocked.mjs` 24 av 32 före, 32 av 32 efter; `check.mjs` fallerade före och passerar efter.
+- [x] Höll: varje ruta öppnar rätt sak (393 px med tryck, 1280 px med fokus och Enter, sv och en), även efter omladdning och för den som redan använt appen, och Tillbaka går till startsidan. Ingen sidledsscroll vid 320 till 1280 px och 100 och 200 % text, axe 0 fel ljust och mörkt i Chromium. Hela diffen läst: inget som inte hör till skyltfönstret.
+- Köttbildens ruta visar djuret utan styckningslinjer: Grammat ritar linjerna i sidan, bildfilen har dem inte.
