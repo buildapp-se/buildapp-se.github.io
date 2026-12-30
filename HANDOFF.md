@@ -13,6 +13,7 @@ reviewedAt: 2026-12-30
 
 Fyra bilder ur apparna under namntavlan, på båda språken. Reglerna står i CONTEXT.md (Skyltfönstret), mätvärden och det som valdes bort i BACKLOG `## Skyltfönster 2026-12-30`.
 
+- **Live 2026-12-30 01:29:** Pages-körning 52646044924 lyckades (`3a377df`); `p.mjs` 230 av 231 mot buildapp.se. Den enda avvikelsen, 5 px fel plats efter Tillbaka från Grammat, kom inte igen på 24 upprepade försök.
 - Fälla: Grammats köttguide ritar djuret i en SVG (`<image>`), så `document.images` hittar inte bilden.
 - Kvar för Patrik (smak): rubriken "Ur apparna" och valet av de fyra bilderna.
 
