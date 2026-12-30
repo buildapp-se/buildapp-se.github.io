@@ -109,11 +109,16 @@ const hits = q => search.find(q, names).map(h => h.app.split('/').at(-2) + '/' +
 for (const [q, want] of [
   ['mojito', 'sipdeck/#/drink/mojito'], ['kottfarssas', 'grammat/#/recept/kottfarssas'], ['KÖTTFÄRSSÅS', 'grammat/#/recept/kottfarssas'], ['storstrejken', 'tidslinje/h/1909-storstrejk/'],
   ['strejken 1909', 'tidslinje/h/1909-storstrejk/'], ['ribeye', 'grammat/#/guide/kottbitar/not/not-entrecote'], ['T. rex', 'dinodeck/#/dino/tyrannosaurus-rex'], ['bees knees', 'sipdeck/#/drink/bees-knees'], ['mojitos', 'sipdeck/#/drink/mojito'],
+  ['trex', 'dinodeck/#/dino/tyrannosaurus-rex'], ['margaritta', 'sipdeck/#/drink/margarita'], ['saltsjöbaden', 'tidslinje/h/1938-saltsjobad/'], ['mojito drink', 'sipdeck/#/drink/mojito'],
+  ['lax i ugn', 'grammat/#/guide/ugn/fisk-lax'], ['ribeye sous vide', 'grammat/#/guide/sousvide/not-entrecote'], ['salmon in the oven', 'grammat/#/guide/ugn/fisk-lax'],
 ]) assert.equal(hits(q)[0], want, `sökningen: "${q}" ger fel första träff`)
 assert.ok(hits('bänkpress')[0]?.startsWith('beefcake/ovningar/'), 'sökningen: "bänkpress" ger ingen övning')
 assert.deepEqual([...hits('zzzz'), ...hits('m'), ...hits('?!')], [], 'sökningen: träffar på något som inte finns')
 assert.deepEqual([...search.find('ab', [1, 2, 3, 4, 5].map(to => ({ app: 'a', to, names: ['ab'] })).concat({ app: 'b', to: 6, names: ['ab'] })).map(h => h.to)], [1, 2, 3, 6, 4, 5], 'sökningen: en app tränger ut de andra')
 for (const q of ['mojito', 'lax', 'strejk', 'salmon']) assert.ok(hits(q).length, `sökningen: förslaget "${q}" ger inget`)
+// Orden i raden under namnet hjälper till, men räcker inte själva: annars ger "vin" alla djur man kan vinna.
+for (const q of ['utmaning', 'oven', 'köttbit']) assert.equal(hits(q).length, 0, `sökningen: "${q}" träffar på raden under namnet`)
+assert.match(read('index.html'), /search-cancel-button\{[^}]*mask:none/, 'sökfältet: WebKits egen mask klipper sönder rensakrysset')
 assert.equal(hits('T. rex').length, 1, 'sökningen: "T. rex" ger annat än dinosaurien')
 // Tidslinjen handlar bara om arbetarrörelsen. Rutan får inte lova historia i allmänhet.
 for (const [file, topic] of [['index.html', /arbetar/i], ['en/index.html', /labor/i]]) assert.match(one(read(file), /<a class="tile"[^>]*tidslinje\/".*?<span class="tile-do">([^<]+)/g), topic, `${file}: tidslinjens ruta säger inte att den handlar om arbetarrörelsen`)

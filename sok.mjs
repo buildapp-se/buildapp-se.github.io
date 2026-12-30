@@ -25,9 +25,10 @@ const [sipdeck, guide, recipes, events, exercises, ...animals] = await Promise.a
   dinos(repo + 'dinodeck/main/src/dinos.ts'), dinos(repo + 'dinodeck/main/src/dinos-won.ts'),
 ])
 const named = d => [d.id, d.name]
+const dino = d => [d.id, d.name, '', '', alias[d.id]]
 const both = d => [d.id, d.sv, d.en]
-// Det folk kallar händelsen när titeln säger något annat.
-const alias = { '1909-storstrejk': 'Storstrejken' }
+// Det folk kallar händelsen eller djuret när titeln säger något annat.
+const alias = { '1909-storstrejk': 'Storstrejken', 'tyrannosaurus-rex': 'Trex' }
 
 // En grupp per sorts sak: appens adress som på dörren, resten av adressen före id:t, och raden under namnet.
 // En sak är [id, namn, engelskt namn, egen rad i stället för gruppens, extra sökord]; tomma i slutet utelämnas.
@@ -39,8 +40,8 @@ const groups = [
   // Bara appens egna recept. De delade i dess Worker är användarnas och kostar kvot.
   { app: 'grammat/', to: '#/recept/', sv: 'recept', en: 'recipe', lang: 'sv', items: recipes.map(r => [r.id, r.title]) },
   { app: 'tidslinje/', to: 'h/', sv: 'händelse', en: 'event', lang: 'sv', items: events.map(e => [`${e.id}/`, e.title, '', String(e.year), alias[e.id]]) },
-  { app: 'dinodeck/', to: '#/dino/', sv: 'under arbete', en: 'work in progress', items: animals.flat().filter(d => d.starter).map(named) },
-  { app: 'dinodeck/', to: '#/dino/', sv: 'vinn i en utmaning', en: 'win it in a challenge', items: animals.flat().filter(d => !d.starter).map(named) },
+  { app: 'dinodeck/', to: '#/dino/', sv: 'under arbete', en: 'work in progress', items: animals.flat().filter(d => d.starter).map(dino) },
+  { app: 'dinodeck/', to: '#/dino/', sv: 'vinn i en utmaning', en: 'win it in a challenge', items: animals.flat().filter(d => !d.starter).map(dino) },
   { app: 'beefcake/', to: 'ovningar/', sv: 'under arbete', en: 'work in progress', items: exercises.map(x => [x.id, x.name, x.nameEn]) },
 ].map(g => ({ ...g, app: live + g.app, items: g.items.map(([id, name, en, ...rest]) => {
   assert.ok(/^[\w-]+(\/[\w-]*)?$/.test(id) && typeof name === 'string' && name.trim(), `${g.app}${g.to}: trasigt id eller namn: ${JSON.stringify([id, name])}`)
@@ -49,7 +50,7 @@ const groups = [
   return item
 }) }))
 for (const g of groups) assert.ok(g.items.length, `${g.app}${g.to}: inga namn`)
-for (const id of Object.keys(alias)) assert.ok(events.some(e => e.id === id), `alias för ${id}, som inte finns`)
+for (const id of Object.keys(alias)) assert.ok([...events, ...animals.flat()].some(e => e.id === id), `alias för ${id}, som inte finns`)
 
 const text = `[\n${groups.map(g => JSON.stringify(g)).join(',\n')}\n]\n`
 if (process.argv.includes('--check')) {

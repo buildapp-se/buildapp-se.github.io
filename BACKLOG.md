@@ -234,3 +234,12 @@ Valt efter jämförelse med andra katalogsidor och startsidor med sök. Skript u
 - [ ] `[P3]` `needs-triage` Knappen "Överraska mig" som öppnar en slumpvis drink, dinosaurie eller händelse ur `assets/sok.json`. Billig nu när filen finns.
 - [ ] `[P3]` `needs-triage` Kortare dörrar på mobilen, med beskrivningen hopfälld. Hör ihop med punkten om två kolumner under `## Namntavla 2026-12-29` och ändrar en layout Patrik har finjusterat.
 - De två andra idéerna från jämförelsen finns redan ovan: dagens drink, dinosaurie och händelse (`## Skyltfönster 2026-12-30`) och förhandsbilder med riktigt innehåll (`## Namntavla 2026-12-29`).
+
+## Sökfält 2026-12-30, provat som besökare
+
+Mot buildapp.se i Chromium och WebKit, headless och utan ljud. Skript utanför repot: `%TEMP%/aifabriken-lanes/forska14-prov-buildapp-se.github.io/` (`u.mjs`, `q.mjs`, `k.mjs`, `t.mjs`).
+
+- [x] `[P2]` (rättad 2026-12-30) Vanliga frågor gav "Inget om": "trex", "drinkar", "margaritta", "saltsjöbaden", och "lax i ugn", "entrecote sous vide" och "mojito drink" fast orden står i träffens egen rad. Alla sju ger nu rätt sak först ("drinkar" ger Sipdeck). `check.mjs` fallerade före och passerar efter.
+- [x] `[P3]` (rättad 2026-12-30) Rensakrysset i fältet ritades i bitar i WebKit, som lägger en egen mask på knappen. Nu ett helt kryss. Riktig iPhone inte testad.
+- [x] Höll: mojito, entrecôte, storstrejken, T. rex och bänkpress öppnar rätt sak (393 px med tryck, 1280 px med pil och Enter, sv och en, båda motorerna), även efter omladdning i appen, och Tillbaka går till startsidan. HTML, specialtecken och 60 tecken i fältet gör inget sönder, omladdning mitt i en sökning ger ett tomt fält, ett gammalt värde i `buildapp-lang` stör inget. Lokalt efter rättningen: `u.mjs` 192 av 192 (56 fel före), `k.mjs` 744 av 744, `t.mjs` 146 av 146. Hela diffen läst: inget som inte hör till sökfältet.
+- [ ] `[P3]` Beefcakes övningssidor svarar 404 fast sidan visas rätt (appens reservsida på GitHub Pages; 20 av 20 provade). Besökaren märker inget, men Google indexerar dem inte och en länkkontroll skulle larma. Görs i beefcake-repot.

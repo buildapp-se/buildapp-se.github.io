@@ -9,6 +9,12 @@ reviewedAt: 2026-12-30
 
 # Handoff: buildapp.se
 
+## 2026-12-30: sökfältet använt som en besökare (grenen `forska14-prov/2026-12-30`, worktree `buildapp-se.github.io-1230er`) - klar
+
+Hela diffen `d55a05e..3bca0f9` läst: inget som inte hör till sökfältet. Två rättningar: frågor som "trex", "drinkar" och "lax i ugn" gav inga träffar, och rensakrysset var trasigt i WebKit. Detaljer i BACKLOG `## Sökfält 2026-12-30, provat som besökare`.
+
+- Fälla: WebKit lägger en egen `mask` på `::-webkit-search-cancel-button`; `appearance:none` tar inte bort den.
+
 ## 2026-12-30: sökfältet (grenen `forska14/2026-12-30`, worktree `buildapp-se.github.io-1230e`) - klar
 
 Ett sökfält överst på namntavlan öppnar en drink, köttbit, händelse, dinosaurie eller övning direkt, på båda språken. Reglerna och hur `assets/sok.json` byggs om står i CONTEXT.md (Sökfältet), mätvärden och det som valdes bort i BACKLOG `## Sökfält 2026-12-30`.

@@ -107,8 +107,8 @@ a{color:inherit;text-decoration:none}
 .search input{display:block;width:100%;min-height:48px;padding:.5rem .75rem .5rem 2.75rem;font:inherit;font-size:max(1rem,16px);color:var(--ink);background:var(--surface);border:1px solid var(--ink-2);border-radius:8px;appearance:none;text-overflow:ellipsis}
 .search input::placeholder{color:var(--ink-2);opacity:1}
 .search input:focus-visible{outline-offset:1px}
-/* Webbläsarens eget rensakryss är blått och syns knappt i mörkt läge. */
-.search input::-webkit-search-cancel-button{appearance:none;width:20px;height:20px;background:var(--ink-2);cursor:pointer;clip-path:polygon(20% 12%,50% 42%,80% 12%,88% 20%,58% 50%,88% 80%,80% 88%,50% 58%,20% 88%,12% 80%,42% 50%,12% 20%)}
+/* Webbläsarens eget rensakryss är blått och syns knappt i mörkt läge. WebKit ritar sitt med en mask, som annars klipper sönder vårt. */
+.search input::-webkit-search-cancel-button{appearance:none;mask:none;width:20px;height:20px;background:var(--ink-2);cursor:pointer;clip-path:polygon(20% 12%,50% 42%,80% 12%,88% 20%,58% 50%,88% 80%,80% 88%,50% 58%,20% 88%,12% 80%,42% 50%,12% 20%)}
 .hits{position:absolute;z-index:2;top:calc(100% + 5px);left:0;right:0;background:var(--surface);border:1px solid var(--ink-2);border-radius:8px;overflow:hidden}
 .board .hits ul{grid-template-columns:minmax(0,1fr);border:0}
 .hits ul:empty{display:none}
@@ -227,26 +227,26 @@ a{color:inherit;text-decoration:none}
   <script>
   /* Sökfältet. Samma skript i index.html och en/index.html, texterna står i data-attributen. Frågan lämnar aldrig sidan. */
   const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’´`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
-  /* 0 hela namnet, 1 en app vars ruta har orden, 2 namnet börjar så, 3 varje ord börjar ett ord, 4 orden finns någonstans, men en eller två bokstäver räknas bara i början av ett ord. */
+  /* 0 hela namnet, 1 en app vars ruta har orden, 2 namnet börjar så, 3 varje ord börjar ett ord, 4 orden finns någonstans, men en eller två bokstäver räknas bara i början av ett ord, 5 resten av orden står i raden under namnet (lax i ugn). */
   const rank = (name, q, item) => {
-    const words = q.split(' ')
-    if (!words.every(w => (' ' + name).includes(w.length < 3 ? ' ' + w : w))) return 9
+    const words = q.split(' '), left = words.filter(w => !(' ' + name).includes(w.length < 3 ? ' ' + w : w))
+    if (left.length) return left.length < words.length && left.every(w => (item.about || '').includes(' ' + w)) ? 5 : 9
     const starts = words.every(w => (' ' + name).includes(' ' + w))
     return name === q ? 0 : starts && !item.to ? 1 : name.startsWith(q) ? 2 : starts ? 3 : 4
   }
-  /* Högst tre per app först, sedan resten. Ger frågan inget provas orden utan sista bokstaven: matlåda hittar matlådorna, mojitos hittar mojito. */
-  const find = (query, items, again) => {
+  /* Högst tre per app först, sedan resten. Ger frågan inget provas orden utan sista bokstaven, sedan utan de två sista: mojitos hittar mojito, margaritta hittar margarita. */
+  const find = (query, items, cut = 0) => {
     const q = plain(query), seen = {}, top = [], rest = []
     if (q.length < 2) return []
     items.map(item => ({ item, best: item.names.map(n => [rank(n, q, item), n.length]).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0] }))
       .filter(h => h.best[0] < 9).sort((a, b) => a.best[0] - b.best[0] || a.best[1] - b.best[1])
       .forEach(({ item }) => ((seen[item.app] = (seen[item.app] || 0) + 1) > 3 ? rest : top).push(item))
     const shorter = q.replace(/(\p{L}{4,})\p{L}(?!\p{L})/gu, '$1')
-    return top.length || again || shorter === q ? [...top, ...rest] : find(shorter, items, true)
+    return top.length || cut > 1 || shorter === q ? [...top, ...rest] : find(shorter, items, cut + 1)
   }
   /* Filens grupper till en rad per sak. */
   const unpack = groups => groups.flatMap(g => g.items.map(([id, sv, en, own, alias]) => (
-    { app: g.app, to: g.to + id, sv, en: en || sv, lang: en ? '' : g.lang, kind: own ? { sv: own, en: own } : g, names: [own ? sv + ' ' + own : sv, en, alias].filter(Boolean).map(plain) })))
+    { app: g.app, to: g.to + id, sv, en: en || sv, lang: en ? '' : g.lang, kind: own ? { sv: own, en: own } : g, about: ' ' + plain(g.sv + ' ' + g.en), names: [own ? sv + ' ' + own : sv, en, alias].filter(Boolean).map(plain) })))
 
   {
     const box = document.currentScript.previousElementSibling, field = box.querySelector('input'), say = field.dataset
