@@ -13,6 +13,7 @@ reviewedAt: 2026-12-30
 
 Ett sökfält överst på namntavlan öppnar en drink, köttbit, händelse, dinosaurie eller övning direkt, på båda språken. Reglerna och hur `assets/sok.json` byggs om står i CONTEXT.md (Sökfältet), mätvärden och det som valdes bort i BACKLOG `## Sökfält 2026-12-30`.
 
+- **Live 2026-12-30 06:11:** Pages-körning 52692394832 lyckades (`4b7d3f5`); `k.mjs` 744 av 744 mot buildapp.se.
 - Fälla: Tillbaka visar träffarna igen bara om webbläsaren sparat sidan i minnet (bfcache). Playwright stänger av det; prova med `channel: 'chromium'` och `ignoreDefaultArgs: ['--disable-back-forward-cache']`.
 - Fälla: Chromium och Firefox räknar inte in fältets marginaler i `clientWidth` på ett sökfält.
 - Kvar för Patrik: exempelorden i fältet och platsen ovanför rutorna (smak), och om `links.yml` ska vakta att namnlistan är färsk.
