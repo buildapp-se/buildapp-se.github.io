@@ -13,6 +13,7 @@ reviewedAt: 2026-12-30
 
 Hela diffen `ba7ddcc..fce361a` läst: inget som inte hör till skyltfönstret. En rättning, en bild som inte laddar döljs i stället för att visa felikonen. Detaljer i BACKLOG `## Skyltfönster 2026-12-30, provat som besökare`.
 
+- **Live 2026-12-30 01:44:** Pages-körning 52648263539 lyckades (`ea0930d`); `blocked.mjs` 32 av 32 mot buildapp.se.
 - Fälla: Playwrights WebKit på Windows tabbar inte till länkar, varken med Tab eller Alt+Tab. Prova med `focus()` och Enter.
 
 ## 2026-12-30: skyltfönstret (grenen `forska11/2026-12-30`, worktree `buildapp-se.github.io-1230b`) - klar
